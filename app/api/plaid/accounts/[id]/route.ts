@@ -20,7 +20,7 @@ export async function PATCH(request:Request,{params}:{params:Promise<{id:string}
       after(async()=>{
         try{
           const {data:item}=await db.from('plaid_items').select('id,user_id,access_token_encrypted,cursor,institution_name,status,error_code').eq('id',account.item_id).eq('user_id',user.id).is('disconnected_at',null).single();
-          if(item)await syncPlaidItem(db,item,{resync:true});
+          if(item)await syncPlaidItem(db,item,{resync:true,trigger:'link'});
         }catch{/* The next webhook or Sync imports this account. */}
       });
     }

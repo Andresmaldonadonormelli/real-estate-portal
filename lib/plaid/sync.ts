@@ -4,11 +4,12 @@ import { decryptToken, errorMessage, plaidClient, plaidErrorDetails } from './se
 import { adoptableCopies } from './accountIdentity';
 import { needsReconnect, RECONNECT_CODES } from './accountStatus';
 import { idsToDecline, ledgerDraftFromPlaid, matchLinkedAccount, plaidAmount, sameAccountMovement, shouldReplaceLedgerDetails, supersededLedgerIds, type MovementRow, type PlaidTransactionLike } from './mapTransaction';
+import { syncStartCursor, type SyncTrigger } from './syncPlan';
 import { classifyWithRules, type TransactionRule } from '../transactionRules';
 
 type PlaidItem = { id: string; user_id: string; access_token_encrypted: string; cursor: string | null; institution_name: string; status?: string | null; error_code?: string | null };
 type LinkedAccount = { id: string; plaid_account_id: string; property_id: string | null; mask: string | null; type: string | null; subtype: string | null; import_enabled: boolean; alias_ids?: string[] };
-type SyncOptions = { refresh?: boolean; resync?: boolean };
+type SyncOptions = { resync?: boolean; trigger?: SyncTrigger };
 type LedgerRow = { id: string; status?: string | null; needs_review?: boolean | null; category?: string | null; archived_at?: string | null };
 
 const ACCOUNT_FIELDS = 'id,plaid_account_id,property_id,mask,type,subtype,import_enabled';
@@ -23,13 +24,66 @@ export async function backfillPlaidAccount(db: SupabaseClient, item: PlaidItem, 
 
 /** While the bank requires a new login, every automatic or manual sync would fail the same way, so none is attempted. */
 export async function syncPlaidItem(db: SupabaseClient, item: PlaidItem, options: SyncOptions = {}) {
-  if (needsReconnect(item)) return { added: 0, modified: 0, removed: 0, created: 0, refreshRequested: false, reconnectRequired: true };
+  const attemptId = await beginAttempt(db, item, options.trigger || 'manual');
   try {
-    return await runSync(db, item, options);
+    if (item.access_token_encrypted && item.access_token_encrypted !== 'revoked') {
+      try { await ensureItemWebhook(decryptToken(item.access_token_encrypted)); }
+      catch (error) { console.error('[plaid sync] could not read the access token for webhook setup', { itemId: item.id, message: errorMessage(error) }); }
+    }
+    if (needsReconnect(item)) {
+      await finishAttempt(db, attemptId, { status: 'skipped', error_code: item.error_code || 'ITEM_LOGIN_REQUIRED', error_message: 'Reconnect required before syncing.' });
+      return { added: 0, modified: 0, removed: 0, created: 0, refreshRequested: false, reconnectRequired: true as const };
+    }
+    const result = await runSync(db, item, options);
+    await finishAttempt(db, attemptId, { status: 'succeeded', added: result.added, modified: result.modified, removed: result.removed, created_count: result.created });
+    return result;
   } catch (error) {
     await recordSyncFailure(db, item, error);
+    const plaid = plaidErrorDetails(error);
+    await finishAttempt(db, attemptId, { status: 'failed', error_code: plaid?.code || 'SYNC_FAILED', error_message: errorMessage(error) });
     throw error;
   }
+}
+
+/** Point an existing Item at the production webhook. Link only stored the URL when the env var was set. */
+async function ensureItemWebhook(accessToken: string) {
+  const webhook = process.env.PLAID_WEBHOOK_URL;
+  if (!webhook) return;
+  try {
+    await plaidClient().itemWebhookUpdate({ access_token: accessToken, webhook });
+  } catch (error) {
+    console.error('[plaid sync] could not set webhook', { message: errorMessage(error) });
+  }
+}
+
+/** Advance the cursor only when this sync still owns it, so a slower run cannot rewind a newer one. */
+async function saveSyncCursor(db: SupabaseClient, itemId: string, cursor: string | null, ownership: { overwrite: boolean; expected: string | null }) {
+  let query = db.from('plaid_items').update({
+    cursor,
+    last_synced_at: new Date().toISOString(),
+    status: 'connected',
+    error_code: null,
+    error_message: null,
+  }).eq('id', itemId);
+  if (!ownership.overwrite) query = ownership.expected ? query.eq('cursor', ownership.expected) : query.is('cursor', null);
+  const saved = await query.select('id');
+  if (saved.error) throw new Error(saved.error.message);
+  if (!ownership.overwrite && !(saved.data || []).length) console.error('[plaid sync] left a newer cursor in place', { itemId });
+}
+
+async function beginAttempt(db: SupabaseClient, item: PlaidItem, trigger: SyncTrigger) {
+  const result = await db.from('plaid_sync_attempts').insert({ user_id: item.user_id, item_id: item.id, trigger, status: 'started' }).select('id').maybeSingle();
+  if (result.error || !result.data) {
+    console.error('[plaid sync] could not record attempt', { itemId: item.id, message: result.error?.message || 'no row' });
+    return null;
+  }
+  return result.data.id as string;
+}
+
+async function finishAttempt(db: SupabaseClient, attemptId: string | null, patch: { status: string; error_code?: string | null; error_message?: string | null; added?: number; modified?: number; removed?: number; created_count?: number }) {
+  if (!attemptId) return;
+  const saved = await db.from('plaid_sync_attempts').update({ ...patch, finished_at: new Date().toISOString() }).eq('id', attemptId);
+  if (saved.error) console.error('[plaid sync] could not finish attempt', { attemptId, message: saved.error.message });
 }
 
 /** The failure belongs to this connection only; its accounts and other connections keep their state. */
@@ -64,17 +118,7 @@ export async function checkConnectionHealth(db: SupabaseClient, item: PlaidItem)
 
 async function runSync(db: SupabaseClient, item: PlaidItem, options: SyncOptions) {
   const accessToken = decryptToken(item.access_token_encrypted);
-  let refreshRequested = false;
-  if (options.refresh) {
-    try {
-      await plaidClient().transactionsRefresh({ access_token: accessToken });
-      refreshRequested = true;
-    } catch {
-      refreshRequested = false;
-    }
-  }
-
-  const startCursor = options.resync ? undefined : item.cursor || undefined;
+  const startCursor = syncStartCursor(item.cursor, options.resync);
   const pulled = await pullTransactions(accessToken, startCursor);
   const accounts = await linkedAccounts(db, item.id);
   const rules = await loadEnabledRules(db, item.user_id);
@@ -105,16 +149,10 @@ async function runSync(db: SupabaseClient, item: PlaidItem, options: SyncOptions
   for (const account of accounts) created += await healAccount(db, item, account, rules);
   for (const account of accounts) await collapseAccountDuplicates(db, item.user_id, account);
 
-  await updateBalances(db, item.id, accessToken, pulled.accounts || []);
-  const cursorSaved = await db.from('plaid_items').update({
-    cursor: pulled.cursor,
-    last_synced_at: new Date().toISOString(),
-    status: 'connected',
-    error_code: null,
-    error_message: null,
-  }).eq('id', item.id);
-  if (cursorSaved.error) throw new Error(cursorSaved.error.message);
-  return { added: pulled.added.length, modified: pulled.modified.length, removed: removedIds.length, created, refreshRequested };
+  await updateBalances(db, item.id, pulled.accounts || []);
+  if (!pulled.cursor) throw new Error('Plaid did not return a sync cursor.');
+  await saveSyncCursor(db, item.id, pulled.cursor, { overwrite: Boolean(options.resync), expected: item.cursor || null });
+  return { added: pulled.added.length, modified: pulled.modified.length, removed: removedIds.length, created, refreshRequested: false };
 }
 
 async function pullTransactions(accessToken: string, startCursor?: string) {
@@ -373,7 +411,7 @@ async function declineLedger(db: SupabaseClient, ledgerIds: string[]) {
   }
 }
 
-async function updateBalances(db: SupabaseClient, itemId: string, accessToken: string, syncedAccounts: any[]) {
+async function updateBalances(db: SupabaseClient, itemId: string, syncedAccounts: any[]) {
   for (const account of syncedAccounts) {
     await db.from('plaid_accounts').update({
       current_balance: account.balances?.current ?? null,
@@ -381,19 +419,6 @@ async function updateBalances(db: SupabaseClient, itemId: string, accessToken: s
       iso_currency_code: account.balances?.iso_currency_code || 'USD',
       last_synced_at: new Date().toISOString(),
     }).eq('item_id', itemId).eq('plaid_account_id', account.account_id);
-  }
-  try {
-    const balances = await plaidClient().accountsBalanceGet({ access_token: accessToken });
-    for (const account of balances.data.accounts || []) {
-      await db.from('plaid_accounts').update({
-        current_balance: account.balances.current,
-        available_balance: account.balances.available,
-        iso_currency_code: account.balances.iso_currency_code || 'USD',
-        last_synced_at: new Date().toISOString(),
-      }).eq('item_id', itemId).eq('plaid_account_id', account.account_id);
-    }
-  } catch {
-    // Chase often rejects a live balance refresh. Transactions still import.
   }
 }
 

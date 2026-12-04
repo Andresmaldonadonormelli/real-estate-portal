@@ -16,11 +16,10 @@ export async function POST(request:Request){try{
   const {data:active,error:accountError}=await db.from('plaid_accounts').select('item_id').eq('user_id',user.id).is('archived_at',null).in('item_id',(items||[]).map(item=>item.id));
   if(accountError)throw accountError;
   const withAccounts=new Set((active||[]).map(row=>row.item_id));
-  const refresh=body.refresh!==false;
-  const resync=body.resync!==false;
+  const resync=body.resync===true;
   const results=await Promise.all((items||[]).filter(item=>withAccounts.has(item.id)).map(async item=>{
     try{
-      const result=await syncPlaidItem(db,item,{refresh,resync});
+      const result=await syncPlaidItem(db,item,{resync,trigger:'manual'});
       if('reconnectRequired'in result)return {itemId:item.id,ok:false,reconnectRequired:true,error:`Reconnect required. ${item.institution_name} needs you to sign in again before it can sync.`,code:item.error_code||'ITEM_LOGIN_REQUIRED'};
       return {itemId:item.id,ok:true,...result};
     }

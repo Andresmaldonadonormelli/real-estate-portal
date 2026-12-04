@@ -98,7 +98,7 @@ export default function LedgerTab({ selectedPropertyId, onSelectedPropertyChange
       await loadData();
       if(cancelled)return;
       try{
-        const sync=async(token:string)=>fetch('/api/plaid/sync',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({refresh:false,resync:true})});
+        const sync=async(token:string)=>fetch('/api/plaid/sync',{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({refresh:false,resync:false})});
         let response=await sync(session.access_token);
         if(response.status===401){const refreshed=await supabase.auth.refreshSession();const token=refreshed.data.session?.access_token;if(token)response=await sync(token);}
         if(!response.ok||cancelled)return;

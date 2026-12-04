@@ -5,6 +5,7 @@ import { syncPlaidItem } from '@/lib/plaid/sync';
 
 const TRANSACTION_SYNC_CODES=new Set(['SYNC_UPDATES_AVAILABLE','INITIAL_UPDATE','HISTORICAL_UPDATE','DEFAULT_UPDATE','TRANSACTIONS_REMOVED']);
 export const runtime='nodejs';
+export const maxDuration=60;
 
 async function verifiedBody(request:Request){
   const raw=await request.text();
@@ -28,7 +29,10 @@ export async function POST(request:Request){
     if(body.webhook_type==='TRANSACTIONS'&&TRANSACTION_SYNC_CODES.has(body.webhook_code)){
       const {data:item,error}=await db.from('plaid_items').select('*').eq('plaid_item_id',body.item_id).is('disconnected_at',null).maybeSingle();
       if(error)throw error;
-      if(item)await syncPlaidItem(db,item,{resync:true});
+      if(item){
+        const result=await syncPlaidItem(db,item,{trigger:'webhook'});
+        if('reconnectRequired'in result&&result.reconnectRequired)return Response.json({ok:true,skipped:'reconnect'});
+      }
       return Response.json({ok:true});
     }
 

@@ -107,3 +107,29 @@ create index if not exists plaid_items_user_id_idx on public.plaid_items(user_id
 create index if not exists plaid_accounts_item_id_idx on public.plaid_accounts(item_id);
 create index if not exists plaid_transactions_item_id_idx on public.plaid_transactions(item_id);
 create index if not exists plaid_transactions_account_id_idx on public.plaid_transactions(account_id);
+
+-- Sync attempt log written by the service role. Owners can read their own rows.
+create table if not exists public.plaid_sync_attempts (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  item_id uuid not null references public.plaid_items(id) on delete cascade,
+  trigger text not null,
+  status text not null,
+  error_code text,
+  error_message text,
+  added integer,
+  modified integer,
+  removed integer,
+  created_count integer,
+  started_at timestamptz not null default now(),
+  finished_at timestamptz
+);
+
+create index if not exists plaid_sync_attempts_item_started_idx
+  on public.plaid_sync_attempts(item_id, started_at desc);
+
+alter table public.plaid_sync_attempts enable row level security;
+drop policy if exists "Users can read own plaid sync attempts" on public.plaid_sync_attempts;
+create policy "Users can read own plaid sync attempts"
+  on public.plaid_sync_attempts for select to authenticated
+  using (user_id = auth.uid());

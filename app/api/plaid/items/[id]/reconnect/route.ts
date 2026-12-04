@@ -13,7 +13,7 @@ export async function POST(request:Request,{params}:{params:Promise<{id:string}>
   after(async()=>{
     try{
       const {data:item}=await db.from('plaid_items').select('*').eq('id',id).is('disconnected_at',null).single();
-      if(item)await syncPlaidItem(db,item,{resync:true});
+      if(item)await syncPlaidItem(db,item,{resync:true,trigger:'link'});
     }catch{/* Recorded on the connection; Sync retries. */}
   });
   return Response.json({ok:true,accountCount:result.accountCount,restored:result.restored});

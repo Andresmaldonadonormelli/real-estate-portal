@@ -18,6 +18,6 @@ export async function POST(request:Request){try{
   const selected=new Set(selectedAccountIds);
   const supported=accounts.data.accounts.filter(account=>selected.has(account.account_id)&&(account.type==='depository'||(account.type==='credit'&&account.subtype==='credit card')));
   const result=await attachAccounts(db,item,supported);
-  after(async()=>{try{await syncPlaidItem(db,item,{resync:true});}catch{/* The next webhook or Sync retries the import. */}});
+  after(async()=>{try{await syncPlaidItem(db,item,{resync:true,trigger:'link'});}catch{/* The next webhook or Sync retries the import. */}});
   return Response.json({ok:true,accountCount:result.accountCount,restored:result.restored});
 }catch(error){return apiError(error)}}

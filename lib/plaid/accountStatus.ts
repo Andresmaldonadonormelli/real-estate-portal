@@ -17,6 +17,15 @@ export function needsReconnect(connection: { status?: string | null; error_code?
   return connection.status === 'needs_reauth' || RECONNECT_CODES.has(connection.error_code || '');
 }
 
+/** One line for the existing bank header: how sync runs, whether the connection is healthy, and the last success. */
+export function bankConnectionHeadline(input: { syncing: boolean; automatic: boolean; lastSyncedLabel: string | null; reconnectCode: string | null; needsAttention: boolean }) {
+  if (input.syncing) return 'Syncing…';
+  const mode = input.automatic ? 'Automatic' : 'Manual only';
+  if (input.reconnectCode !== null) return input.reconnectCode ? `${mode} · Reconnect required · ${input.reconnectCode}` : `${mode} · Reconnect required`;
+  const when = input.lastSyncedLabel ? `Last synced ${input.lastSyncedLabel}` : 'Not synced yet';
+  return `${mode} · ${input.needsAttention ? 'Needs attention' : 'Connected'} · ${when}`;
+}
+
 /** Assignment is stored; sync activity is not. Nothing persisted can make a row read as syncing after a reload. */
 export function accountStatus(input: AccountStatusInput): AccountStatus {
   if (input.saving) return { label: 'Saving…', tone: 'pending' };

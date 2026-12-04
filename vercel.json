@@ -1,0 +1,10 @@
+{
+  "schedules": {
+    "plaid-transaction-sync": {
+      "schedule": "0 7,13,19 * * *",
+      "path": "/api/plaid/sync/scheduled",
+      "requestMethod": "GET",
+      "timezone": "America/New_York"
+    }
+  }
+}

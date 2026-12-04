@@ -29,5 +29,5 @@ export async function GET(request:Request){try{
       await Promise.all((connections||[]).filter(item=>item.access_token_encrypted!=='revoked').map(item=>checkConnectionHealth(db,item)));
     });
   }
-  return Response.json({items,accounts,disconnected,sandbox:(process.env.PLAID_ENV||'sandbox').toLowerCase()==='sandbox'});
+  return Response.json({items,accounts,disconnected,sandbox:(process.env.PLAID_ENV||'sandbox').toLowerCase()==='sandbox',automatic:Boolean(process.env.PLAID_WEBHOOK_URL)});
 }catch(error){return apiError(error)}}
