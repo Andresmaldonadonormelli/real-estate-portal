@@ -96,7 +96,7 @@ export default function Dashboard() {
       // Show the useful dashboard as soon as the core data arrives.
       const docRows=(d.data||[]) as PropertyDocument[];
       let visibleTx=dropPendingRentSuggestions(txRows);
-      try{const patches=await applyRememberedRules(user.id);visibleTx=applyCategoryPatches(visibleTx,patches);}catch{/* Dashboard totals still render when a rule cannot be applied. */}
+      try{const patches=await applyRememberedRules(user.id,undefined,visibleTx);visibleTx=applyCategoryPatches(visibleTx,patches);}catch{/* Dashboard totals still render when a rule cannot be applied. */}
       setProperties(props); setUnits(unitRows); setTransactions(visibleTx); setDocuments(docRows); setLoading(false);
       if(!visitRecorded.current){visitRecorded.current=true;void initializeDashboardVisit(props,unitRows,visibleTx,docRows);}
     } catch (e) {

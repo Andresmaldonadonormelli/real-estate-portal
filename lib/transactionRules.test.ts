@@ -6,6 +6,7 @@ import {
   classifyWithRules,
   describeRuleMatch,
   extractMatchText,
+  inferRulesFromHistory,
   patchesForUncategorized,
   ruleMatches,
   sameRuleTarget,
@@ -243,6 +244,39 @@ test('saved rules fill uncategorized rows and leave categorized rows and propert
   assert.equal(patches[0].category, 'Utilities');
   assert.equal(patches[0].needs_review, false);
   assert.equal('property_id' in patches[0], false);
+});
+
+test('categorizing one vendor updates a different uncategorized copy and keeps its property', () => {
+  const categorized = {
+    id: 'done',
+    category: 'Utilities',
+    type: 'expense',
+    amount: -52,
+    payee_source: 'POS PURCHASE DUKE ENERGY PAYMENT 99881',
+    description: 'POS PURCHASE DUKE ENERGY PAYMENT 99881',
+    property_id: 'prop-a',
+    source_account_mask: '4242',
+  };
+  const open = {
+    id: 'open',
+    category: 'Needs Review',
+    type: 'expense',
+    amount: -61,
+    payee_source: 'Duke Energy',
+    description: 'Duke Energy',
+    property_id: 'prop-b',
+    source_account_mask: '9999',
+  };
+  const patches = patchesForUncategorized([categorized, open], inferRulesFromHistory([categorized, open]));
+  assert.deepEqual(patches.map(patch => patch.id), ['open']);
+  assert.equal(patches[0].category, 'Utilities');
+  assert.equal('property_id' in patches[0], false);
+
+  const mixed = inferRulesFromHistory([
+    { ...categorized, id: 'util' },
+    { ...categorized, id: 'repair', category: 'Repairs & Maintenance', amount: -70 },
+  ]);
+  assert.equal(mixed.length, 0);
 });
 
 test('match text prefers payee and rule summaries stay readable', () => {
