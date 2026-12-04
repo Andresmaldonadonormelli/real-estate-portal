@@ -6,7 +6,9 @@ import {
   classifyWithRules,
   describeRuleMatch,
   extractMatchText,
+  patchesForUncategorized,
   ruleMatches,
+  sameRuleTarget,
   type TransactionRule,
 } from './transactionRules.ts';
 
@@ -177,6 +179,70 @@ test('existing classifications are preserved when rules would also match', () =>
   );
   assert.equal(kept.ruleStatus, 'none');
   assert.equal(kept.category, 'Repairs & Maintenance');
+});
+
+test('a recurring charge matches after the bank reference number changes', () => {
+  const october = {
+    payee_source: 'ACH DEBIT DUKE ENERGY 99881',
+    description: 'ACH DEBIT DUKE ENERGY 99881',
+    amount: -52,
+    property_id: 'prop-a',
+    source_account_mask: '4242',
+    category: 'Utilities',
+  };
+  const draft = buildRuleDraftFromTransaction(october);
+  assert.equal(draft?.match_text, 'duke energy');
+  const saved = rule({
+    match_text: draft?.match_text || '',
+    match_direction: 'outgoing',
+    match_account_mask: '4242',
+    match_property_id: 'prop-a',
+    assign_category: 'Utilities',
+    assign_property_id: 'prop-a',
+  });
+  const november = { ...october, payee_source: 'ACH DEBIT DUKE ENERGY 104422', description: 'ACH DEBIT DUKE ENERGY 104422', amount: -61 };
+  assert.equal(ruleMatches(saved, november), true);
+  const applied = classifyWithRules(
+    { category: 'Needs Review', type: 'expense' as const, needs_review: true },
+    [saved],
+    november,
+  );
+  assert.equal(applied.category, 'Utilities');
+  assert.equal(applied.needs_review, false);
+});
+
+test('duplicate rules that assign the same category still match', () => {
+  const first = rule({ id: 'a', match_text: 'duke energy 99881', match_direction: 'outgoing', match_account_mask: '4242', assign_category: 'Utilities' });
+  const second = rule({ id: 'b', match_text: 'duke energy', match_direction: 'outgoing', match_account_mask: '4242', assign_category: 'Utilities' });
+  assert.equal(sameRuleTarget(first, { match_text: 'duke energy', match_direction: 'outgoing', match_account_mask: '4242', match_property_id: null, assign_category: 'Utilities', assign_property_id: null }), true);
+  const applied = applyTransactionRules([first, second], {
+    payee_source: 'Duke Energy',
+    description: 'ACH DEBIT DUKE ENERGY 22001',
+    amount: -48,
+    property_id: 'prop-a',
+    source_account_mask: '4242',
+  });
+  assert.equal(applied.status, 'match');
+  if (applied.status === 'match') assert.equal(applied.category, 'Utilities');
+});
+
+test('saved rules fill uncategorized rows and leave categorized rows and properties alone', () => {
+  const electric = rule({
+    match_text: 'duke energy',
+    match_direction: 'outgoing',
+    match_account_mask: '4242',
+    assign_category: 'Utilities',
+    assign_property_id: 'prop-b',
+  });
+  const patches = patchesForUncategorized([
+    { id: 'open', category: 'Needs Review', type: 'expense', amount: -40, payee_source: 'DUKE ENERGY 55555', description: 'DUKE ENERGY 55555', property_id: 'prop-a', source_account_mask: '4242' },
+    { id: 'inflow', category: 'Uncategorized Inflow', type: 'income', amount: 40, payee_source: 'DUKE ENERGY', description: 'DUKE ENERGY', property_id: 'prop-a', source_account_mask: '4242' },
+    { id: 'kept', category: 'Repairs & Maintenance', type: 'expense', amount: -40, payee_source: 'Duke Energy', description: 'Duke Energy', property_id: 'prop-a', source_account_mask: '4242' },
+  ], [electric]);
+  assert.deepEqual(patches.map(patch => patch.id), ['open']);
+  assert.equal(patches[0].category, 'Utilities');
+  assert.equal(patches[0].needs_review, false);
+  assert.equal('property_id' in patches[0], false);
 });
 
 test('match text prefers payee and rule summaries stay readable', () => {

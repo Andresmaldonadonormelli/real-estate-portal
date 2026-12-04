@@ -5,7 +5,8 @@ import { adoptableCopies } from './accountIdentity';
 import { needsReconnect, RECONNECT_CODES } from './accountStatus';
 import { idsToDecline, ledgerDraftFromPlaid, matchLinkedAccount, plaidAmount, sameAccountMovement, shouldReplaceLedgerDetails, supersededLedgerIds, type MovementRow, type PlaidTransactionLike } from './mapTransaction';
 import { syncStartCursor, type SyncTrigger } from './syncPlan';
-import { classifyWithRules, type TransactionRule } from '../transactionRules';
+import { isUncategorized } from '../accounting';
+import { classifyWithRules, ruleUpdateForUncategorized, type TransactionRule } from '../transactionRules';
 
 type PlaidItem = { id: string; user_id: string; access_token_encrypted: string; cursor: string | null; institution_name: string; status?: string | null; error_code?: string | null };
 type LinkedAccount = { id: string; plaid_account_id: string; property_id: string | null; mask: string | null; type: string | null; subtype: string | null; import_enabled: boolean; alias_ids?: string[] };
@@ -397,6 +398,25 @@ async function healAccount(db: SupabaseClient, item: PlaidItem, account: LinkedA
       const signWrong = Boolean(ledger?.needs_review) && Number.isFinite(stored) && Math.abs(stored - draft.amount) > 0.009;
       const misfiled = signWrong || Boolean(ledger?.needs_review && ledger.type === 'transfer' && plaidAmount(raw.amount) < 0 && !String(raw.personal_finance_category?.primary || '').startsWith('TRANSFER_'));
       if (!ledger || ledger.status === 'declined' || misfiled) created += (await materialize(db, item, raw, account, rules)).created;
+      else if (isUncategorized(ledger.category)) {
+        const next = ruleUpdateForUncategorized({
+          category: ledger.category,
+          type: ledger.type,
+          amount: Number(ledger.amount),
+          payee_source: draft.payee_source,
+          description: draft.description,
+          property_id: account.property_id,
+          source_account_mask: account.mask,
+        }, rules);
+        if (next && next.category !== ledger.category) {
+          const saved = await db.from('transactions').update({
+            category: next.category,
+            type: next.type,
+            needs_review: next.needs_review,
+          }).eq('id', ledger.id).eq('category', ledger.category);
+          if (saved.error) throw new Error(saved.error.message);
+        }
+      }
     }
     if (rows.length < 500) break;
     from += 500;

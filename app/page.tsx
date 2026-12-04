@@ -22,6 +22,7 @@ import { buildOverviewBrief } from '@/lib/overviewBrief';
 import { usePortfolioScope } from '@/components/layout/PortfolioScope';
 import { parseProfile, type PropertyProfile } from '@/lib/propertyProfile';
 import { buildMonthlyFinancialHistory, type HistoryPeriod } from '@/lib/financialHistory';
+import { applyCategoryPatches, applyRememberedRules } from '@/lib/categoryRules';
 import { dropPendingRentSuggestions } from '@/lib/rentSuggestions';
 import { cachedSupabaseRequest, DOCUMENT_FIELDS, historyStart, invalidateSupabaseCache, PROPERTY_FIELDS, TRANSACTION_FIELDS, UNIT_FIELDS } from '@/lib/supabaseData';
 
@@ -94,7 +95,8 @@ export default function Dashboard() {
 
       // Show the useful dashboard as soon as the core data arrives.
       const docRows=(d.data||[]) as PropertyDocument[];
-      const visibleTx=dropPendingRentSuggestions(txRows);
+      let visibleTx=dropPendingRentSuggestions(txRows);
+      try{const patches=await applyRememberedRules(user.id);visibleTx=applyCategoryPatches(visibleTx,patches);}catch{/* Dashboard totals still render when a rule cannot be applied. */}
       setProperties(props); setUnits(unitRows); setTransactions(visibleTx); setDocuments(docRows); setLoading(false);
       if(!visitRecorded.current){visitRecorded.current=true;void initializeDashboardVisit(props,unitRows,visibleTx,docRows);}
     } catch (e) {
