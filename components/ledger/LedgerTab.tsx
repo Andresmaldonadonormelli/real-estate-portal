@@ -88,7 +88,7 @@ export default function LedgerTab({ selectedPropertyId, onSelectedPropertyChange
       const err=t.error||p.error||u.error;
       if(err) throw err;
       let rows=dropPendingRentSuggestions((t.data||[]) as Transaction[]);
-      try{const patches=await applyRememberedRules(user.id);rows=applyCategoryPatches(rows,patches);}catch{/* The ledger still opens when a rule cannot be applied. */}
+      try{const patches=await applyRememberedRules(user.id,undefined,rows);rows=applyCategoryPatches(rows,patches);}catch{/* The ledger still opens when a rule cannot be applied. */}
       setTransactions(rows); setProperties((p.data||[]) as Property[]); setUnits((u.data||[]) as Unit[]);
       const links=await supabase.from('transaction_documents').select('transaction_id');
       if(!links.error){const counts:Record<string,number>={};(links.data||[]).forEach((x:any)=>counts[x.transaction_id]=(counts[x.transaction_id]||0)+1);setAttachmentCounts(counts);}

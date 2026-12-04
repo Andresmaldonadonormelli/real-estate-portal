@@ -2,6 +2,7 @@ import { invalidateSupabaseCache } from './supabaseData';
 import { supabase } from './supabase';
 import {
   patchesForUncategorized,
+  rulesForExistingTransactions,
   sameRuleTarget,
   type CategoryPatch,
   type RuleDraft,
@@ -50,12 +51,20 @@ export async function rememberCategoryRule(userId: string, draft: RuleDraft, tra
   return applyRememberedRules(userId, rules);
 }
 
-export async function applyRememberedRules(userId: string, rules?: TransactionRule[]) {
+const TRANSACTION_MATCH_FIELDS = 'id,category,type,amount,payee_source,description,property_id,source_account_mask';
+
+export async function applyRememberedRules(userId: string, rules?: TransactionRule[], knownRows: UncategorizedRow[] = []) {
   const loaded = rules || await loadRules(userId);
-  if (!loaded.length) return [] as CategoryPatch[];
-  const rows = await supabase.from('transactions').select('id,category,type,amount,payee_source,description,property_id,source_account_mask').eq('user_id', userId).is('archived_at', null).or('category.eq.Needs Review,category.ilike.Uncategorized%').limit(2000);
-  if (rows.error) throw rows.error;
-  const patches = patchesForUncategorized((rows.data || []) as UncategorizedRow[], loaded);
+  const recent = await supabase.from('transactions').select(TRANSACTION_MATCH_FIELDS).eq('user_id', userId).is('archived_at', null).order('transaction_date', { ascending: false }).limit(1000);
+  const byId = new Map<string, UncategorizedRow>();
+  for (const row of [...knownRows, ...((recent.data || []) as UncategorizedRow[])]) {
+    if (row?.id) byId.set(row.id, row);
+  }
+  const all = [...byId.values()];
+  const combined = rulesForExistingTransactions(loaded, all);
+  if (!combined.length) return [] as CategoryPatch[];
+  if (recent.error && !knownRows.length) throw recent.error;
+  const patches = patchesForUncategorized(all, combined);
   const groups = new Map<string, CategoryPatch[]>();
   for (const patch of patches) {
     const key = `${patch.fromCategory}\0${patch.category}\0${patch.type}\0${patch.needs_review}`;
