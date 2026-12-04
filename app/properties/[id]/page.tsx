@@ -5,7 +5,8 @@ import { useParams, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
-import type { Property, PropertyDocument, Unit } from '@/lib/types';
+import type { Property, PropertyDocument, Transaction, Unit } from '@/lib/types';
+import { dropPendingRentSuggestions } from '@/lib/rentSuggestions';
 import PropertyOverview from '@/components/property/PropertyOverview';
 import PropertyCashflow from '@/components/property/PropertyCashflow';
 import PropertyImprove from '@/components/property/PropertyImprove';
@@ -134,7 +135,7 @@ export default function PropertyWorkspacePage(){
       unitRows=(fallback.data||[]) as Unit[];
     }
     const synced=await syncLegacyUnitLeases(propertyId,unitRows,(d.data||[]) as PropertyDocument[]);
-    setProperty(prop); setProfile(parseProfile(row.property_profile)); setUnits(synced.units as Unit[]); setTransactions((t.data||[]) as Tx[]); setDocuments(synced.documents as PropertyDocument[]);
+    setProperty(prop); setProfile(parseProfile(row.property_profile)); setUnits(synced.units as Unit[]); setTransactions(dropPendingRentSuggestions((t.data||[]) as Transaction[]) as Tx[]); setDocuments(synced.documents as PropertyDocument[]);
     setLoading(false);
   })(); },[propertyId]);
 

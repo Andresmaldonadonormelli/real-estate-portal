@@ -183,7 +183,7 @@ function UnitAddModal({propertyId,onClose,onCreated}:{propertyId:string;onClose:
     const auth=await supabase.auth.getUser();
     const user=auth.data.user;
     if(!user){setSaving(false);setError('You need to be signed in.');return;}
-    const payload={user_id:user.id,property_id:propertyId,unit_number:form.unit_number.trim(),tenant_name:form.tenant_name.trim(),current_rent:form.current_rent?Number(form.current_rent):0,bedroom_count:form.bedroom_count?Number(form.bedroom_count):0,bathroom_count:form.bathroom_count?Number(form.bathroom_count):0,sqft:form.sqft?Number(form.sqft):0,occupied:form.occupied,recurring_rent_enabled:true};
+    const payload={user_id:user.id,property_id:propertyId,unit_number:form.unit_number.trim(),tenant_name:form.tenant_name.trim(),current_rent:form.current_rent?Number(form.current_rent):0,bedroom_count:form.bedroom_count?Number(form.bedroom_count):0,bathroom_count:form.bathroom_count?Number(form.bathroom_count):0,sqft:form.sqft?Number(form.sqft):0,occupied:form.occupied};
     const result=await supabase.from('units').insert(payload).select(UNIT_DETAIL_FIELDS).single();
     setSaving(false);
     if(result.error||!result.data){setError(result.error?.message||'Could not add unit.');return;}

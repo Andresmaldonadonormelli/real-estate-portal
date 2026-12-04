@@ -22,6 +22,7 @@ import { buildOverviewBrief } from '@/lib/overviewBrief';
 import { usePortfolioScope } from '@/components/layout/PortfolioScope';
 import { parseProfile, type PropertyProfile } from '@/lib/propertyProfile';
 import { buildMonthlyFinancialHistory, type HistoryPeriod } from '@/lib/financialHistory';
+import { dropPendingRentSuggestions } from '@/lib/rentSuggestions';
 import { cachedSupabaseRequest, DOCUMENT_FIELDS, historyStart, invalidateSupabaseCache, PROPERTY_FIELDS, TRANSACTION_FIELDS, UNIT_FIELDS } from '@/lib/supabaseData';
 
 type DailyInsight={id:string;kicker:'Changed'|'Watch'|'Progress';title:string;detail:string;tone:'positive'|'warning'|'neutral';kind:'rent'|'expense'|'occupancy';href:string;opened?:boolean;resolved?:boolean};
@@ -40,12 +41,6 @@ export default function Dashboard() {
   const [catchUpSince, setCatchUpSince] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [reviewPropertyId, setReviewPropertyId] = useState<string | null>(null);
-  const [confirming, setConfirming] = useState<string | null>(null);
-  const [testPreview, setTestPreview] = useState(false);
-  const [testModeActive, setTestModeActive] = useState(false);
-  const [testResolvedUnitIds, setTestResolvedUnitIds] = useState<string[]>([]);
-  const [testActionsActive, setTestActionsActive] = useState(false);
   const [showQuickAdd, setShowQuickAdd] = useState(false);
   const [activeTransaction,setActiveTransaction]=useState<Transaction|null>(null);
   const [detailEditing,setDetailEditing]=useState(false);
@@ -58,21 +53,6 @@ export default function Dashboard() {
   const briefSwipeHandled=useRef(false);
   const [rentExpanded,setRentExpanded]=useState(false);
   const visitRecorded=useRef(false);
-
-  useEffect(()=>{
-    const propertyId=new URLSearchParams(window.location.search).get('reviewProperty');
-    if(propertyId)setReviewPropertyId(propertyId);
-  },[]);
-
-  const refreshTransactions = useCallback(async () => {
-    try {
-      invalidateSupabaseCache('dashboard:transactions');
-      const r = await withTimeout(Promise.resolve(supabase.from('transactions').select(TRANSACTION_FIELDS).is('archived_at',null).gte('transaction_date',historyStart(121)).order('transaction_date',{ascending:false})), 8000, 'The ledger took too long to refresh.');
-      if (!r.error) setTransactions((r.data||[]) as Transaction[]);
-    } catch {
-      // Background refresh failure should never hide the dashboard.
-    }
-  }, []);
 
   const initializeDashboardVisit = useCallback(async (props:Property[],unitRows:Unit[],txRows:Transaction[],docRows:PropertyDocument[]) => {
     const now=new Date(); const nowIso=now.toISOString();
@@ -91,26 +71,6 @@ export default function Dashboard() {
     window.sessionStorage.setItem(snapshotKey,JSON.stringify(snapshot)); setBriefItems(items); setBriefUpdatedAt(now);
     try{await supabase.from('dashboard_visits').upsert({user_id:user.id,previous_visit_at:previousVisit,current_visit_started_at:nowIso,last_seen_at:nowIso,brief_items:items,brief_opened_ids:[],brief_resolved_ids:[],updated_at:nowIso},{onConflict:'user_id'});}catch{}
   },[user.id]);
-
-  const ensureRecurring = useCallback(async (props: Property[], unitRows: Unit[], txRows: Transaction[]) => {
-    const now=new Date(); const month=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`; const first=`${month}-01`;
-    const inserts: Record<string,unknown>[]=[];
-    for(const unit of unitRows){
-      if(!unit.occupied||unit.recurring_rent_enabled===false||Number(unit.current_rent||0)<=0) continue;
-      const resolved=txRows.some(tx=>tx.unit_id===unit.id&&tx.category==='Rent'&&tx.transaction_date.startsWith(month)&&((tx.status||'posted')==='posted'||tx.status==='declined'));
-      const pending=txRows.some(tx=>tx.unit_id===unit.id&&tx.category==='Rent'&&tx.transaction_date.startsWith(month)&&tx.status==='pending');
-      if(resolved||pending) continue;
-      inserts.push({user_id:user.id,property_id:unit.property_id,unit_id:unit.id,transaction_date:first,type:'income',category:'Rent',description:`${unit.unit_number} rent`,payee_source:unit.tenant_name||null,amount:Number(unit.current_rent),notes:'Recurring rent awaiting confirmation',source:'recurring',status:'pending',import_key:`recurring-rent:${unit.id}:${month}`});
-    }
-    // Mortgage payments come from linked bank imports (Chase), not synthetic recurring posts.
-    if(!inserts.length) return;
-    try {
-      const ins = await withTimeout(Promise.resolve(supabase.from('transactions').upsert(inserts,{onConflict:'user_id,import_key',ignoreDuplicates:true})), 8000, 'Recurring entries took too long.');
-      if(!ins.error) await refreshTransactions();
-    } catch {
-      // Recurring bookkeeping is intentionally non-blocking.
-    }
-  }, [refreshTransactions, user.id]);
 
   const load = useCallback(async () => {
     setLoading(true); setError('');
@@ -134,69 +94,23 @@ export default function Dashboard() {
 
       // Show the useful dashboard as soon as the core data arrives.
       const docRows=(d.data||[]) as PropertyDocument[];
-      setProperties(props); setUnits(unitRows); setTransactions(txRows); setDocuments(docRows); setLoading(false);
-      if(!visitRecorded.current){visitRecorded.current=true;void initializeDashboardVisit(props,unitRows,txRows,docRows);}
-
-      void ensureRecurring(props, unitRows, txRows);
+      const visibleTx=dropPendingRentSuggestions(txRows);
+      setProperties(props); setUnits(unitRows); setTransactions(visibleTx); setDocuments(docRows); setLoading(false);
+      if(!visitRecorded.current){visitRecorded.current=true;void initializeDashboardVisit(props,unitRows,visibleTx,docRows);}
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not load the dashboard.');
       setLoading(false);
     }
-  },[ensureRecurring,initializeDashboardVisit]);
+  },[initializeDashboardVisit]);
 
   useEffect(()=>{load();},[load]);
 
-  async function generateTestRentChecks(){
-    setError('');
-    const eligible=units.filter(unit=>unit.occupied&&unit.recurring_rent_enabled!==false&&Number(unit.current_rent||0)>0);
-    if(!eligible.length){ setError('No occupied units with recurring rent are available to test.'); return; }
-    setTestResolvedUnitIds([]);
-    setTestPreview(false);
-    setReviewPropertyId(null);
-    setTestModeActive(true);
-  }
-
-  function resolveTestUnit(unitId:string){
-    const remainingForProperty=testReviewUnits.filter(unit=>unit.id!==unitId);
-    setTestResolvedUnitIds(ids=>[...ids,unitId]);
-    if(remainingForProperty.length===0){
-      setReviewPropertyId(null);
-      setTestPreview(false);
-    }
-  }
-
-  async function confirmRent(tx:Transaction){
-    setConfirming(tx.id); setError('');
-    const property=properties.find(p=>p.id===tx.property_id); const feePercent=Number(property?.management_fee_percent||0);
-    const up=await supabase.from('transactions').update({status:'posted',confirmed_at:new Date().toISOString(),notes:'Recurring rent confirmed received'}).eq('id',tx.id).eq('status','pending');
-    if(up.error){setError(up.error.message);setConfirming(null);return;}
-    // Only auto-create a management fee for gross recurring rent suggestions.
-    // Chase/Plaid deposits are net payouts and must be split explicitly so income is not double-counted.
-    const alreadySplit=transactions.some(row=>row.import_key===`management-fee-split:${tx.id}`||row.import_key===`management-fee:${tx.id}`);
-    if(feePercent>0&&tx.source==='recurring'&&!alreadySplit){
-      const fee=Math.round(Math.abs(Number(tx.amount))*feePercent)/100;
-      const fr=await supabase.from('transactions').upsert({user_id:user.id,property_id:tx.property_id,unit_id:tx.unit_id||null,transaction_date:tx.transaction_date,type:'expense',category:'Management Fee',description:`Management fee (${feePercent}%)`,payee_source:'Property manager',amount:-fee,notes:`Automatically created when rent was confirmed. Rate: ${feePercent}%`,source:'recurring',status:'posted',confirmed_at:new Date().toISOString(),import_key:`management-fee:${tx.id}`},{onConflict:'user_id,import_key',ignoreDuplicates:true});
-      if(fr.error)setError(fr.error.message);
-    }
-    invalidateSupabaseCache();await load(); setConfirming(null);
-  }
-  async function declineRent(tx:Transaction){
-    if(!confirm('Remove this rent confirmation for this month? It will not come back this month.')) return;
-    const r=await supabase.from('transactions').update({status:'declined',notes:'Recurring rent suggestion declined'}).eq('id',tx.id).eq('status','pending');
-    if(r.error)setError(r.error.message); else {invalidateSupabaseCache();await load();}
-  }
-
   const stats=useMemo(()=>calculatePortfolioStats(properties,units,transactions),[properties,units,transactions]);
   const currentMonth=`${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}`;
-  const monthLabel=new Date().toLocaleString('en-US',{month:'long'});
   const formatKpiCurrency=(value:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(Math.round(value));
   const postedThisMonth=useMemo(()=>transactions.filter(t=>t.transaction_date.startsWith(currentMonth)&&(t.status||'posted')==='posted'),[transactions,currentMonth]);
   const monthlyTotals=useMemo(()=>calculateMonthlyTotals(postedThisMonth),[postedThisMonth]);
-  const pendingRents=useMemo(()=>transactions.filter(t=>t.status==='pending'&&t.category==='Rent'),[transactions]);
   const unitMap=useMemo(()=>Object.fromEntries(units.map(u=>[u.id,u])),[units]);
-  const reviewRents=pendingRents.filter(t=>t.property_id===reviewPropertyId);
-  const testReviewUnits=useMemo(()=>units.filter(u=>u.property_id===reviewPropertyId&&u.occupied&&u.recurring_rent_enabled!==false&&Number(u.current_rent||0)>0&&!testResolvedUnitIds.includes(u.id)),[units,reviewPropertyId,testResolvedUnitIds]);
-  const testPendingForProperty=(propertyId:string)=>testModeActive?units.filter(u=>u.property_id===propertyId&&u.occupied&&u.recurring_rent_enabled!==false&&Number(u.current_rent||0)>0&&!testResolvedUnitIds.includes(u.id)).length:0;
 
   const actionItems=useMemo(()=>{
     const items:{id:string;kind:'rent'|'document'|'review';title:string;detail:string;actionLabel?:string;propertyId?:string;days?:number;test?:boolean}[]=[];
@@ -205,17 +119,10 @@ export default function Dashboard() {
     const posted=transactions.filter(tx=>(tx.status||'posted')==='posted');const newImports=posted.filter(tx=>tx.source==='plaid'&&tx.is_new_import);const needsCategory=posted.filter(tx=>!(tx.source==='plaid'&&tx.is_new_import)&&isUncategorized(tx.category));
     if(newImports.length){items.push({id:'new-bank-imports',kind:'review',title:`${newImports.length} new bank transaction${newImports.length===1?'':'s'}`,detail:'Review newly imported bank activity.',actionLabel:'Review',days:-501});}
     if(needsCategory.length){items.push({id:'needs-category',kind:'review',title:`${needsCategory.length} transaction${needsCategory.length===1?' needs':'s need'} a category`,detail:`Categorize ${needsCategory.length===1?'it':'them'} before reporting.`,actionLabel:'Review',days:-500});}
-    if(testActionsActive){
-      const sampleProperty=properties[0];
-      items.unshift(
-        {id:'test-insurance',kind:'document',title:'Insurance renewal due in 30 days',detail:`${sampleProperty?.address||'Sample property'} · Policy renewal`,days:30,test:true},
-        {id:'test-lease',kind:'document',title:'Lease expires in 60 days',detail:`${sampleProperty?.address||'Sample property'} · Unit 1 lease`,days:60,test:true}
-      );
-    }
     return items.sort((a,b)=>(a.days??999)-(b.days??999));
-  },[documents,pendingRents,properties,monthLabel,testActionsActive,transactions]);
+  },[documents,properties,transactions]);
 
-  const expectedMonthlyRent=useMemo(()=>units.filter(unit=>unit.occupied&&unit.recurring_rent_enabled!==false).reduce((sum,unit)=>sum+Math.max(0,Number(unit.current_rent||0)),0),[units]);
+  const expectedMonthlyRent=useMemo(()=>units.filter(unit=>unit.occupied).reduce((sum,unit)=>sum+Math.max(0,Number(unit.current_rent||0)),0),[units]);
   const now=new Date();
   const daysInMonth=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
   const rentEarned=expectedMonthlyRent*(now.getDate()/daysInMonth);
@@ -333,10 +240,6 @@ export default function Dashboard() {
     {activeTransaction&&!detailEditing&&!showQuickAdd&&<TransactionDetailModal transaction={activeTransaction} properties={properties} units={units} transactions={transactions} onClose={()=>{setActiveTransaction(null);setDetailEditing(false)}} onEdit={()=>setDetailEditing(true)} onSaved={async message=>{invalidateSupabaseCache();await load();setToast(message||'Transaction updated')}} onArchived={async (message,id,phase)=>{const archivedId=id||activeTransaction.id;if(phase!=='complete'&&archivedId)setTransactions(rows=>rows.filter(row=>row.id!==archivedId));if(phase==='complete'){invalidateSupabaseCache();setToast(message||'Transaction deleted')}}} onArchiveFailed={(tx,error)=>{setTransactions(rows=>rows.some(row=>row.id===tx.id)?rows:[tx,...rows]);setToast(error);invalidateSupabaseCache()}}/>}
     {(showQuickAdd||(activeTransaction&&detailEditing))&&<AddTransactionModal userId={user.id} properties={properties} units={units} transaction={detailEditing?activeTransaction:null} onClose={()=>{if(detailEditing){setDetailEditing(false);return;}setShowQuickAdd(false);setActiveTransaction(null)}} onSaved={async message=>{invalidateSupabaseCache();await load();setToast(message||'Transaction updated');setShowQuickAdd(false);setActiveTransaction(null);setDetailEditing(false)}} onArchived={async (message,id,phase)=>{const archivedId=id||activeTransaction?.id;if(phase!=='complete'&&archivedId)setTransactions(rows=>rows.filter(row=>row.id!==archivedId));if(phase==='complete'){invalidateSupabaseCache();setToast(message||'Transaction deleted')}}} onArchiveFailed={(tx,error)=>{setTransactions(rows=>rows.some(row=>row.id===tx.id)?rows:[tx,...rows]);setToast(error);invalidateSupabaseCache()}}/>}
     {toast&&<Toast message={toast} onClose={()=>setToast('')}/>}
-    {reviewPropertyId&&<div style={overlay}><div className="card" style={{width:'100%',maxWidth:620,padding:22}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}><div><h2 style={{fontSize:'var(--type-section-title-size)'}}>Review {monthLabel} rents</h2>{testPreview&&<div style={{display:'inline-block',marginTop:6,padding:'3px 8px',borderRadius:'var(--radius-pill)',background:'var(--accent-soft)',color:'var(--nav-active-text)',fontSize:'var(--type-label-size)',fontWeight:'var(--weight-bold)'}}>TEST PREVIEW</div>}</div><button onClick={()=>{setReviewPropertyId(null);setTestPreview(false);}} style={secondaryButton}>✕</button></div><p style={{color:'var(--text-secondary)',fontSize:'var(--type-small-size)',marginBottom:18}}>{testPreview?'This preview lets you test the rent-review interface today. It does not write anything to your ledger.':"Confirm only the rent payments you actually received. Decline removes that unit's suggestion for this month."}</p><div style={{display:'grid',gap:10}}>
-      {testPreview?testReviewUnits.map(unit=><div key={unit.id} style={{border:'1px solid var(--border-color)',borderRadius:'var(--radius-control)',padding:14,display:'grid',gridTemplateColumns:'minmax(0,1fr) auto',gap:12,alignItems:'center'}}><div><strong>{unit.unit_number||'Unit'} · {formatCurrency(Number(unit.current_rent||0))}</strong><div style={{fontSize:'var(--type-small-size)',color:'var(--text-secondary)',marginTop:3}}>{unit.tenant_name||'Tenant'}</div></div><div style={{display:'flex',gap:8,flexWrap:'wrap',justifyContent:'flex-end'}}><button onClick={()=>resolveTestUnit(unit.id)} style={secondaryButton}>Decline</button><button className="primary-action" onClick={()=>resolveTestUnit(unit.id)} style={primaryButton}>Confirm received</button></div></div>):reviewRents.map(tx=>{const unit=tx.unit_id?unitMap[tx.unit_id]:undefined;return <div key={tx.id} style={{border:'1px solid var(--border-color)',borderRadius:'var(--radius-control)',padding:14,display:'grid',gridTemplateColumns:'minmax(0,1fr) auto',gap:12,alignItems:'center'}}><div><strong>{unit?.unit_number||'Unit'} · {formatCurrency(tx.amount)}</strong><div style={{fontSize:'var(--type-small-size)',color:'var(--text-secondary)',marginTop:3}}>{unit?.tenant_name||'Tenant'}</div></div><div style={{display:'flex',gap:8,flexWrap:'wrap',justifyContent:'flex-end'}}><button onClick={()=>declineRent(tx)} style={secondaryButton}>Decline</button><button className="primary-action" disabled={confirming===tx.id} onClick={()=>confirmRent(tx)} style={primaryButton}>{confirming===tx.id?'Confirming…':'Confirm received'}</button></div></div>})}
-      {testPreview&&testReviewUnits.length===0&&<div style={{padding:18,textAlign:'center',color:'var(--text-secondary)',border:'1px solid var(--border-color)',borderRadius:'var(--radius-control)'}}>Test complete. All occupied units were reviewed.</div>}
-    </div></div></div>}
   </div>;
 }
 const DASHBOARD_EXPENSE_ROWS=[
@@ -453,14 +356,10 @@ function buildDailyBrief(properties:Property[],units:Unit[],transactions:Transac
   const vacant=units.filter(unit=>!unit.occupied).map(unit=>{const property=properties.find(p=>p.id===unit.property_id);const start=(unit as any).vacancy_started_at||(unit as any).lease_end_date||property?.purchase_date||unit.created_at;return{unit,property,days:start?Math.max(0,Math.floor((now.getTime()-new Date(`${String(start).slice(0,10)}T12:00:00`).getTime())/86400000)):0};}).filter(item=>item.days>=14).sort((a,b)=>b.days-a.days)[0];
   if(vacant){items.push({id:`watch-vacancy-${vacant.unit.id}`,kicker:'Watch',title:`${vacant.property?.address||vacant.unit.unit_number} has been vacant for at least ${vacant.days} days`,detail:'Based on the best available vacancy date',tone:'warning',kind:'occupancy',href:`/properties/${vacant.unit.property_id}`});}
   else {const negative=properties.map(property=>({property,cash:buildMonthlyFinancialHistory(transactions,'1Y',property.id).reduce((sum,row)=>sum+row.cashFlow,0)})).sort((a,b)=>a.cash-b.cash)[0];if(negative&&negative.cash<0)items.push({id:`watch-cash-${negative.property.id}`,kicker:'Watch',title:`${negative.property.address} has negative trailing cash flow`,detail:`${formatCurrency(negative.cash)} over the last year`,tone:'warning',kind:'expense',href:`/properties/${negative.property.id}`});}
-  const expected=units.filter(unit=>unit.occupied&&unit.recurring_rent_enabled!==false&&Number(unit.current_rent||0)>0);const confirmed=new Set(transactions.filter(tx=>tx.transaction_date.startsWith(month)&&tx.category==='Rent'&&tx.status==='posted').map(tx=>tx.unit_id).filter(Boolean));
-  if(expected.length)items.push({id:`progress-rent-${month}`,kicker:'Progress',title:`${confirmed.size} of ${expected.length} ${now.toLocaleString('en-US',{month:'long'})} rents are confirmed`,detail:confirmed.size===expected.length?'All occupied-unit rents are confirmed':'Based only on confirmed posted rent',tone:confirmed.size===expected.length?'positive':'neutral',kind:'rent',href:'/ledger'});
-  else items.push({id:`progress-current-${month}`,kicker:'Progress',title:'Your portfolio records are current',detail:'No occupied-unit rent confirmations are expected',tone:'positive',kind:'occupancy',href:'/properties'});
+  const postedRent=transactions.filter(tx=>tx.transaction_date.startsWith(month)&&tx.category==='Rent'&&(tx.status||'posted')==='posted');
+  if(postedRent.length)items.push({id:`progress-rent-${month}`,kicker:'Progress',title:`${postedRent.length} rent payment${postedRent.length===1?' is':'s are'} posted for ${now.toLocaleString('en-US',{month:'long'})}`,detail:'Counted from posted ledger activity',tone:'positive',kind:'rent',href:'/ledger'});
+  else items.push({id:`progress-current-${month}`,kicker:'Progress',title:'Your portfolio records are current',detail:'Rent is added when a payment is posted',tone:'positive',kind:'occupancy',href:'/properties'});
   return items.slice(0,3);
 }
 
-const sharedButtonType:React.CSSProperties={fontSize:'var(--type-button-size)',lineHeight:'var(--type-button-line)',fontWeight:'var(--type-button-weight)'};
-const primaryButton:React.CSSProperties={...sharedButtonType,padding:'10px 14px',border:0,borderRadius:'var(--radius-pill)',background:'var(--accent)',color:'var(--accent-contrast)',cursor:'pointer'};
-const secondaryButton:React.CSSProperties={...sharedButtonType,padding:'9px 12px',border:'1px solid var(--border-color)',borderRadius:'var(--radius-pill)',background:'var(--bg-primary)',color:'var(--text-primary)',cursor:'pointer'};
 const errorBox:React.CSSProperties={padding:12,color:'var(--danger)',border:'1px solid var(--danger)',borderRadius:'var(--radius-control-compact)',marginBottom:18};
-const overlay:React.CSSProperties={position:'fixed',inset:0,background:'var(--theme-overlay)',display:'grid',placeItems:'center',padding:18,zIndex:1000};

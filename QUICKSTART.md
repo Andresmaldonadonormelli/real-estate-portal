@@ -8,11 +8,8 @@
 
 ## Test checklist
 - Edit a property and set Monthly mortgage payment + Management fee %.
-- Edit each occupied unit and confirm Monthly rent + Create pending rent each month.
-- Open Dashboard. Pending rent suggestions appear for occupied units without a posted rent for the current month.
-- Confirm a rent. It becomes posted and automatically creates the property's management-fee expense.
+- Edit each occupied unit and confirm the monthly rent amount.
+- Rent shows up in the ledger when a payment is posted or imported.
 - Mortgage posts automatically for the current month when the portal is opened after the month begins.
 - Import the Doorvest CSV from Ledger & Docs > Ledger > Import CSV.
 - Test Documents and Utilities.
-
-Recurring items are duplicate-protected. Existing/imported rent for a unit in the current month prevents a duplicate pending rent suggestion.

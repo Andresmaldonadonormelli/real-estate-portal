@@ -9,6 +9,7 @@ import TransactionDetailModal from '@/components/transactions/TransactionDetailM
 import { resolveNotificationTransaction } from '@/lib/notificationMatch';
 import type { FeedNotification } from '@/lib/notifications';
 import { supabase } from '@/lib/supabase';
+import { dropPendingRentSuggestions } from '@/lib/rentSuggestions';
 import { cachedSupabaseRequest, historyStart, invalidateSupabaseCache, PROPERTY_FIELDS, TRANSACTION_FIELDS, UNIT_FIELDS } from '@/lib/supabaseData';
 import type { Property, Transaction, Unit } from '@/lib/types';
 
@@ -30,7 +31,7 @@ export function NotificationWorkspace({ active, children }: { active: boolean; c
     ]);
     if (!propertyResult.error) setProperties((propertyResult.data || []) as Property[]);
     if (!unitResult.error) setUnits((unitResult.data || []) as Unit[]);
-    if (!transactionResult.error) setTransactions((transactionResult.data || []) as Transaction[]);
+    if (!transactionResult.error) setTransactions(dropPendingRentSuggestions((transactionResult.data || []) as Transaction[]));
   }, []);
 
   useEffect(() => { if (active) void load(); }, [active, load]);

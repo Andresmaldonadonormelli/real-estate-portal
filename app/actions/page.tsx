@@ -3,17 +3,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Banknote, ShieldCheck, FileText, ClipboardCheck } from 'lucide-react';
+import { ShieldCheck, FileText, ClipboardCheck } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { Property, PropertyDocument, Transaction } from '@/lib/types';
 import PageSkeleton from '@/components/common/PageSkeleton';
 import { cachedSupabaseRequest, DOCUMENT_FIELDS, PROPERTY_FIELDS, TRANSACTION_FIELDS } from '@/lib/supabaseData';
-import { formatCurrency } from '@/lib/formatters';
 import { isUncategorized } from '@/lib/accounting';
+import { dropPendingRentSuggestions } from '@/lib/rentSuggestions';
 
 type ActionItem = {
   id: string;
-  kind: 'rent' | 'document' | 'review';
+  kind: 'document' | 'review';
   title: string;
   detail: string;
   href: string;
@@ -41,7 +41,7 @@ export default function ActionsPage() {
       else {
         setProperties((p.data || []) as Property[]);
         setDocs((d.data || []) as PropertyDocument[]);
-        setTxs((t.data || []) as Transaction[]);
+        setTxs(dropPendingRentSuggestions((t.data || []) as Transaction[]));
       }
       setLoading(false);
     })();
@@ -49,21 +49,6 @@ export default function ActionsPage() {
 
   const items = useMemo<ActionItem[]>(() => {
     const a: ActionItem[] = [];
-    const grouped = new Map<string, Transaction[]>();
-    txs.filter(t=>t.category==='Rent'&&t.status==='pending').forEach(t => grouped.set(t.property_id, [...(grouped.get(t.property_id) || []), t]));
-    grouped.forEach((rows, id) => {
-      const total = rows.reduce((sum, row) => sum + Math.abs(Number(row.amount || 0)), 0);
-      const property = properties.find(p => p.id === id);
-      a.push({
-        id: `rent-${id}`,
-        kind: 'rent',
-        title: `Confirm ${new Date().toLocaleString('en-US', { month: 'long' })} rents`,
-        detail: `${property?.address || 'Property'} · ${rows.length} unit${rows.length === 1 ? '' : 's'} · ${formatCurrency(total)} expected`,
-        href: '/',
-        days: -999,
-      });
-    });
-
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const posted=txs.filter(t=>(t.status||'posted')==='posted');const newImports=posted.filter(t=>t.source==='plaid'&&t.is_new_import);const needsReview=posted.filter(t=>!(t.source==='plaid'&&t.is_new_import)&&isUncategorized(t.category));
@@ -88,7 +73,6 @@ export default function ActionsPage() {
       const property = properties[0];
       const address = property?.address || '15334 Triskett Rd';
       a.unshift(
-        { id: 'test-rent', kind: 'rent', title: 'Confirm August rents', detail: `${address} · 2 units · $2,850 expected · Test preview`, href: '/', days: -999, test: true },
         { id: 'test-insurance', kind: 'document', title: 'Insurance renewal due in 30 days', detail: `${address} · Policy renewal · Test preview`, href: '/ledger', days: 30, test: true },
         { id: 'test-lease', kind: 'document', title: 'Lease expires in 60 days', detail: `${address} · Unit 1 lease · Test preview`, href: '/ledger', days: 60, test: true },
       );
@@ -123,7 +107,7 @@ function ActionGroup({ label, items }: { label: string; items: ActionItem[] }) {
       {items.map(item => <Link className="actions-page-item" href={item.href} key={item.id}>
         <ActionPageIcon item={item} />
         <span className="actions-page-copy"><strong>{item.title}</strong><span>{item.detail}</span></span>
-        <span className="actions-page-cta">{item.kind === 'rent' || item.kind==='review' ? 'Review' : 'Open'}</span>
+        <span className="actions-page-cta">{item.kind==='review' ? 'Review' : 'Open'}</span>
       </Link>)}
     </div>
   </section>;
@@ -131,7 +115,7 @@ function ActionGroup({ label, items }: { label: string; items: ActionItem[] }) {
 
 function ActionPageIcon({ item }: { item: ActionItem }) {
   const lower = item.title.toLowerCase();
-  const Icon = item.kind === 'rent' ? Banknote : item.kind==='review' ? ClipboardCheck : lower.includes('insurance') ? ShieldCheck : lower.includes('lease') ? FileText : ClipboardCheck;
-  const tone=item.kind==='rent'?'rent':item.kind==='review'?'review':lower.includes('insurance')?'insurance':lower.includes('lease')?'lease':'document';
+  const Icon = item.kind==='review' ? ClipboardCheck : lower.includes('insurance') ? ShieldCheck : lower.includes('lease') ? FileText : ClipboardCheck;
+  const tone=item.kind==='review'?'review':lower.includes('insurance')?'insurance':lower.includes('lease')?'lease':'document';
   return <span className="actions-page-icon" data-action={tone} aria-hidden="true"><Icon size={21} strokeWidth={1.8} /></span>;
 }

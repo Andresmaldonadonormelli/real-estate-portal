@@ -65,8 +65,8 @@ begin
       (current_date - interval '10 month')::date, (current_date + interval '2 month')::date)
   on conflict (id) do nothing;
 
-  -- Posted transactions for the previous three months (current month left open so the
-  -- app generates fresh pending-rent suggestions and posts the recurring mortgage on load).
+  -- Posted transactions for the previous three months. The current month is left open
+  -- so rent appears only after a real payment is posted.
   insert into public.transactions (user_id, property_id, unit_id, transaction_date, type,
     category, description, payee_source, amount, status, confirmed_at, source, import_key)
   select demo_user, t.property_id, t.unit_id, t.d, t.type, t.category, t.description,

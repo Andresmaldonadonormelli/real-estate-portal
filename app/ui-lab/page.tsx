@@ -154,9 +154,9 @@ function ButtonBoard() {
       </div>
       <div className="ui-lab-group">
         <h4>Accent actions</h4>
-        <Meta source="components/shared/workspace-common.css · components/transactions/transaction-modal.css · components/dashboard/dashboard-workspace.css · components/account/account.css" used="primary-action: app/page.tsx rent review, with inline padding. workspace-primary-button: PropertyEditModal.tsx, app/properties/page.tsx. quick-add-submit: AddTransactionModal.tsx, TransactionDetailModal.tsx. The accent rule in workspace-common.css overrides its text-on-page fill. pulse-add-button: app/page.tsx. actions-page-cta: app/actions/page.tsx." />
+        <Meta source="components/shared/workspace-common.css · components/transactions/transaction-modal.css · components/dashboard/dashboard-workspace.css · components/account/account.css" used="primary-action: shared accent button. workspace-primary-button: PropertyEditModal.tsx, app/properties/page.tsx. quick-add-submit: AddTransactionModal.tsx, TransactionDetailModal.tsx. The accent rule in workspace-common.css overrides its text-on-page fill. pulse-add-button: app/page.tsx. actions-page-cta: app/actions/page.tsx." />
         <div className="ui-lab-states">
-          <State label="Confirm"><button type="button" className="primary-action" style={reviewButton}>Confirm received</button></State>
+          <State label="Primary"><button type="button" className="primary-action" style={reviewButton}>Continue</button></State>
           <State label="Save"><button type="button" className="workspace-primary-button">Save</button></State>
           <State label="Save disabled"><button type="button" className="workspace-primary-button" disabled>Save</button></State>
           <State label="Post"><button type="button" className="quick-add-submit">Post</button></State>

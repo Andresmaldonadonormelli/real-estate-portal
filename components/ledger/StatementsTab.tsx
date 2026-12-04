@@ -5,6 +5,7 @@ import PageSkeleton from '@/components/common/PageSkeleton';
 import { calculateMonthlyTotals, groupTransactionsByMonth } from '@/lib/calculations';
 import { formatCurrency, formatMonthYear } from '@/lib/formatters';
 import type { Transaction } from '@/lib/types';
+import { dropPendingRentSuggestions } from '@/lib/rentSuggestions';
 import { cachedSupabaseRequest, TRANSACTION_FIELDS } from '@/lib/supabaseData';
 
 export default function StatementsTab({ selectedPropertyId }:{ selectedPropertyId:string }) {
@@ -16,7 +17,7 @@ export default function StatementsTab({ selectedPropertyId }:{ selectedPropertyI
     let q=supabase.from('transactions').select(TRANSACTION_FIELDS).is('archived_at',null).order('transaction_date',{ascending:false}).limit(2000);
     if(selectedPropertyId) q=q.eq('property_id',selectedPropertyId);
     const {data,error}=await cachedSupabaseRequest(`statements:${selectedPropertyId||'all'}`,async()=>await q);
-    if(error)setError(error.message); else setTransactions((data||[]) as Transaction[]);
+    if(error)setError(error.message); else setTransactions(dropPendingRentSuggestions((data||[]) as Transaction[]));
     setLoading(false);
   })();},[selectedPropertyId]);
 
