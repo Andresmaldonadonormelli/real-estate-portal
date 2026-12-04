@@ -9,18 +9,18 @@ import {
   SEMANTIC,
   STATUS,
   buildV2FigmaExport,
+  buildV2FigmaFreeExport,
   contrastChecks,
   resolveSemantic,
   type Mode,
 } from './v2/system';
 
-function downloadV2() {
-  const payload = buildV2FigmaExport();
+function downloadJson(payload: unknown, filename: string) {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'am-properties-design-tokens-v2.json';
+  link.download = filename;
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -31,6 +31,7 @@ function copyText(value: string) {
 
 export default function V2ColorBoard() {
   const exportPreview = useMemo(() => JSON.stringify(buildV2FigmaExport(), null, 2), []);
+  const freeExportPreview = useMemo(() => JSON.stringify(buildV2FigmaFreeExport(), null, 2), []);
   const contrasts = useMemo(() => contrastChecks(), []);
   const failing = contrasts.filter((row) => !row.aaNormal);
 
@@ -41,14 +42,22 @@ export default function V2ColorBoard() {
           <h2>Color system V2 (proposed)</h2>
           <p>
             Review-only proposal. Live product styles still use the Foundations tokens above.
-            Monochrome UI, white light page, cold near-black dark page, black/white actions,
+            Monochrome UI, white light page, dark page #101012, black/white actions,
             brand aliases neutrals, strong financial green/red, one shared category family for charts and ledger.
           </p>
         </div>
         <div className="ui-lab-export-actions">
-          <button type="button" className="ui-lab-export" onClick={downloadV2}>Download V2 JSON</button>
+          <button type="button" className="ui-lab-export" onClick={() => downloadJson(buildV2FigmaFreeExport(), 'am-properties-design-tokens-v2-figma-free.json')}>
+            Download Figma Free JSON
+          </button>
+          <a className="ui-lab-export-link" href="/ui-lab/design-tokens-v2-figma-free.json" target="_blank" rel="noreferrer">
+            Open free-plan export
+          </a>
+          <button type="button" className="ui-lab-export-link" onClick={() => downloadJson(buildV2FigmaExport(), 'am-properties-design-tokens-v2.json')}>
+            Download dual-mode JSON
+          </button>
           <a className="ui-lab-export-link" href="/ui-lab/design-tokens-v2.json" target="_blank" rel="noreferrer">
-            Open /ui-lab/design-tokens-v2.json
+            Open dual-mode export
           </a>
         </div>
       </div>
@@ -56,7 +65,7 @@ export default function V2ColorBoard() {
       <div className="ui-lab-group">
         <h4>Direction</h4>
         <ul className="ui-lab-findings">
-          <li data-severity="info"><strong>Two layers</strong><span>Primitives (neutral + status + category) → semantic roles with Light/Dark modes.</span></li>
+          <li data-severity="info"><strong>Two layers</strong><span>Primitives (neutral + status + category) → semantic roles. Dual-mode export kept; free-plan export splits Light/Dark into separate single-mode collections.</span></li>
           <li data-severity="info"><strong>Brand is neutral for now</strong><span>semantic.color.brand* aliases black/white/gray so a future accent can swap without renaming roles.</span></li>
           <li data-severity="info"><strong>Charts share category primitives</strong><span>--chart-series-*, --chart-expense-*, and --color-category-* collapse to semantic.category.*.</span></li>
           <li data-severity="warning"><strong>Not applied yet</strong><span>Do not treat these as live CSS variables. Import into Figma, refine, then bring back.</span></li>
@@ -178,10 +187,19 @@ export default function V2ColorBoard() {
       </div>
 
       <div className="ui-lab-group">
-        <h4>V2 JSON export preview</h4>
+        <h4>Figma Free export (three single-mode collections)</h4>
         <p className="ui-lab-meta">
-          <code>Tokens Studio / DTCG-style + collections.Primitives|Semantic</code>
-          <span>Includes primitive aliases like {'{primitive.neutral.white}'}, Light/Dark $themes, mapping, and contrast metadata.</span>
+          <code>Primitives · Semantic / Light · Semantic / Dark</code>
+          <span>For Figma Starter plans without variable modes. Both semantic collections alias the same Primitives set via {'{Primitives…}'} references. Import Primitives first.</span>
+        </p>
+        <pre className="ui-lab-json">{freeExportPreview}</pre>
+      </div>
+
+      <div className="ui-lab-group">
+        <h4>Dual-mode JSON export (kept for later)</h4>
+        <p className="ui-lab-meta">
+          <code>Tokens Studio / DTCG-style + Light/Dark modes</code>
+          <span>Includes primitive aliases, Light/Dark $themes, mapping, and contrast metadata. Use when your Figma plan supports modes.</span>
         </p>
         <pre className="ui-lab-json">{exportPreview}</pre>
       </div>

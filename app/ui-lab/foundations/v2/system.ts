@@ -59,7 +59,7 @@ export const NEUTRAL = {
 /** Financial / status primitives (user-specified cores + derived soft/border). */
 export const STATUS = {
   positive: {
-    '500': '#008A45',
+    '500': '#008542',
     '400': '#00B85C',
     softLight: '#E6F6EE',
     softDark: 'rgba(0, 184, 92, 0.16)',
@@ -144,7 +144,7 @@ export function primitiveList(): Primitive[] {
 /** Semantic roles — values are primitive paths. Brand aliases neutrals for later swap. */
 export const SEMANTIC: SemanticToken[] = [
   // Background & surface
-  { path: 'semantic.color.page', ref: { light: 'primitive.neutral.white', dark: 'primitive.neutral.1000' }, group: 'background-surface', note: 'White page in light; cold near-black in dark.' },
+  { path: 'semantic.color.page', ref: { light: 'primitive.neutral.white', dark: 'primitive.neutral.950' }, group: 'background-surface', note: 'White page in light; dark page is neutral.950 (#101012).' },
   { path: 'semantic.color.surface', ref: { light: 'primitive.neutral.white', dark: 'primitive.neutral.900' }, group: 'background-surface' },
   { path: 'semantic.color.surface-subtle', ref: { light: 'primitive.neutral.50', dark: 'primitive.neutral.850' }, group: 'background-surface' },
   { path: 'semantic.color.surface-hover', ref: { light: 'primitive.neutral.100', dark: 'primitive.neutral.800' }, group: 'background-surface' },
@@ -158,7 +158,7 @@ export const SEMANTIC: SemanticToken[] = [
   // Text
   { path: 'semantic.color.text-primary', ref: { light: 'primitive.neutral.950', dark: 'primitive.neutral.50' }, group: 'text' },
   { path: 'semantic.color.text-secondary', ref: { light: 'primitive.neutral.600', dark: 'primitive.neutral.400' }, group: 'text', note: '600/400 chosen for AA on page backgrounds.' },
-  { path: 'semantic.color.text-muted', ref: { light: 'primitive.neutral.500', dark: 'primitive.neutral.300' }, group: 'text', note: '400-on-white fails AA; 500/300 used instead.' },
+  { path: 'semantic.color.text-muted', ref: { light: 'primitive.neutral.500', dark: 'primitive.neutral.400' }, group: 'text', note: 'Light uses 500 for AA on white; dark muted is #A1A1AA (neutral.400).' },
   { path: 'semantic.color.text-inverse', ref: { light: 'primitive.neutral.white', dark: 'primitive.neutral.950' }, group: 'text' },
   { path: 'semantic.color.link', ref: { light: 'primitive.neutral.800', dark: 'primitive.neutral.200' }, group: 'text' },
 
@@ -191,8 +191,8 @@ export const SEMANTIC: SemanticToken[] = [
   { path: 'semantic.color.on-brand', ref: { light: 'primitive.neutral.white', dark: 'primitive.neutral.950' }, group: 'brand' },
 
   // Financial status
-  { path: 'semantic.color.positive', ref: { light: 'primitive.positive.500', dark: 'primitive.positive.400' }, group: 'financial-status', note: 'User #008A45 is ~4.45:1 on white — 0.05 under AA normal; OK for large/bold KPI text, or darken slightly in Figma.' },
-  { path: 'semantic.color.on-positive', ref: { light: 'primitive.positive.on.light', dark: 'primitive.positive.on.dark' }, group: 'financial-status', note: 'White on #008A45 is also ~4.45:1.' },
+  { path: 'semantic.color.positive', ref: { light: 'primitive.positive.500', dark: 'primitive.positive.400' }, group: 'financial-status', note: 'Light positive is #008542.' },
+  { path: 'semantic.color.on-positive', ref: { light: 'primitive.positive.on.light', dark: 'primitive.positive.on.dark' }, group: 'financial-status' },
   { path: 'semantic.color.positive-soft', ref: { light: 'primitive.positive.soft.light', dark: 'primitive.positive.soft.dark' }, group: 'financial-status' },
   { path: 'semantic.color.positive-border', ref: { light: 'primitive.positive.border.light', dark: 'primitive.positive.border.dark' }, group: 'financial-status' },
   { path: 'semantic.color.negative', ref: { light: 'primitive.negative.500', dark: 'primitive.negative.400' }, group: 'financial-status' },
@@ -298,7 +298,7 @@ export function contrastChecks(): ContrastCheck[] {
 
 /** Every existing CSS color token → proposed V2 path. */
 export const EXISTING_TO_V2: TokenMapping[] = [
-  { existing: '--color-page', proposed: 'semantic.color.page', status: 'map', detail: 'Light becomes white; dark becomes neutral.1000.' },
+  { existing: '--color-page', proposed: 'semantic.color.page', status: 'map', detail: 'Light becomes white; dark becomes neutral.950 (#101012).' },
   { existing: '--color-surface', proposed: 'semantic.color.surface', status: 'map', detail: '' },
   { existing: '--color-surface-subtle', proposed: 'semantic.color.surface-subtle', status: 'map', detail: '' },
   { existing: '--color-surface-hover', proposed: 'semantic.color.surface-hover', status: 'map', detail: '' },
@@ -466,6 +466,104 @@ export function buildV2FigmaExport() {
         })),
       },
     },
+  };
+}
+
+/**
+ * Figma Starter / free-plan export: three separate single-mode collections.
+ * Semantic / Light and Semantic / Dark both alias into Primitives (no multi-mode collection).
+ */
+export function buildV2FigmaFreeExport() {
+  const primitiveAlias = (ref: string) => {
+    if (!ref.startsWith('primitive.')) return ref;
+    // Tokens Studio cross-set alias into the Primitives token set
+    return `{Primitives.${ref.replace(/^primitive\./, '')}}`;
+  };
+
+  const primitivesVariables = primitiveList().map((p) => ({
+    name: p.path.replace(/^primitive\./, '').replace(/\./g, '/'),
+    type: 'COLOR' as const,
+    valuesByMode: { Value: p.value },
+    description: p.note,
+  }));
+
+  const semanticVariables = (mode: Mode) => SEMANTIC.map((t) => {
+    const ref = typeof t.ref === 'string' ? t.ref : t.ref[mode];
+    const resolved = resolveRef(t.ref, mode);
+    return {
+      name: t.path.replace(/^semantic\./, '').replace(/\./g, '/'),
+      type: 'COLOR' as const,
+      // Resolved hex for importers that don't follow aliases yet
+      valuesByMode: { Value: resolved },
+      // Alias target into the shared Primitives collection
+      aliasByMode: {
+        Value: ref.startsWith('primitive.')
+          ? { collection: 'Primitives', name: ref.replace(/^primitive\./, '').replace(/\./g, '/') }
+          : null,
+      },
+      // Tokens Studio style alias string
+      $value: primitiveAlias(ref),
+      description: t.note,
+    };
+  });
+
+  const primitivesTree = nestFlat(Object.fromEntries(
+    primitiveList().map((p) => {
+      const leaf = p.path.replace(/^primitive\./, '');
+      return [leaf, { $type: 'color', $value: p.value, ...(p.note ? { $description: p.note } : {}) }];
+    })
+  ));
+
+  const semanticTree = (mode: Mode) => nestFlat(Object.fromEntries(SEMANTIC.map((t) => {
+    const ref = typeof t.ref === 'string' ? t.ref : t.ref[mode];
+    return [t.path.replace(/^semantic\./, ''), {
+      $type: 'color',
+      $value: primitiveAlias(ref),
+      ...(t.note ? { $description: t.note } : {}),
+    }];
+  })));
+
+  return {
+    $name: 'AM Properties Color V2 — Figma Free / Starter',
+    $description: 'Proposed only. Three single-mode collections for Figma plans without variable modes. Import Primitives first, then Semantic / Light and Semantic / Dark. Both semantic sets alias the same Primitives variables.',
+    $instructions: [
+      '1. Import or create collection “Primitives” (single mode: Value).',
+      '2. Import “Semantic / Light” (single mode: Value) with aliases into Primitives.',
+      '3. Import “Semantic / Dark” (single mode: Value) with aliases into the same Primitives.',
+      '4. Switch appearance in Figma by swapping which semantic collection is applied — not by changing modes.',
+    ],
+    // DTCG / Tokens Studio token sets (no multi-mode $themes)
+    Primitives: primitivesTree,
+    'Semantic / Light': semanticTree('light'),
+    'Semantic / Dark': semanticTree('dark'),
+    $metadata: {
+      plan: 'figma-free-starter',
+      tokenSetOrder: ['Primitives', 'Semantic / Light', 'Semantic / Dark'],
+      modesPerCollection: 1,
+      corrections: {
+        'semantic.color.page.dark': '#101012 (primitive.neutral.950)',
+        'semantic.color.text-muted.dark': '#A1A1AA (primitive.neutral.400)',
+        'semantic.color.positive.light': '#008542 (primitive.positive.500)',
+      },
+      contrast: contrastChecks(),
+    },
+    collections: [
+      {
+        name: 'Primitives',
+        modes: ['Value'],
+        variables: primitivesVariables,
+      },
+      {
+        name: 'Semantic / Light',
+        modes: ['Value'],
+        variables: semanticVariables('light'),
+      },
+      {
+        name: 'Semantic / Dark',
+        modes: ['Value'],
+        variables: semanticVariables('dark'),
+      },
+    ],
   };
 }
 

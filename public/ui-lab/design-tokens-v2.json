@@ -72,7 +72,7 @@
       },
       "500": {
         "$type": "color",
-        "$value": "#008A45",
+        "$value": "#008542",
         "$description": "Light-mode status core"
       },
       "soft": {
@@ -360,7 +360,7 @@
       "page": {
         "$type": "color",
         "$value": "{primitive.neutral.white}",
-        "$description": "White page in light; cold near-black in dark."
+        "$description": "White page in light; dark page is neutral.950 (#101012)."
       },
       "surface": {
         "$type": "color",
@@ -411,7 +411,7 @@
       "text-muted": {
         "$type": "color",
         "$value": "{primitive.neutral.500}",
-        "$description": "400-on-white fails AA; 500/300 used instead."
+        "$description": "Light uses 500 for AA on white; dark muted is #A1A1AA (neutral.400)."
       },
       "text-inverse": {
         "$type": "color",
@@ -516,12 +516,11 @@
       "positive": {
         "$type": "color",
         "$value": "{primitive.positive.500}",
-        "$description": "User #008A45 is ~4.45:1 on white — 0.05 under AA normal; OK for large/bold KPI text, or darken slightly in Figma."
+        "$description": "Light positive is #008542."
       },
       "on-positive": {
         "$type": "color",
-        "$value": "{primitive.positive.on.light}",
-        "$description": "White on #008A45 is also ~4.45:1."
+        "$value": "{primitive.positive.on.light}"
       },
       "positive-soft": {
         "$type": "color",
@@ -675,8 +674,8 @@
     "color": {
       "page": {
         "$type": "color",
-        "$value": "{primitive.neutral.1000}",
-        "$description": "White page in light; cold near-black in dark."
+        "$value": "{primitive.neutral.950}",
+        "$description": "White page in light; dark page is neutral.950 (#101012)."
       },
       "surface": {
         "$type": "color",
@@ -726,8 +725,8 @@
       },
       "text-muted": {
         "$type": "color",
-        "$value": "{primitive.neutral.300}",
-        "$description": "400-on-white fails AA; 500/300 used instead."
+        "$value": "{primitive.neutral.400}",
+        "$description": "Light uses 500 for AA on white; dark muted is #A1A1AA (neutral.400)."
       },
       "text-inverse": {
         "$type": "color",
@@ -832,12 +831,11 @@
       "positive": {
         "$type": "color",
         "$value": "{primitive.positive.400}",
-        "$description": "User #008A45 is ~4.45:1 on white — 0.05 under AA normal; OK for large/bold KPI text, or darken slightly in Figma."
+        "$description": "Light positive is #008542."
       },
       "on-positive": {
         "$type": "color",
-        "$value": "{primitive.positive.on.dark}",
-        "$description": "White on #008A45 is also ~4.45:1."
+        "$value": "{primitive.positive.on.dark}"
       },
       "positive-soft": {
         "$type": "color",
@@ -1022,7 +1020,7 @@
         "existing": "--color-page",
         "proposed": "semantic.color.page",
         "status": "map",
-        "detail": "Light becomes white; dark becomes neutral.1000."
+        "detail": "Light becomes white; dark becomes neutral.950 (#101012)."
       },
       {
         "existing": "--color-surface",
@@ -1636,9 +1634,9 @@
         "name": "On-positive on positive",
         "mode": "light",
         "foreground": "#FFFFFF",
-        "background": "#008A45",
-        "ratio": 4.45,
-        "aaNormal": false,
+        "background": "#008542",
+        "ratio": 4.74,
+        "aaNormal": true,
         "aaLarge": true
       },
       {
@@ -1653,10 +1651,10 @@
       {
         "name": "Positive on page",
         "mode": "light",
-        "foreground": "#008A45",
+        "foreground": "#008542",
         "background": "#FFFFFF",
-        "ratio": 4.45,
-        "aaNormal": false,
+        "ratio": 4.74,
+        "aaNormal": true,
         "aaLarge": true
       },
       {
@@ -1708,8 +1706,8 @@
         "name": "Text primary on page",
         "mode": "dark",
         "foreground": "#FAFAFA",
-        "background": "#09090B",
-        "ratio": 19.06,
+        "background": "#101012",
+        "ratio": 18.21,
         "aaNormal": true,
         "aaLarge": true
       },
@@ -1717,17 +1715,17 @@
         "name": "Text secondary on page",
         "mode": "dark",
         "foreground": "#A1A1AA",
-        "background": "#09090B",
-        "ratio": 7.76,
+        "background": "#101012",
+        "ratio": 7.42,
         "aaNormal": true,
         "aaLarge": true
       },
       {
         "name": "Text muted on page",
         "mode": "dark",
-        "foreground": "#D4D4D8",
-        "background": "#09090B",
-        "ratio": 13.46,
+        "foreground": "#A1A1AA",
+        "background": "#101012",
+        "ratio": 7.42,
         "aaNormal": true,
         "aaLarge": true
       },
@@ -1762,8 +1760,8 @@
         "name": "Positive on page",
         "mode": "dark",
         "foreground": "#00B85C",
-        "background": "#09090B",
-        "ratio": 7.59,
+        "background": "#101012",
+        "ratio": 7.25,
         "aaNormal": true,
         "aaLarge": true
       },
@@ -1771,8 +1769,8 @@
         "name": "Negative on page",
         "mode": "dark",
         "foreground": "#FF453A",
-        "background": "#09090B",
-        "ratio": 5.84,
+        "background": "#101012",
+        "ratio": 5.58,
         "aaNormal": true,
         "aaLarge": true
       },
@@ -1780,8 +1778,8 @@
         "name": "Warning on page",
         "mode": "dark",
         "foreground": "#D99B16",
-        "background": "#09090B",
-        "ratio": 8.2,
+        "background": "#101012",
+        "ratio": 7.83,
         "aaNormal": true,
         "aaLarge": true
       },
@@ -1789,8 +1787,8 @@
         "name": "Category maintenance on page",
         "mode": "dark",
         "foreground": "#FB923C",
-        "background": "#09090B",
-        "ratio": 8.79,
+        "background": "#101012",
+        "ratio": 8.4,
         "aaNormal": true,
         "aaLarge": true
       },
@@ -1798,8 +1796,8 @@
         "name": "Category management on page",
         "mode": "dark",
         "foreground": "#A5B4FC",
-        "background": "#09090B",
-        "ratio": 9.98,
+        "background": "#101012",
+        "ratio": 9.53,
         "aaNormal": true,
         "aaLarge": true
       },
@@ -1807,8 +1805,8 @@
         "name": "Category mortgage on page",
         "mode": "dark",
         "foreground": "#93C5FD",
-        "background": "#09090B",
-        "ratio": 11.03,
+        "background": "#101012",
+        "ratio": 10.54,
         "aaNormal": true,
         "aaLarge": true
       }
@@ -1929,7 +1927,7 @@
           "name": "positive/500",
           "type": "COLOR",
           "valuesByMode": {
-            "Value": "#008A45"
+            "Value": "#008542"
           },
           "description": "Light-mode status core"
         },
@@ -2338,13 +2336,13 @@
           "type": "COLOR",
           "valuesByMode": {
             "Light": "#FFFFFF",
-            "Dark": "#09090B"
+            "Dark": "#101012"
           },
           "aliasByMode": {
             "Light": "primitive.neutral.white",
-            "Dark": "primitive.neutral.1000"
+            "Dark": "primitive.neutral.950"
           },
-          "description": "White page in light; cold near-black in dark."
+          "description": "White page in light; dark page is neutral.950 (#101012)."
         },
         {
           "name": "color/surface",
@@ -2485,13 +2483,13 @@
           "type": "COLOR",
           "valuesByMode": {
             "Light": "#71717A",
-            "Dark": "#D4D4D8"
+            "Dark": "#A1A1AA"
           },
           "aliasByMode": {
             "Light": "primitive.neutral.500",
-            "Dark": "primitive.neutral.300"
+            "Dark": "primitive.neutral.400"
           },
-          "description": "400-on-white fails AA; 500/300 used instead."
+          "description": "Light uses 500 for AA on white; dark muted is #A1A1AA (neutral.400)."
         },
         {
           "name": "color/text-inverse",
@@ -2789,14 +2787,14 @@
           "name": "color/positive",
           "type": "COLOR",
           "valuesByMode": {
-            "Light": "#008A45",
+            "Light": "#008542",
             "Dark": "#00B85C"
           },
           "aliasByMode": {
             "Light": "primitive.positive.500",
             "Dark": "primitive.positive.400"
           },
-          "description": "User #008A45 is ~4.45:1 on white — 0.05 under AA normal; OK for large/bold KPI text, or darken slightly in Figma."
+          "description": "Light positive is #008542."
         },
         {
           "name": "color/on-positive",
@@ -2808,8 +2806,7 @@
           "aliasByMode": {
             "Light": "primitive.positive.on.light",
             "Dark": "primitive.positive.on.dark"
-          },
-          "description": "White on #008A45 is also ~4.45:1."
+          }
         },
         {
           "name": "color/positive-soft",
@@ -2936,7 +2933,7 @@
           "name": "chart/income",
           "type": "COLOR",
           "valuesByMode": {
-            "Light": "#008A45",
+            "Light": "#008542",
             "Dark": "#00B85C"
           },
           "aliasByMode": {
