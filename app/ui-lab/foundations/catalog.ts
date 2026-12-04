@@ -821,6 +821,93 @@ export const FINDINGS: Finding[] = [
   },
 ];
 
+/**
+ * Dedicated typography export for Figma text-style review.
+ * Existing tokens + audit only — does not invent a simplified scale.
+ */
+export function buildTypographyExport() {
+  const byGroup = (group: TypeTokenRow['group']) =>
+    Object.fromEntries(
+      TYPE_TOKENS.filter((token) => token.group === group).map((token) => [
+        token.name.replace(/^--/, ''),
+        {
+          $type: group === 'family' || group === 'composite' ? 'string' : 'number',
+          $value: token.value,
+          ...(token.resolvesTo ? { resolvesTo: token.resolvesTo } : {}),
+          ...(token.mobileValue ? { mobileValue: token.mobileValue } : {}),
+          ...(token.note ? { $description: token.note } : {}),
+        },
+      ])
+    );
+
+  const semanticRoles = TYPE_SCALE.map((role) => ({
+    name: role.role,
+    kind: role.kind,
+    // Shape suitable for reviewing as Figma text styles later (not yet simplified).
+    textStyle: {
+      fontFamily: 'Inter',
+      fontSize: role.size,
+      lineHeight: role.line,
+      fontWeight: Number(role.weight),
+      letterSpacing: null as string | null,
+      mobileFontSize: role.mobileSize ?? null,
+    },
+    tokens: {
+      size: role.sizeToken.replace(/^--/, ''),
+      lineHeight: role.lineToken.replace(/^--/, ''),
+      weight: role.weightToken.replace(/^--/, ''),
+    },
+    aliasesTo: role.aliasesTo ?? null,
+    note: role.note ?? null,
+    sample: role.sample,
+  }));
+
+  return {
+    $name: 'AM Properties Typography (existing)',
+    $description:
+      'Existing typography only — for review and simplification before importing Figma text styles. Production CSS is unchanged.',
+    $instructions: [
+      '1. Review semanticRoles as candidate text styles; collapse aliases (KPI, Button, Caption, Table header) if desired.',
+      '2. Decide whether Compact (13px) and Control mobile (15px) stay as named steps.',
+      '3. Add letter-spacing tokens — none exist today; see letterSpacing.usage for ad-hoc values.',
+      '4. Absorb or drop hardcodedSizes before cutting over the product.',
+      '5. Do not treat this file as a finalized Figma import until the scale is simplified.',
+    ],
+    meta: {
+      source: 'app/design-tokens.css',
+      auditedSurfaces: ['app/', 'components/'],
+      productionChanged: false,
+      letterSpacingTokenized: false,
+      fontFamilyPrimary: 'Inter',
+      mobileBreakpoint: 'max-width: 767px',
+    },
+    fontFamily: byGroup('family'),
+    sizes: byGroup('size'),
+    lineHeights: byGroup('line'),
+    weights: byGroup('weight'),
+    composites: byGroup('composite'),
+    aliases: byGroup('alias'),
+    semanticRoles,
+    letterSpacing: {
+      tokenized: false,
+      note: 'No --tracking-* / --letter-spacing-* tokens exist. Values below are hardcoded in component CSS.',
+      usage: LETTER_SPACING_USAGE,
+    },
+    hardcoded: {
+      fontSizes: HARDCODED_TYPE_SIZES,
+      note: 'Raw font-size literals outside --type-* tokens (excl. ui-lab). Line-height and tracking bypasses are summarized in findings.',
+    },
+    inconsistencies: TYPE_FINDINGS,
+    mobileOverrides: {
+      'type-display-size': { desktop: '56px', mobile: '44px' },
+      'type-page-title-size': { desktop: '36px', mobile: '32px' },
+      'type-section-title-size': { desktop: '24px', mobile: '22px' },
+      'type-control-size': { desktop: '16px', mobile: '15px' },
+      note: 'Button aliases control, so button size also becomes 15px below 768px.',
+    },
+  };
+}
+
 export function buildFigmaExport() {
   const primitives = buildPrimitiveSwatches();
   return {

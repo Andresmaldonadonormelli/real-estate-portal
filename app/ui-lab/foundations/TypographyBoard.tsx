@@ -1,15 +1,27 @@
 'use client';
 
+import { useMemo } from 'react';
 import {
   HARDCODED_TYPE_SIZES,
   LETTER_SPACING_USAGE,
   TYPE_FINDINGS,
   TYPE_SCALE,
   TYPE_TOKENS,
+  buildTypographyExport,
 } from './catalog';
 
 function copyText(value: string) {
   void navigator.clipboard?.writeText(value);
+}
+
+function downloadJson(payload: unknown, filename: string) {
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 const TOKEN_GROUPS: { id: (typeof TYPE_TOKENS)[number]['group']; label: string }[] = [
@@ -22,6 +34,8 @@ const TOKEN_GROUPS: { id: (typeof TYPE_TOKENS)[number]['group']; label: string }
 ];
 
 export default function TypographyBoard() {
+  const exportPreview = useMemo(() => JSON.stringify(buildTypographyExport(), null, 2), []);
+
   return (
     <section className="ui-lab-section ui-lab-typography">
       <div className="ui-lab-foundations-head">
@@ -29,8 +43,21 @@ export default function TypographyBoard() {
           <h2>Typography</h2>
           <p>
             Audit of the existing type system in <code>app/design-tokens.css</code> — sizes, line heights,
-            weights, and composites. No new tokens and no production changes. Refine the scale in Figma first.
+            weights, and composites. No new tokens and no production changes. Download the JSON to review and
+            simplify in Figma before importing text styles.
           </p>
+        </div>
+        <div className="ui-lab-export-actions">
+          <button
+            type="button"
+            className="ui-lab-export"
+            onClick={() => downloadJson(buildTypographyExport(), 'am-properties-design-tokens-typography.json')}
+          >
+            Download typography JSON
+          </button>
+          <a className="ui-lab-export-link" href="/ui-lab/design-tokens-typography.json" target="_blank" rel="noreferrer">
+            Open /ui-lab/design-tokens-typography.json
+          </a>
         </div>
       </div>
 
@@ -202,6 +229,15 @@ export default function TypographyBoard() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="ui-lab-group">
+        <h4>JSON export preview</h4>
+        <Meta
+          source="buildTypographyExport()"
+          used="Same payload as the download button: tokens, semantic roles, letter-spacing usage, hardcoded sizes, and inconsistencies. Review/simplify before Figma text styles."
+        />
+        <pre className="ui-lab-json">{exportPreview}</pre>
       </div>
     </section>
   );
