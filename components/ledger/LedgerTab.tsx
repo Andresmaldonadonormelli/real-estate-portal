@@ -19,6 +19,7 @@ import { classifyWithRules, type TransactionRule } from '@/lib/transactionRules'
 import AddTransactionModal from '@/components/transactions/AddTransactionModal';
 import TransactionDetailModal, { ChaseMark } from '@/components/transactions/TransactionDetailModal';
 import Toast from '@/components/common/Toast';
+import { dropPendingRentSuggestions } from '@/lib/rentSuggestions';
 import { cachedSupabaseRequest, invalidateSupabaseCache, PROPERTY_FIELDS, TRANSACTION_FIELDS, UNIT_FIELDS } from '@/lib/supabaseData';
 import { Button } from '@/components/ui/Button';
 import { Modal as UiModal } from '@/components/ui/Modal';
@@ -85,7 +86,7 @@ export default function LedgerTab({ selectedPropertyId, onSelectedPropertyChange
       ]), 8000, 'Ledger data took too long to load. Please retry.');
       const err=t.error||p.error||u.error;
       if(err) throw err;
-      setTransactions((t.data||[]) as Transaction[]); setProperties((p.data||[]) as Property[]); setUnits((u.data||[]) as Unit[]);
+      setTransactions(dropPendingRentSuggestions((t.data||[]) as Transaction[])); setProperties((p.data||[]) as Property[]); setUnits((u.data||[]) as Unit[]);
       const links=await supabase.from('transaction_documents').select('transaction_id');
       if(!links.error){const counts:Record<string,number>={};(links.data||[]).forEach((x:any)=>counts[x.transaction_id]=(counts[x.transaction_id]||0)+1);setAttachmentCounts(counts);}
     } catch(e) {

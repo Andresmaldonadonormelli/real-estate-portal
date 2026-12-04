@@ -95,7 +95,7 @@ export default function PropertyEditPage({ propertyId }: { propertyId: string })
       const unitPatch = { unit_number: unit.unit_number.trim(), current_rent: num(unit.current_rent), occupied: unit.occupied };
       if (unit.isNew) {
         if (!user || !unit.unit_number.trim()) continue;
-        const inserted = await supabase.from('units').insert({ ...unitPatch, user_id: user.id, property_id: property.id, tenant_name: '', bedroom_count: 0, bathroom_count: 0, sqft: 0, recurring_rent_enabled: true });
+        const inserted = await supabase.from('units').insert({ ...unitPatch, user_id: user.id, property_id: property.id, tenant_name: '', bedroom_count: 0, bathroom_count: 0, sqft: 0 });
         if (inserted.error) { setSaving(false); setError(inserted.error.message); return; }
       } else {
         const updated = await supabase.from('units').update(unitPatch).eq('id', unit.id);

@@ -21,7 +21,7 @@ const emptyProperty = {
 };
 
 const emptyUnit = {
-  property_id: '', unit_number: '', bedroom_count: '', bathroom_count: '', sqft: '', current_rent: '', tenant_name: '', occupied: false, recurring_rent_enabled: true,
+  property_id: '', unit_number: '', bedroom_count: '', bathroom_count: '', sqft: '', current_rent: '', tenant_name: '', occupied: false,
 };
 
 export default function PropertiesPage() {
@@ -174,7 +174,7 @@ export default function PropertiesPage() {
       unit_number: unitForm.unit_number.trim(),
       bedroom_count: Number(unitForm.bedroom_count || 0), bathroom_count: Number(unitForm.bathroom_count || 0),
       sqft: Number(unitForm.sqft || 0), current_rent: Number(unitForm.current_rent || 0),
-      tenant_name: unitForm.tenant_name.trim(), occupied: unitForm.occupied, recurring_rent_enabled: unitForm.recurring_rent_enabled,
+      tenant_name: unitForm.tenant_name.trim(), occupied: unitForm.occupied,
     };
     const result = editingUnit
       ? await supabase.from('units').update(payload).eq('id', editingUnit.id)
@@ -244,7 +244,7 @@ export default function PropertiesPage() {
               <p style={{margin:0,fontSize:'var(--type-small-size)',lineHeight:'var(--type-small-line)',color:'var(--text-secondary)'}}>Mortgage payments come from linked bank imports. Keep mortgage details for amortization and Improve projections.</p>
               <Field label="Management fee %"><input type="number" min="0" max="100" step="0.1" value={propertyForm.management_fee_percent} onChange={e => setPropertyForm({ ...propertyForm, management_fee_percent: e.target.value })} style={inputStyle} /></Field>
               <Field label="Property image"><input type="file" accept="image/*" onChange={e => setPropertyImage(e.target.files?.[0] || null)} style={inputStyle} /></Field>
-              <div style={{ fontSize: 'var(--type-label-size)', lineHeight:'var(--type-label-line)', color: 'var(--text-secondary)' }}>Management fee tracking stays available for payout splits and rent confirmation.</div>
+              <div style={{ fontSize: 'var(--type-label-size)', lineHeight:'var(--type-label-line)', color: 'var(--text-secondary)' }}>Management fee tracking stays available for payout splits.</div>
             </div>}
             <button className="mobile-sheet-submit" disabled={saving} style={primaryButton}>{saving ? 'Saving…' : 'Save property'}</button>
             {editingProperty && <div className="danger-zone">
@@ -283,7 +283,6 @@ export default function PropertiesPage() {
             <div style={twoCol}><Field label="Sqft"><input type="number" min="0" value={unitForm.sqft} onChange={e => setUnitForm({ ...unitForm, sqft: e.target.value })} style={inputStyle} /></Field><Field label="Monthly rent"><input type="number" min="0" step="0.01" value={unitForm.current_rent} onChange={e => setUnitForm({ ...unitForm, current_rent: e.target.value })} style={inputStyle} /></Field></div>
             <Field label="Tenant"><input value={unitForm.tenant_name} onChange={e => setUnitForm({ ...unitForm, tenant_name: e.target.value })} style={inputStyle} /></Field>
             <label style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', fontSize: 'var(--type-small-size)', lineHeight:'var(--type-small-line)' }}><input type="checkbox" checked={unitForm.occupied} onChange={e => setUnitForm({ ...unitForm, occupied: e.target.checked })} /> Occupied</label>
-            <label style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', fontSize: 'var(--type-small-size)', lineHeight:'var(--type-small-line)' }}><input type="checkbox" checked={unitForm.recurring_rent_enabled} onChange={e => setUnitForm({ ...unitForm, recurring_rent_enabled: e.target.checked })} /> Create pending rent each month</label>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>{editingUnit ? <button type="button" onClick={() => deleteUnit(editingUnit)} style={dangerButton}>Delete unit</button> : <span />}<button disabled={saving} style={primaryButton}>{saving ? 'Saving…' : 'Save unit'}</button></div>
           </form>
         </Modal>
