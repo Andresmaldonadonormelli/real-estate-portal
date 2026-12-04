@@ -46,9 +46,9 @@ export const LAB_NAV: LabNavGroup[] = [
     items: [
       { id: 'foundations/colors', label: 'Colors', versions: ['current', 'proposed'], status: 'ready' },
       { id: 'foundations/typography', label: 'Typography', versions: ['current', 'proposed'], status: 'ready' },
-      { id: 'foundations/spacing', label: 'Spacing & sizing', versions: ['current'], status: 'ready' },
-      { id: 'foundations/radius', label: 'Radius', versions: ['current'], status: 'ready' },
-      { id: 'foundations/borders-shadows', label: 'Borders & shadows', versions: ['current'], status: 'ready' },
+      { id: 'foundations/spacing', label: 'Spacing & sizing', versions: ['current', 'proposed'], status: 'ready' },
+      { id: 'foundations/radius', label: 'Radius', versions: ['current', 'proposed'], status: 'ready' },
+      { id: 'foundations/borders-shadows', label: 'Borders & shadows', versions: ['current', 'proposed'], status: 'ready' },
       { id: 'foundations/iconography', label: 'Iconography', versions: ['current'], status: 'planned' },
     ],
   },

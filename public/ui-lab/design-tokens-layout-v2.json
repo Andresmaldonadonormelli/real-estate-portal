@@ -1,0 +1,682 @@
+{
+  "$name": "AM Properties Layout Foundations V2 (proposed)",
+  "$description": "Proposed spacing, sizing, radius, borders, and shadows. Color roles come from Color V2. Not applied to production CSS.",
+  "$instructions": [
+    "1. Review Proposed tabs in UI Lab (Spacing & sizing, Radius, Borders & shadows).",
+    "2. Import Tokens Studio number + shadow JSON files for Figma variables / effect styles.",
+    "3. Use migration mappings before swapping production tokens.",
+    "4. Keep Color V2 and Typography V2 as separate exports."
+  ],
+  "meta": {
+    "productionChanged": false,
+    "source": "UI Lab · Layout Foundations V2",
+    "relatedExports": {
+      "numbersTokensStudio": "/ui-lab/design-tokens-layout-v2-numbers.json",
+      "shadowsTokensStudio": "/ui-lab/design-tokens-layout-v2-shadows.json",
+      "colorV2": "/ui-lab/design-tokens-v2.json",
+      "typographyV2": "/ui-lab/design-tokens-typography-v2.json",
+      "layoutCurrent": "/ui-lab/design-tokens-layout.json"
+    },
+    "groups": [
+      "spacing",
+      "sizing",
+      "radius",
+      "borders",
+      "shadows",
+      "mappings"
+    ]
+  },
+  "notes": [
+    {
+      "severity": "info",
+      "title": "Clearer scales",
+      "detail": "Space adds 2 / 48 / 64 / 80; radius collapses to 0·4·8·12·16·24·pill; shadows are none / small / medium / large with mode-specific values."
+    },
+    {
+      "severity": "info",
+      "title": "Color V2 for borders & focus",
+      "detail": "Border and focus colors reuse semantic.color.border, border-strong, and focus — no new color values in Layout V2."
+    },
+    {
+      "severity": "info",
+      "title": "Cards default to none",
+      "detail": "Elevation is opt-in. Cards and page sections use shadow.none by default; small/medium/large reserved for menus, floating UI, and overlays."
+    },
+    {
+      "severity": "warning",
+      "title": "Proposed only",
+      "detail": "Not applied to production CSS or app components. Import into Figma, refine, then bring back."
+    }
+  ],
+  "spacing": {
+    "scale": [
+      {
+        "name": "space.2",
+        "px": 2,
+        "role": "optical",
+        "note": "Optical adjustments only — hairlines, icon nudges."
+      },
+      {
+        "name": "space.4",
+        "px": 4,
+        "role": "scale"
+      },
+      {
+        "name": "space.8",
+        "px": 8,
+        "role": "scale"
+      },
+      {
+        "name": "space.12",
+        "px": 12,
+        "role": "scale"
+      },
+      {
+        "name": "space.16",
+        "px": 16,
+        "role": "scale",
+        "note": "Suggested mobile page padding."
+      },
+      {
+        "name": "space.20",
+        "px": 20,
+        "role": "scale"
+      },
+      {
+        "name": "space.24",
+        "px": 24,
+        "role": "scale"
+      },
+      {
+        "name": "space.32",
+        "px": 32,
+        "role": "scale",
+        "note": "Suggested desktop page padding."
+      },
+      {
+        "name": "space.40",
+        "px": 40,
+        "role": "scale"
+      },
+      {
+        "name": "space.48",
+        "px": 48,
+        "role": "scale"
+      },
+      {
+        "name": "space.64",
+        "px": 64,
+        "role": "scale"
+      },
+      {
+        "name": "space.80",
+        "px": 80,
+        "role": "scale"
+      }
+    ],
+    "pagePadding": {
+      "desktop": {
+        "name": "space.page.desktop",
+        "px": 32,
+        "mapsTo": "space.32"
+      },
+      "mobile": {
+        "name": "space.page.mobile",
+        "px": 16,
+        "mapsTo": "space.16"
+      }
+    },
+    "opticalRule": "Use space.2 only for small optical adjustments."
+  },
+  "sizing": {
+    "controlHeights": [
+      {
+        "name": "control.height.sm",
+        "px": 32,
+        "group": "control",
+        "note": "Compact controls."
+      },
+      {
+        "name": "control.height.md",
+        "px": 40,
+        "group": "control",
+        "note": "Default desktop control."
+      },
+      {
+        "name": "control.height.lg",
+        "px": 48,
+        "group": "control",
+        "note": "Default mobile control."
+      }
+    ],
+    "defaults": {
+      "desktop": "control.height.md (40px)",
+      "mobile": "control.height.lg (48px)"
+    },
+    "icons": [
+      {
+        "name": "icon.12",
+        "px": 12,
+        "group": "icon"
+      },
+      {
+        "name": "icon.16",
+        "px": 16,
+        "group": "icon"
+      },
+      {
+        "name": "icon.20",
+        "px": 20,
+        "group": "icon"
+      },
+      {
+        "name": "icon.24",
+        "px": 24,
+        "group": "icon"
+      },
+      {
+        "name": "icon.32",
+        "px": 32,
+        "group": "icon"
+      }
+    ],
+    "tableRows": [
+      {
+        "name": "table.row.sm",
+        "px": 40,
+        "group": "table"
+      },
+      {
+        "name": "table.row.md",
+        "px": 48,
+        "group": "table"
+      },
+      {
+        "name": "table.row.lg",
+        "px": 64,
+        "group": "table"
+      }
+    ],
+    "touch": [
+      {
+        "name": "touch.min",
+        "px": 44,
+        "group": "touch",
+        "note": "Minimum mobile touch target."
+      }
+    ],
+    "mobileBreakpoint": "max-width: 767px"
+  },
+  "radius": {
+    "scale": [
+      {
+        "name": "radius.none",
+        "px": 0,
+        "usage": "Flush edges, dividers."
+      },
+      {
+        "name": "radius.sm",
+        "px": 4,
+        "usage": "Chart bars, checkboxes."
+      },
+      {
+        "name": "radius.md",
+        "px": 8,
+        "usage": "Inputs."
+      },
+      {
+        "name": "radius.lg",
+        "px": 12,
+        "usage": "Cards, dropdowns."
+      },
+      {
+        "name": "radius.xl",
+        "px": 16,
+        "usage": "Popovers."
+      },
+      {
+        "name": "radius.2xl",
+        "px": 24,
+        "usage": "Modals."
+      },
+      {
+        "name": "radius.pill",
+        "px": 999,
+        "usage": "Buttons, chips."
+      }
+    ],
+    "usage": {
+      "chartBarsCheckboxes": "radius.sm",
+      "inputs": "radius.md",
+      "cardsDropdowns": "radius.lg",
+      "popovers": "radius.xl",
+      "modals": "radius.2xl",
+      "buttonsChips": "radius.pill"
+    }
+  },
+  "borders": {
+    "width": {
+      "name": "border.width",
+      "px": 1
+    },
+    "focusWidth": {
+      "name": "focus.outline.width",
+      "px": 2
+    },
+    "focusOffset": {
+      "name": "focus.outline.offset",
+      "px": 2
+    },
+    "colorsFromColorV2": [
+      {
+        "role": "border",
+        "path": "semantic.color.border"
+      },
+      {
+        "role": "border-strong",
+        "path": "semantic.color.border-strong"
+      },
+      {
+        "role": "focus",
+        "path": "semantic.color.focus"
+      }
+    ],
+    "focusRule": "outline: 2px solid semantic.color.focus; outline-offset: 2px (or −2px inset where layout requires).",
+    "note": "Do not invent new border/focus colors — reuse Color V2 semantics."
+  },
+  "shadows": {
+    "tokens": [
+      {
+        "name": "shadow.none",
+        "role": "none",
+        "usage": "Default for cards and page sections.",
+        "cssLight": "none",
+        "cssDark": "none",
+        "light": "none",
+        "dark": "none"
+      },
+      {
+        "name": "shadow.sm",
+        "role": "small",
+        "usage": "Subtle lift — chips, pressed states, light floating affordances.",
+        "cssLight": "0px 1px 3px 0px rgba(0,0,0,0.10)",
+        "cssDark": "0px 1px 3px 0px rgba(0,0,0,0.30)",
+        "light": [
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.10)"
+          }
+        ],
+        "dark": [
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.30)"
+          }
+        ]
+      },
+      {
+        "name": "shadow.md",
+        "role": "medium",
+        "usage": "Dropdowns, popovers, menus.",
+        "cssLight": "0px 4px 16px 0px rgba(0,0,0,0.08), 0px 1px 4px 0px rgba(0,0,0,0.04)",
+        "cssDark": "0px 4px 16px 0px rgba(0,0,0,0.35), 0px 1px 4px 0px rgba(0,0,0,0.20)",
+        "light": [
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 16,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.08)"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 4,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.04)"
+          }
+        ],
+        "dark": [
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 16,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.35)"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "blur": 4,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.20)"
+          }
+        ]
+      },
+      {
+        "name": "shadow.lg",
+        "role": "large",
+        "usage": "Modals, drawers, toasts.",
+        "cssLight": "0px 16px 48px 0px rgba(0,0,0,0.12), 0px 4px 12px 0px rgba(0,0,0,0.06)",
+        "cssDark": "0px 16px 48px 0px rgba(0,0,0,0.50), 0px 4px 12px 0px rgba(0,0,0,0.25)",
+        "light": [
+          {
+            "x": 0,
+            "y": 16,
+            "blur": 48,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.12)"
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.06)"
+          }
+        ],
+        "dark": [
+          {
+            "x": 0,
+            "y": 16,
+            "blur": 48,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.50)"
+          },
+          {
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "spread": 0,
+            "color": "rgba(0,0,0,0.25)"
+          }
+        ]
+      }
+    ],
+    "defaultForCards": "shadow.none"
+  },
+  "mappings": [
+    {
+      "existing": "--space-1 (4px)",
+      "proposed": "space.4",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--space-2 (8px)",
+      "proposed": "space.8",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--space-3 (12px)",
+      "proposed": "space.12",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--space-4 (16px)",
+      "proposed": "space.16",
+      "status": "map",
+      "detail": "Also suggested mobile page padding."
+    },
+    {
+      "existing": "--space-5 (20px)",
+      "proposed": "space.20",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--space-6 (24px)",
+      "proposed": "space.24",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--space-8 (32px)",
+      "proposed": "space.32",
+      "status": "map",
+      "detail": "Also suggested desktop page padding."
+    },
+    {
+      "existing": "--space-10 (40px)",
+      "proposed": "space.40",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "hardcoded 2px nudges",
+      "proposed": "space.2",
+      "status": "absorb",
+      "detail": "Optical only."
+    },
+    {
+      "existing": "hardcoded 18 / 26 / 28px",
+      "proposed": "space.16|20|24|32",
+      "status": "consolidate",
+      "detail": "Snap to nearest V2 step."
+    },
+    {
+      "existing": "hardcoded 48 / 64 / 80px gaps",
+      "proposed": "space.48|64|80",
+      "status": "absorb",
+      "detail": "New explicit steps."
+    },
+    {
+      "existing": "--theme-section-padding",
+      "proposed": "space.20",
+      "status": "retire",
+      "detail": "Use space scale directly."
+    },
+    {
+      "existing": "--theme-section-gap",
+      "proposed": "space.16",
+      "status": "retire",
+      "detail": "Use space scale directly."
+    },
+    {
+      "existing": "--control-height-desktop / --control-height",
+      "proposed": "control.height.md",
+      "status": "map",
+      "detail": "40px default desktop."
+    },
+    {
+      "existing": "--control-height-mobile",
+      "proposed": "control.height.lg",
+      "status": "map",
+      "detail": "48px default mobile."
+    },
+    {
+      "existing": "--control-height-segment (34→48)",
+      "proposed": "control.height.sm|lg",
+      "status": "consolidate",
+      "detail": "Prefer 32 compact / 48 mobile."
+    },
+    {
+      "existing": "--control-height-tab (42)",
+      "proposed": "control.height.md",
+      "status": "consolidate",
+      "detail": "Snap to 40."
+    },
+    {
+      "existing": "--control-height-nav (44)",
+      "proposed": "touch.min",
+      "status": "map",
+      "detail": "Touch target floor; visual control may still be 40/48."
+    },
+    {
+      "existing": "hardcoded 36px heights",
+      "proposed": "control.height.sm|md",
+      "status": "consolidate",
+      "detail": "Snap to 32 or 40."
+    },
+    {
+      "existing": "--icon-sm (16)",
+      "proposed": "icon.16",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--icon-md (18)",
+      "proposed": "icon.16|20",
+      "status": "consolidate",
+      "detail": "18 sits between steps — pick 16 or 20."
+    },
+    {
+      "existing": "--icon-nav (23) / --icon-nav-mobile (26)",
+      "proposed": "icon.24|32",
+      "status": "consolidate",
+      "detail": ""
+    },
+    {
+      "existing": "Lucide size={14}",
+      "proposed": "icon.12|16",
+      "status": "consolidate",
+      "detail": ""
+    },
+    {
+      "existing": "--radius-bar (4)",
+      "proposed": "radius.sm",
+      "status": "map",
+      "detail": "Charts / checkboxes."
+    },
+    {
+      "existing": "--radius-control-compact / --radius / --theme-control-radius (8)",
+      "proposed": "radius.md",
+      "status": "map",
+      "detail": "Inputs."
+    },
+    {
+      "existing": "--radius-control / --radius-lg (12)",
+      "proposed": "radius.lg",
+      "status": "map",
+      "detail": "Cards & dropdowns in V2 (was default control)."
+    },
+    {
+      "existing": "--radius-module / --theme-module-radius / --theme-section-radius (16)",
+      "proposed": "radius.xl",
+      "status": "map",
+      "detail": "Popovers in V2; cards move to 12."
+    },
+    {
+      "existing": "--radius-navigation (18)",
+      "proposed": "radius.lg|xl",
+      "status": "retire",
+      "detail": "Drop odd step."
+    },
+    {
+      "existing": "--radius-card (20)",
+      "proposed": "radius.lg",
+      "status": "consolidate",
+      "detail": "Cards → 12."
+    },
+    {
+      "existing": "--radius-shell / --theme-shell-radius (22)",
+      "proposed": "radius.lg|2xl",
+      "status": "retire",
+      "detail": "Drop odd step."
+    },
+    {
+      "existing": "--radius-large / --radius-sheet (24)",
+      "proposed": "radius.2xl",
+      "status": "map",
+      "detail": "Modals."
+    },
+    {
+      "existing": "--radius-pill (999)",
+      "proposed": "radius.pill",
+      "status": "map",
+      "detail": "Buttons & chips."
+    },
+    {
+      "existing": "hardcoded 2 / 3 / 6 / 7 / 15 / 28px radii",
+      "proposed": "radius.sm|md|lg|pill",
+      "status": "consolidate",
+      "detail": ""
+    },
+    {
+      "existing": "--border-width (1)",
+      "proposed": "border.width",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--color-border / --border-color / --border-subtle",
+      "proposed": "semantic.color.border (Color V2)",
+      "status": "map",
+      "detail": "No new Layout color."
+    },
+    {
+      "existing": "--color-border-strong / --border-strong",
+      "proposed": "semantic.color.border-strong (Color V2)",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--color-focus / --focus-ring / --theme-focus",
+      "proposed": "semantic.color.focus (Color V2) + focus.outline.*",
+      "status": "map",
+      "detail": "2px outline + 2px offset."
+    },
+    {
+      "existing": "ad-hoc box-shadow focus rings",
+      "proposed": "focus.outline.width/offset",
+      "status": "consolidate",
+      "detail": "Prefer outline for keyboard visibility."
+    },
+    {
+      "existing": "--shadow-card (breakpoint-gated)",
+      "proposed": "shadow.none",
+      "status": "map",
+      "detail": "Cards default to none."
+    },
+    {
+      "existing": "--shadow-card-hover",
+      "proposed": "shadow.sm|md",
+      "status": "consolidate",
+      "detail": "Opt-in elevation."
+    },
+    {
+      "existing": "--shadow-popover",
+      "proposed": "shadow.md",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--shadow-overlay",
+      "proposed": "shadow.lg",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--shadow-toast",
+      "proposed": "shadow.lg",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--shadow-slider",
+      "proposed": "shadow.sm",
+      "status": "map",
+      "detail": ""
+    },
+    {
+      "existing": "--card-shadow / --theme-shadow-card",
+      "proposed": "shadow.none",
+      "status": "retire",
+      "detail": "Aliases removed."
+    },
+    {
+      "existing": "hardcoded modal/sheet/nav shadows",
+      "proposed": "shadow.md|lg",
+      "status": "absorb",
+      "detail": ""
+    }
+  ]
+}

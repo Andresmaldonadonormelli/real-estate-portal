@@ -1,0 +1,173 @@
+{
+  "$name": "AM Properties Layout V2 Shadows (Tokens Studio)",
+  "$description": "Clean Tokens Studio boxShadow tokens for Light and Dark effect styles. Cards/sections default to none. Not production CSS.",
+  "$instructions": [
+    "1. Import Light and Dark token sets (or use $themes below).",
+    "2. Create Figma Effect Styles from shadow.none / sm / md / lg.",
+    "3. Assign Light set to Light theme and Dark set to Dark theme.",
+    "4. Keep Color V2 separate — shadow colors are intentional black alphas."
+  ],
+  "meta": {
+    "productionChanged": false,
+    "roles": {
+      "none": "Cards, page sections",
+      "sm": "Subtle lift",
+      "md": "Dropdowns, popovers, menus",
+      "lg": "Modals, drawers, toasts"
+    }
+  },
+  "light": {
+    "shadow": {
+      "none": {
+        "$type": "boxShadow",
+        "$value": {
+          "x": "0",
+          "y": "0",
+          "blur": "0",
+          "spread": "0",
+          "color": "rgba(0,0,0,0)",
+          "type": "dropShadow"
+        },
+        "$description": "No elevation — use for cards and page sections."
+      },
+      "sm": {
+        "$type": "boxShadow",
+        "$value": {
+          "x": "0",
+          "y": "1",
+          "blur": "3",
+          "spread": "0",
+          "color": "rgba(0,0,0,0.10)",
+          "type": "dropShadow"
+        }
+      },
+      "md": {
+        "$type": "boxShadow",
+        "$value": [
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "16",
+            "spread": "0",
+            "color": "rgba(0,0,0,0.08)",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0",
+            "y": "1",
+            "blur": "4",
+            "spread": "0",
+            "color": "rgba(0,0,0,0.04)",
+            "type": "dropShadow"
+          }
+        ]
+      },
+      "lg": {
+        "$type": "boxShadow",
+        "$value": [
+          {
+            "x": "0",
+            "y": "16",
+            "blur": "48",
+            "spread": "0",
+            "color": "rgba(0,0,0,0.12)",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "12",
+            "spread": "0",
+            "color": "rgba(0,0,0,0.06)",
+            "type": "dropShadow"
+          }
+        ]
+      }
+    }
+  },
+  "dark": {
+    "shadow": {
+      "none": {
+        "$type": "boxShadow",
+        "$value": {
+          "x": "0",
+          "y": "0",
+          "blur": "0",
+          "spread": "0",
+          "color": "rgba(0,0,0,0)",
+          "type": "dropShadow"
+        },
+        "$description": "No elevation — use for cards and page sections."
+      },
+      "sm": {
+        "$type": "boxShadow",
+        "$value": {
+          "x": "0",
+          "y": "1",
+          "blur": "3",
+          "spread": "0",
+          "color": "rgba(0,0,0,0.30)",
+          "type": "dropShadow"
+        }
+      },
+      "md": {
+        "$type": "boxShadow",
+        "$value": [
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "16",
+            "spread": "0",
+            "color": "rgba(0,0,0,0.35)",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0",
+            "y": "1",
+            "blur": "4",
+            "spread": "0",
+            "color": "rgba(0,0,0,0.20)",
+            "type": "dropShadow"
+          }
+        ]
+      },
+      "lg": {
+        "$type": "boxShadow",
+        "$value": [
+          {
+            "x": "0",
+            "y": "16",
+            "blur": "48",
+            "spread": "0",
+            "color": "rgba(0,0,0,0.50)",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "12",
+            "spread": "0",
+            "color": "rgba(0,0,0,0.25)",
+            "type": "dropShadow"
+          }
+        ]
+      }
+    }
+  },
+  "$themes": [
+    {
+      "name": "Light",
+      "selectedTokenSets": {
+        "light": "enabled",
+        "dark": "disabled"
+      }
+    },
+    {
+      "name": "Dark",
+      "selectedTokenSets": {
+        "light": "disabled",
+        "dark": "enabled"
+      }
+    }
+  ]
+}

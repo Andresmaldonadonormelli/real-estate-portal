@@ -21,6 +21,9 @@ import ColorsSection from './sections/foundations/ColorsSection';
 import IconographySection from './sections/foundations/IconographySection';
 import RadiusSection from './sections/foundations/RadiusSection';
 import SpacingSection from './sections/foundations/SpacingSection';
+import SpacingV2Section from './sections/foundations/SpacingV2Section';
+import RadiusV2Section from './sections/foundations/RadiusV2Section';
+import BordersShadowsV2Section from './sections/foundations/BordersShadowsV2Section';
 import TypographySection from './sections/foundations/TypographySection';
 import {
   ChartsSection,
@@ -56,9 +59,21 @@ export default function UiLabPage() {
           if (version === 'current') return <TypographySection />;
           return <VersionMissing version={version} />;
         }
-        if (id === 'foundations/spacing') return version === 'current' ? <SpacingSection /> : <VersionMissing version={version} />;
-        if (id === 'foundations/radius') return version === 'current' ? <RadiusSection /> : <VersionMissing version={version} />;
-        if (id === 'foundations/borders-shadows') return version === 'current' ? <BordersShadowsSection /> : <VersionMissing version={version} />;
+        if (id === 'foundations/spacing') {
+          if (version === 'proposed') return <SpacingV2Section />;
+          if (version === 'current') return <SpacingSection />;
+          return <VersionMissing version={version} />;
+        }
+        if (id === 'foundations/radius') {
+          if (version === 'proposed') return <RadiusV2Section />;
+          if (version === 'current') return <RadiusSection />;
+          return <VersionMissing version={version} />;
+        }
+        if (id === 'foundations/borders-shadows') {
+          if (version === 'proposed') return <BordersShadowsV2Section />;
+          if (version === 'current') return <BordersShadowsSection />;
+          return <VersionMissing version={version} />;
+        }
         if (id === 'foundations/iconography') return version === 'current' ? <IconographySection /> : <VersionMissing version={version} />;
 
         if (id === 'components/buttons') {
