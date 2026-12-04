@@ -315,7 +315,8 @@ export function buildTypographyV2Export() {
       };
     }
 
-    textStyles[group][name] = {
+    const figmaName = style.name;
+    textStyles[group][figmaName] = {
       $type: 'typography',
       $value: {
         fontFamily: '{fontFamilies.sans}',
@@ -349,7 +350,7 @@ export function buildTypographyV2Export() {
     };
 
     if (style.mobileFontSize != null && style.mobileLineHeight != null) {
-      textStyles[group][`${name}-mobile`] = {
+      textStyles[group][`${figmaName} Mobile`] = {
         $type: 'typography',
         $value: {
           fontFamily: '{fontFamilies.sans}',

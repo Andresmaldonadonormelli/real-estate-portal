@@ -212,7 +212,7 @@
     }
   },
   "Financial": {
-    "display": {
+    "Display": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -236,7 +236,7 @@
         }
       }
     },
-    "display-mobile": {
+    "Display Mobile": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -253,7 +253,7 @@
         }
       }
     },
-    "large": {
+    "Large": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -277,7 +277,7 @@
         }
       }
     },
-    "large-mobile": {
+    "Large Mobile": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -294,7 +294,7 @@
         }
       }
     },
-    "small": {
+    "Small": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -320,7 +320,7 @@
     }
   },
   "Heading": {
-    "page": {
+    "Page": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -344,7 +344,7 @@
         }
       }
     },
-    "page-mobile": {
+    "Page Mobile": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -361,7 +361,7 @@
         }
       }
     },
-    "section": {
+    "Section": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -385,7 +385,7 @@
         }
       }
     },
-    "title": {
+    "Title": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -411,7 +411,7 @@
     }
   },
   "Body": {
-    "regular": {
+    "Regular": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -435,7 +435,7 @@
         }
       }
     },
-    "medium": {
+    "Medium": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -461,7 +461,7 @@
     }
   },
   "Small": {
-    "regular": {
+    "Regular": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -485,7 +485,7 @@
         }
       }
     },
-    "medium": {
+    "Medium": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -511,7 +511,7 @@
     }
   },
   "Caption": {
-    "regular": {
+    "Regular": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
@@ -535,7 +535,7 @@
         }
       }
     },
-    "medium": {
+    "Medium": {
       "$type": "typography",
       "$value": {
         "fontFamily": "{fontFamilies.sans}",
