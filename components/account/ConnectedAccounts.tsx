@@ -7,7 +7,7 @@ import { ProductSelect } from '@/components/common/ProductControls';
 import { Button } from '@/components/ui/Button';
 import { supabase } from '@/lib/supabase';
 import { formatCurrency } from '@/lib/formatters';
-import { accountStatus, needsReconnect } from '@/lib/plaid/accountStatus';
+import { accountStatus, bankConnectionHeadline, needsReconnect } from '@/lib/plaid/accountStatus';
 
 type Item={id:string;institution_id:string|null;institution_name:string;status:string;error_code:string|null;error_message:string|null;last_synced_at:string|null};
 type Account={id:string;item_id:string;name:string;official_name:string|null;mask:string|null;type:string;subtype:string|null;current_balance:number|null;property_id:string|null;import_enabled:boolean};
@@ -85,6 +85,7 @@ export default function ConnectedAccounts(){
   const [restoring,setRestoring]=useState<Record<string,boolean>>({});
   const [reconnecting,setReconnecting]=useState<string|null>(null);
   const linkMode=useRef<{kind:'new'}|{kind:'update';itemId:string;bankName:string}>({kind:'new'});
+  const [automatic,setAutomatic]=useState(false);
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
   const accountsRef=useRef(accounts);accountsRef.current=accounts;
@@ -96,7 +97,7 @@ export default function ConnectedAccounts(){
     const response=await fetch(path,{...init,headers:{...headers,...init.headers}});
     if(response.status===401&&retry){const refreshed=await supabase.auth.refreshSession();const token=refreshed.data.session?.access_token;if(token)return request(path,{...init,headers:{...init.headers,Authorization:`Bearer ${token}`}},false)}
     const json=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(json.error||(response.status===504?'The bank took too long to respond. Imported transactions are safe; try Sync again.':`Request failed (${response.status}${response.statusText?` ${response.statusText}`:''}).`));
+    if(!response.ok)throw new Error(json.error||(response.status===504?'The bank took too long to respond. Imported transactions are safe; try Resync again.':`Request failed (${response.status}${response.statusText?` ${response.statusText}`:''}).`));
     return json;
   },[headers]);
   const load=useCallback(async()=>{
@@ -106,6 +107,7 @@ export default function ConnectedAccounts(){
       setDisconnected(connected.disconnected||[]);
       setAccounts(current=>{const inFlight=new Map(current.filter(row=>versions.current.has(row.id)).map(row=>[row.id,row]));return (connected.accounts||[]).map((row:Account)=>inFlight.get(row.id)||row)});
       setSandbox(Boolean(connected.sandbox));
+      setAutomatic(Boolean(connected.automatic));
       if(!propertyRows.error){const rows=(propertyRows.data||[]) as Property[];setProperties(rows);setTestProperty(value=>value||rows[0]?.id||'')}
     });
   },[request]);
@@ -209,7 +211,7 @@ export default function ConnectedAccounts(){
     setSyncing(state=>({...state,...Object.fromEntries(itemIds.map(id=>[id,true]))}));
     const controller=new AbortController();
     const timer=window.setTimeout(()=>controller.abort(),75_000);
-    request('/api/plaid/sync',{method:'POST',body:JSON.stringify({itemIds}),signal:controller.signal})
+    request('/api/plaid/sync',{method:'POST',body:JSON.stringify({itemIds,refresh:false,resync:false}),signal:controller.signal})
       .then(result=>{
         const rows:any[]=result.results||[];
         const failed=rows.filter(row=>!row.ok);
@@ -218,11 +220,10 @@ export default function ConnectedAccounts(){
           setError(failed.map(row=>{const masks=bank.accounts.filter(account=>account.item_id===row.itemId&&account.mask).map(account=>`••••${account.mask}`);return `${bank.name}${masks.length?` ${masks.join(', ')}`:''}: ${row.error}`}).join(' '));
         }
         const created=rows.reduce((sum,row)=>sum+(row.created||0),0);
-        const refreshing=rows.some(row=>row.refreshRequested);
-        if(failed.length<rows.length)setNotice(created?`${created} ${bank.name} transaction${created===1?'':'s'} added to your ledger.`:refreshing?`Checking ${bank.name} for new transactions. They will show up in your ledger shortly.`:`${bank.name} is up to date.`);
+        if(failed.length<rows.length)setNotice(created?`${created} ${bank.name} transaction${created===1?'':'s'} added to your ledger.`: `${bank.name} is up to date.`);
         return load();
       })
-      .catch(e=>setError(controller.signal.aborted?`${bank.name} is taking too long to respond. Imported transactions are safe; try Sync again.`:message(e,`Could not sync ${bank.name}.`)))
+      .catch(e=>setError(controller.signal.aborted?`${bank.name} is taking too long to respond. Imported transactions are safe; try Resync again.`:message(e,`Could not sync ${bank.name}.`)))
       .finally(()=>{window.clearTimeout(timer);setSyncing(state=>{const next={...state};itemIds.forEach(id=>delete next[id]);return next})});
   },[request,load,syncing]);
 
@@ -256,13 +257,15 @@ export default function ConnectedAccounts(){
       const bankMenu=`bank:${bank.key}`;const isSyncing=bank.items.some(item=>syncing[item.id]);const connections=new Map(bank.items.map(item=>[item.id,item]));
       const canSync=bank.items.some(item=>!needsReconnect(item)&&bank.accounts.some(account=>account.item_id===item.id));
       const isReconnecting=Boolean(reconnecting&&bank.items.some(item=>item.id===reconnecting));
+      const showAlert=Boolean(bank.reconnectItem&&!isSyncing);
+      const headline=bankConnectionHeadline({syncing:isSyncing,automatic,lastSyncedLabel:bank.lastSynced?new Date(bank.lastSynced).toLocaleString():null,reconnectCode:showAlert?(bank.reconnectItem?.error_code||''):null,needsAttention:Boolean(bank.error)&&!isSyncing});
       return <section className="connected-bank" key={bank.key}>
         <header className="connected-bank-title">
-          <div className="connected-bank-identity"><Landmark size={20}/><div><span className="connected-bank-heading"><strong>{bank.name}</strong>{bank.name==='Sandbox Test Bank'&&<em className="sandbox-badge">Sandbox</em>}</span>{bank.reconnectItem&&!isSyncing?<span className="connected-bank-alert" role="status">Reconnect required{bank.reconnectItem.error_code?` · ${bank.reconnectItem.error_code}`:''}</span>:<span aria-live="polite">{isSyncing?'Syncing…':bank.lastSynced?`Synced ${new Date(bank.lastSynced).toLocaleString()}`:'Connected'}{bank.error&&!isSyncing?` · ${bank.error}`:''}</span>}</div></div>
+          <div className="connected-bank-identity"><Landmark size={20}/><div><span className="connected-bank-heading"><strong>{bank.name}</strong>{bank.name==='Sandbox Test Bank'&&<em className="sandbox-badge">Sandbox</em>}</span>{showAlert?<span className="connected-bank-alert" role="status">{headline}</span>:<span aria-live="polite">{headline}{bank.error&&!isSyncing?` · ${bank.error}`:''}</span>}</div></div>
           <div className="connected-bank-actions">
             {bank.reconnectItem&&!canSync
               ?<button className="connected-sync" onClick={()=>reconnect(bank.reconnectItem!.id)} disabled={isReconnecting} aria-busy={isReconnecting}><RefreshCw size={16}/>{isReconnecting?'Opening…':'Reconnect'}</button>
-              :<button className="connected-sync" onClick={()=>sync(bank)} disabled={isSyncing||!canSync} aria-busy={isSyncing}><RefreshCw size={16}/>{isSyncing?'Syncing…':'Sync'}</button>}
+              :<button className="connected-sync" onClick={()=>sync(bank)} disabled={isSyncing||!canSync} aria-busy={isSyncing}><RefreshCw size={16}/>{isSyncing?'Syncing…':'Resync'}</button>}
             <div className="connected-bank-menu">
               <button onClick={()=>onMenu(menu?.key===bankMenu?null:bankMenu)} aria-label={`Options for ${bank.name}`} aria-expanded={menu?.key===bankMenu}><MoreHorizontal size={18}/></button>
               {menu?.key===bankMenu&&!menu.confirm&&<div className="connected-menu-list" role="menu">{bank.primaryItem&&<button role="menuitem" onClick={()=>reconnect(bank.primaryItem!.id)} disabled={isReconnecting}>Reconnect {bank.name}</button>}<button role="menuitem" className="danger" onClick={()=>onMenu(bankMenu,true)}>Disconnect {bank.name}</button></div>}
