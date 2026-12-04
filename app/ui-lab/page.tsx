@@ -26,7 +26,7 @@ export default function UiLabPage() {
       <header className="ui-lab-header">
         <p className="ui-lab-kicker">AM Properties</p>
         <h1>UI Lab</h1>
-        <p>Foundations document the existing design tokens. Below that: buttons, property pickers, segmented controls, status badges, and the notification popover. Each theme panel uses the same components the portal imports.</p>
+        <p>Public design reference — no sign-in required. Foundations document the existing design tokens. Below that: buttons, property pickers, segmented controls, status badges, and the notification popover. Each theme panel uses the same components the portal imports.</p>
       </header>
 
       <FoundationsBoard />

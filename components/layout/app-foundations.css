@@ -68,6 +68,20 @@
   cursor: pointer;
 }
 
+.auth-public-lab-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: var(--type-compact-size);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skeleton-block { animation: none; }
 }

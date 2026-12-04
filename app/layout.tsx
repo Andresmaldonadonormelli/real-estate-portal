@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import MainLayout from '@/components/layout/MainLayout';
-import AuthGate from '@/components/auth/AuthGate';
+import AppProviders from '@/components/layout/AppProviders';
 import './globals.css';
 import '../components/layout/app-shell.css';
 import './product-system.css';
@@ -48,7 +47,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <AuthGate><MainLayout>{children}</MainLayout></AuthGate>
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
