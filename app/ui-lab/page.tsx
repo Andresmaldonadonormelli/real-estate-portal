@@ -7,6 +7,7 @@ import PropertyPicker from '@/components/common/PropertyPicker';
 import NotificationBell from '@/components/dashboard/NotificationBell';
 import { Button } from '@/components/ui/Button';
 import FoundationsBoard from './foundations/FoundationsBoard';
+import TypographyBoard from './foundations/TypographyBoard';
 import V2ColorBoard from './foundations/V2ColorBoard';
 import { LAB_PROPERTIES } from './fixtures';
 
@@ -31,6 +32,7 @@ export default function UiLabPage() {
       </header>
 
       <FoundationsBoard />
+      <TypographyBoard />
       <V2ColorBoard />
 
       <section className="ui-lab-section">

@@ -10,8 +10,6 @@ import {
   SEMANTIC_COLORS,
   SHADOW_TOKENS,
   SPACE_TOKENS,
-  TYPE_MEASURES,
-  TYPE_STYLES,
   buildFigmaExport,
   buildPrimitiveSwatches,
   type ColorGroup,
@@ -129,35 +127,10 @@ export default function FoundationsBoard() {
 
       <div className="ui-lab-group">
         <h4>Typography</h4>
-        <Meta source="Inter + type/weight tokens" used="Mobile media query reduces display, page title, section title, and control size." />
-        <div className="ui-lab-themes">
-          {(['light', 'dark'] as const).map((theme) => (
-            <section key={theme} className="ui-lab-panel" data-theme={theme}>
-              <h3>{theme === 'light' ? 'Light' : 'Dark'}</h3>
-              <div className="ui-lab-type-stack">
-                {TYPE_STYLES.map((style) => (
-                  <div key={style.name} className="ui-lab-type-row">
-                    <p
-                      style={{
-                        fontSize: `var(${style.size})`,
-                        lineHeight: `var(${style.line})`,
-                        fontWeight: style.weight ? `var(${style.weight})` : undefined,
-                      }}
-                    >
-                      {style.sample}
-                    </p>
-                    <code>{style.name} · {style.size}</code>
-                  </div>
-                ))}
-              </div>
-              <div className="ui-lab-measure-grid">
-                {TYPE_MEASURES.map((token) => (
-                  <MeasureRow key={token.name} name={token.name} value={token.value} note={token.note} />
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
+        <Meta
+          source="Inter + --type-* / --weight-* / --font-*"
+          used="Full scale, token inventory, letter-spacing gaps, and hardcoded sizes are documented in the Typography section below — existing tokens only, no changes."
+        />
       </div>
 
       <div className="ui-lab-group">

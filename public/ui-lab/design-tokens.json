@@ -2273,82 +2273,581 @@
       }
     },
     "Typography": {
-      "font-family-primary": {
-        "type": "STRING",
-        "value": "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+      "scale": [
+        {
+          "role": "Display",
+          "sizeToken": "type-display-size",
+          "lineToken": "type-display-line",
+          "weightToken": "weight-semibold",
+          "size": "56px",
+          "line": "1.07",
+          "weight": "600",
+          "mobileSize": "44px",
+          "kind": "literal",
+          "note": "Mobile override ≤767px. Specimens often pair with bold (700) and negative tracking in CSS."
+        },
+        {
+          "role": "Page title",
+          "sizeToken": "type-page-title-size",
+          "lineToken": "type-page-title-line",
+          "weightToken": "weight-semibold",
+          "size": "36px",
+          "line": "1.2",
+          "weight": "600",
+          "mobileSize": "32px",
+          "kind": "literal",
+          "note": "Mobile override ≤767px."
+        },
+        {
+          "role": "Section title",
+          "sizeToken": "type-section-title-size",
+          "lineToken": "type-section-title-line",
+          "weightToken": "weight-semibold",
+          "size": "24px",
+          "line": "1.25",
+          "weight": "600",
+          "mobileSize": "22px",
+          "kind": "literal",
+          "note": "Mobile override ≤767px."
+        },
+        {
+          "role": "Card title",
+          "sizeToken": "type-card-title-size",
+          "lineToken": "type-card-title-line",
+          "weightToken": "weight-semibold",
+          "size": "18px",
+          "line": "1.35",
+          "weight": "600",
+          "kind": "literal"
+        },
+        {
+          "role": "Body",
+          "sizeToken": "type-body-size",
+          "lineToken": "type-body-line",
+          "weightToken": "weight-regular",
+          "size": "16px",
+          "line": "1.5",
+          "weight": "400",
+          "kind": "literal",
+          "note": "Same size/line as Control (16px / 1.5)."
+        },
+        {
+          "role": "Control",
+          "sizeToken": "type-control-size",
+          "lineToken": "type-control-line",
+          "weightToken": "type-control-weight",
+          "size": "16px",
+          "line": "1.5",
+          "weight": "500",
+          "mobileSize": "15px",
+          "kind": "literal",
+          "note": "Same size/line as Body; weight medium. Mobile size 15px (not on a named step). Button aliases this."
+        },
+        {
+          "role": "Small",
+          "sizeToken": "type-small-size",
+          "lineToken": "type-small-line",
+          "weightToken": "weight-regular",
+          "size": "14px",
+          "line": "1.45",
+          "weight": "400",
+          "kind": "literal"
+        },
+        {
+          "role": "Compact",
+          "sizeToken": "type-compact-size",
+          "lineToken": "type-compact-line",
+          "weightToken": "weight-regular",
+          "size": "13px",
+          "line": "1.4",
+          "weight": "400",
+          "kind": "literal",
+          "note": "Only non-integer gap between 12 and 14 on the scale."
+        },
+        {
+          "role": "Label",
+          "sizeToken": "type-label-size",
+          "lineToken": "type-label-line",
+          "weightToken": "weight-regular",
+          "size": "12px",
+          "line": "1.35",
+          "weight": "400",
+          "kind": "literal",
+          "note": "Caption and table-header alias this size/line."
+        },
+        {
+          "role": "KPI",
+          "sizeToken": "type-kpi-size",
+          "lineToken": "type-kpi-line",
+          "weightToken": "type-kpi-weight",
+          "size": "36px",
+          "line": "1.2",
+          "weight": "600",
+          "mobileSize": "32px",
+          "kind": "alias",
+          "aliasesTo": "--type-page-title-* + --weight-semibold",
+          "note": "Pure alias of page title size/line + semibold. Used on dashboard operating metrics."
+        },
+        {
+          "role": "Button",
+          "sizeToken": "type-button-size",
+          "lineToken": "type-button-line",
+          "weightToken": "type-button-weight",
+          "size": "16px",
+          "line": "1.5",
+          "weight": "500",
+          "mobileSize": "15px",
+          "kind": "alias",
+          "aliasesTo": "--type-control-*",
+          "note": "Aliases control size/line/weight. Also exposed as --font-button / --font-button-strong."
+        },
+        {
+          "role": "Caption",
+          "sizeToken": "type-caption-size",
+          "lineToken": "type-caption-line",
+          "weightToken": "weight-regular",
+          "size": "12px",
+          "line": "1.35",
+          "weight": "400",
+          "kind": "alias",
+          "aliasesTo": "--type-label-*",
+          "note": "Alias of label. Sparse usage (e.g. property workspace caption)."
+        },
+        {
+          "role": "Table header",
+          "sizeToken": "type-table-header-size",
+          "lineToken": "type-table-header-line",
+          "weightToken": "weight-medium",
+          "size": "12px",
+          "line": "1.35",
+          "weight": "500",
+          "kind": "alias",
+          "aliasesTo": "--type-label-*",
+          "note": "Alias of label size/line; globals.css pairs with medium weight + 0.5px tracking."
+        }
+      ],
+      "tokens": {
+        "font-family-primary": {
+          "type": "STRING",
+          "group": "family",
+          "value": "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+        },
+        "type-display-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "56px",
+          "mobileValue": "44px"
+        },
+        "type-page-title-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "36px",
+          "mobileValue": "32px"
+        },
+        "type-section-title-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "24px",
+          "mobileValue": "22px"
+        },
+        "type-card-title-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "18px"
+        },
+        "type-body-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "16px",
+          "note": "Matches --type-control-size on desktop."
+        },
+        "type-control-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "16px",
+          "mobileValue": "15px",
+          "note": "15px is only used here — not a named scale step."
+        },
+        "type-small-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "14px"
+        },
+        "type-compact-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "13px"
+        },
+        "type-label-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "12px"
+        },
+        "type-display-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "1.07"
+        },
+        "type-page-title-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "1.2"
+        },
+        "type-section-title-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "1.25"
+        },
+        "type-card-title-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "1.35",
+          "note": "Same unitless value as label line."
+        },
+        "type-body-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "1.5",
+          "note": "Matches control line."
+        },
+        "type-control-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "1.5"
+        },
+        "type-small-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "1.45"
+        },
+        "type-compact-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "1.4"
+        },
+        "type-label-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "1.35"
+        },
+        "weight-regular": {
+          "type": "FLOAT",
+          "group": "weight",
+          "value": "400"
+        },
+        "weight-medium": {
+          "type": "FLOAT",
+          "group": "weight",
+          "value": "500"
+        },
+        "weight-semibold": {
+          "type": "FLOAT",
+          "group": "weight",
+          "value": "600"
+        },
+        "weight-bold": {
+          "type": "FLOAT",
+          "group": "weight",
+          "value": "700"
+        },
+        "type-control-weight": {
+          "type": "FLOAT",
+          "group": "weight",
+          "value": "var(--weight-medium)",
+          "resolvesTo": "500"
+        },
+        "type-control-weight-strong": {
+          "type": "FLOAT",
+          "group": "weight",
+          "value": "var(--weight-semibold)",
+          "resolvesTo": "600"
+        },
+        "type-button-weight": {
+          "type": "FLOAT",
+          "group": "weight",
+          "value": "var(--type-control-weight)",
+          "resolvesTo": "500",
+          "note": "Alias chain → control → medium."
+        },
+        "type-kpi-weight": {
+          "type": "FLOAT",
+          "group": "weight",
+          "value": "var(--weight-semibold)",
+          "resolvesTo": "600"
+        },
+        "font-button": {
+          "type": "STRING",
+          "group": "composite",
+          "value": "var(--type-button-weight) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
+          "resolvesTo": "500 16px/1.5 Inter…"
+        },
+        "font-button-strong": {
+          "type": "STRING",
+          "group": "composite",
+          "value": "var(--type-control-weight-strong) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
+          "resolvesTo": "600 16px/1.5 Inter…"
+        },
+        "font-body": {
+          "type": "STRING",
+          "group": "composite",
+          "value": "var(--weight-regular) var(--type-body-size)/var(--type-body-line) var(--font-family-primary)",
+          "resolvesTo": "400 16px/1.5 Inter…"
+        },
+        "font-small": {
+          "type": "STRING",
+          "group": "composite",
+          "value": "var(--weight-regular) var(--type-small-size)/var(--type-small-line) var(--font-family-primary)",
+          "resolvesTo": "400 14px/1.45 Inter…"
+        },
+        "font-label": {
+          "type": "STRING",
+          "group": "composite",
+          "value": "var(--weight-regular) var(--type-label-size)/var(--type-label-line) var(--font-family-primary)",
+          "resolvesTo": "400 12px/1.35 Inter…"
+        },
+        "font-compact": {
+          "type": "STRING",
+          "group": "composite",
+          "value": "var(--weight-regular) var(--type-compact-size)/var(--type-compact-line) var(--font-family-primary)",
+          "resolvesTo": "400 13px/1.4 Inter…",
+          "note": "Defined but rarely referenced vs raw --type-compact-* properties."
+        },
+        "type-kpi-size": {
+          "type": "FLOAT",
+          "group": "alias",
+          "value": "var(--type-page-title-size)",
+          "resolvesTo": "36px (32px mobile)"
+        },
+        "type-kpi-line": {
+          "type": "FLOAT",
+          "group": "alias",
+          "value": "var(--type-page-title-line)",
+          "resolvesTo": "1.2"
+        },
+        "type-button-size": {
+          "type": "FLOAT",
+          "group": "alias",
+          "value": "var(--type-control-size)",
+          "resolvesTo": "16px (15px mobile)"
+        },
+        "type-button-line": {
+          "type": "FLOAT",
+          "group": "alias",
+          "value": "var(--type-control-line)",
+          "resolvesTo": "1.5"
+        },
+        "type-caption-size": {
+          "type": "FLOAT",
+          "group": "alias",
+          "value": "var(--type-label-size)",
+          "resolvesTo": "12px"
+        },
+        "type-caption-line": {
+          "type": "FLOAT",
+          "group": "alias",
+          "value": "var(--type-label-line)",
+          "resolvesTo": "1.35"
+        },
+        "type-table-header-size": {
+          "type": "FLOAT",
+          "group": "alias",
+          "value": "var(--type-label-size)",
+          "resolvesTo": "12px"
+        },
+        "type-table-header-line": {
+          "type": "FLOAT",
+          "group": "alias",
+          "value": "var(--type-label-line)",
+          "resolvesTo": "1.35"
+        }
       },
-      "weight-regular": {
-        "type": "STRING",
-        "value": "400"
+      "letterSpacing": {
+        "tokenized": false,
+        "usage": [
+          {
+            "value": "0",
+            "count": 10,
+            "roleHint": "Explicit reset on buttons, titles, labels"
+          },
+          {
+            "value": "0.08em",
+            "count": 6,
+            "roleHint": "Uppercase kickers / section labels"
+          },
+          {
+            "value": "-0.035em",
+            "count": 4,
+            "roleHint": "Page titles / large values"
+          },
+          {
+            "value": "-0.025em",
+            "count": 4,
+            "roleHint": "Section titles"
+          },
+          {
+            "value": "-0.03em",
+            "count": 5,
+            "roleHint": "Landing / transaction heroes"
+          },
+          {
+            "value": "-0.02em",
+            "count": 3,
+            "roleHint": "Shell / expense labels"
+          },
+          {
+            "value": "-0.045em",
+            "count": 1,
+            "roleHint": "Display KPI (.pulse-earned-value)"
+          },
+          {
+            "value": "-0.04em",
+            "count": 1,
+            "roleHint": "Dashboard operating large value"
+          },
+          {
+            "value": "0.04em",
+            "count": 2,
+            "roleHint": "Uppercase landing / upcoming date"
+          },
+          {
+            "value": "0.12em",
+            "count": 1,
+            "roleHint": "Utilities property eyebrow"
+          },
+          {
+            "value": "0.5px",
+            "count": 2,
+            "roleHint": "globals.css table header tracking (px, not em)"
+          },
+          {
+            "value": "0.45px",
+            "count": 1,
+            "roleHint": "workspace-common mobile override"
+          },
+          {
+            "value": "-0.015em / -0.012em / -0.01em",
+            "count": 4,
+            "roleHint": "One-off title tightening"
+          }
+        ]
       },
-      "weight-medium": {
-        "type": "STRING",
-        "value": "500"
-      },
-      "weight-semibold": {
-        "type": "STRING",
-        "value": "600"
-      },
-      "weight-bold": {
-        "type": "STRING",
-        "value": "700"
-      },
-      "type-display-size": {
-        "type": "FLOAT",
-        "value": "56px",
-        "note": "44px below 768px"
-      },
-      "type-page-title-size": {
-        "type": "FLOAT",
-        "value": "36px",
-        "note": "32px below 768px"
-      },
-      "type-section-title-size": {
-        "type": "FLOAT",
-        "value": "24px",
-        "note": "22px below 768px"
-      },
-      "type-card-title-size": {
-        "type": "FLOAT",
-        "value": "18px"
-      },
-      "type-body-size": {
-        "type": "FLOAT",
-        "value": "16px"
-      },
-      "type-small-size": {
-        "type": "FLOAT",
-        "value": "14px"
-      },
-      "type-compact-size": {
-        "type": "FLOAT",
-        "value": "13px"
-      },
-      "type-label-size": {
-        "type": "FLOAT",
-        "value": "12px"
-      },
-      "type-control-size": {
-        "type": "FLOAT",
-        "value": "16px",
-        "note": "15px below 768px"
-      },
-      "type-kpi-size": {
-        "type": "FLOAT",
-        "value": "var(--type-page-title-size)"
-      },
-      "type-table-header-size": {
-        "type": "FLOAT",
-        "value": "var(--type-label-size)"
-      },
-      "type-caption-size": {
-        "type": "FLOAT",
-        "value": "var(--type-label-size)"
-      },
-      "type-button-size": {
-        "type": "FLOAT",
-        "value": "var(--type-control-size)"
-      }
+      "hardcodedSizes": [
+        {
+          "value": "10px",
+          "count": 5,
+          "examples": [
+            ".eyebrow",
+            ".chart-legend",
+            ".unit-status",
+            ".bottom-nav-count",
+            "workspace mobile override"
+          ]
+        },
+        {
+          "value": "11px",
+          "count": 5,
+          "examples": [
+            ".nav-count",
+            ".review-check small",
+            ".utility-property-head span",
+            "origin-breakdown / property overrides"
+          ]
+        },
+        {
+          "value": "11.5px",
+          "count": 1,
+          "examples": [
+            ".property-subnav button (mobile)"
+          ]
+        },
+        {
+          "value": "12px",
+          "count": 1,
+          "examples": [
+            "raw 12px still appears beside --type-label-size"
+          ]
+        },
+        {
+          "value": "15px",
+          "count": 2,
+          "examples": [
+            "app-foundations mobile nav !important (also the control mobile token)"
+          ]
+        },
+        {
+          "value": "17px",
+          "count": 3,
+          "examples": [
+            ".property-panel-head h2",
+            ".property-preview-identity strong",
+            ".utility-card-type"
+          ]
+        },
+        {
+          "value": "20px",
+          "count": 2,
+          "examples": [
+            ".utility-property-head h2",
+            ".utility-detail-provider"
+          ]
+        },
+        {
+          "value": "26px",
+          "count": 1,
+          "examples": [
+            ".workspace-modal-head h2"
+          ]
+        },
+        {
+          "value": "28px",
+          "count": 1,
+          "examples": [
+            ".workspace-modal-close"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "severity": "warning",
+          "title": "No letter-spacing tokens",
+          "detail": "Tracking is entirely ad-hoc in component CSS (0, ±0.01–0.045em, 0.04–0.12em, plus 0.5px / 0.45px). Nothing in design-tokens.css defines tracking for display, title, or kicker roles."
+        },
+        {
+          "severity": "warning",
+          "title": "Redundant size aliases",
+          "detail": "--type-kpi-* aliases page title; --type-button-* aliases control; --type-caption-* and --type-table-header-* alias label. Useful as roles, but they do not add distinct measures — easy to mistake for a longer scale in Figma."
+        },
+        {
+          "severity": "warning",
+          "title": "Body and control share 16 / 1.5",
+          "detail": "--type-body-size/line and --type-control-size/line are identical on desktop (16px / 1.5). Control alone drops to 15px on mobile, so buttons diverge from body without a named 15px step."
+        },
+        {
+          "severity": "info",
+          "title": "Compact 13px is the only half-step",
+          "detail": "Scale sizes: 56, 36, 24, 18, 16, 14, 13, 12 (+ mobile 44, 32, 22, 15). Compact sits between small and label; several surfaces skip it and hardcode 11px / 10px instead."
+        },
+        {
+          "severity": "info",
+          "title": "Hardcoded sizes outside the scale",
+          "detail": "Product CSS still uses 10, 11, 11.5, 15, 17, 20, 26, 28px. Closest tokens would be label (12), compact (13), small (14), control mobile (15), card (18), section (24) — none match 10/11/17/20/26."
+        },
+        {
+          "severity": "info",
+          "title": "Line-height often bypassed",
+          "detail": "Many components set raw line-height (1, 1.1, 1.15, 1.2, 1.4, or px like 14/18/20/26) instead of the matching --type-*-line token, even when font-size uses a token."
+        },
+        {
+          "severity": "info",
+          "title": "Composite --font-* coverage is uneven",
+          "detail": "--font-button / --font-button-strong are widely used; --font-body / --font-small / --font-label appear mainly in ledger; --font-compact is barely referenced. Display, page title, section, card, and KPI have no composite shorthand."
+        },
+        {
+          "severity": "info",
+          "title": "Weight tokens exist; roles hardcode pairings",
+          "detail": "Four weights (400–700) are tokenized. Named roles do not own a default weight in CSS variables except control/button/KPI. Specimens assume semibold for titles, but call sites mix medium / semibold / bold freely."
+        }
+      ]
     },
     "Radius": {
       "radius-bar": {
@@ -2535,7 +3034,7 @@
     {
       "severity": "info",
       "title": "One-off type and radius sizes",
-      "detail": "Several components use raw font-size (11px, 11.5px, 15px, 17px, 20px, 26px) or border-radius (3px, 6px, 15px, 28px) instead of type/radius tokens."
+      "detail": "Typography audit lives in the UI Lab Typography section (hardcoded 10–28px sizes, missing tracking tokens, redundant aliases). Radius still has one-offs (3px, 6px, 15px, 28px)."
     },
     {
       "severity": "info",

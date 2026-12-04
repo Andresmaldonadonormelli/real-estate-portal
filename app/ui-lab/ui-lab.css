@@ -426,6 +426,193 @@
   color: var(--color-text-primary);
 }
 
+.ui-lab-typography .ui-lab-type-scale {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.ui-lab-type-scale-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ui-lab-type-scale-row:last-child {
+  border-bottom: 0;
+}
+
+.ui-lab-type-scale-row[data-kind="alias"] {
+  background: var(--color-surface-subtle);
+}
+
+.ui-lab-type-scale-sample {
+  margin: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.ui-lab-type-scale-meta {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ui-lab-type-scale-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ui-lab-type-scale-title strong {
+  font-size: var(--type-small-size);
+  line-height: var(--type-small-line);
+  font-weight: var(--weight-semibold);
+}
+
+.ui-lab-type-scale-title em {
+  font-style: normal;
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  color: var(--color-text-secondary);
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.ui-lab-type-scale-tokens {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.ui-lab-type-scale-tokens > div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.ui-lab-type-scale-tokens dt {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+}
+
+.ui-lab-type-scale-tokens dd {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ui-lab-type-scale-tokens button {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ui-lab-type-scale-tokens code,
+.ui-lab-type-scale-tokens span {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  overflow-wrap: anywhere;
+}
+
+.ui-lab-type-scale-tokens span {
+  color: var(--color-text-secondary);
+}
+
+.ui-lab-type-note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+}
+
+.ui-lab-type-token-group {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.ui-lab-type-token-group h5 {
+  margin: 0;
+  font-size: var(--type-small-size);
+  line-height: var(--type-small-line);
+  font-weight: var(--weight-semibold);
+}
+
+.ui-lab-type-token-table {
+  display: grid;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.ui-lab-type-token-head,
+.ui-lab-type-token-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.2fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ui-lab-type-token-row:last-child,
+.ui-lab-type-token-table > .ui-lab-type-token-row:last-child {
+  border-bottom: 0;
+}
+
+.ui-lab-type-token-head {
+  background: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  font-weight: var(--weight-medium);
+}
+
+.ui-lab-type-token-row {
+  width: 100%;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ui-lab-type-token-row.static {
+  cursor: default;
+}
+
+.ui-lab-type-token-row code,
+.ui-lab-type-token-row span {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  overflow-wrap: anywhere;
+}
+
+.ui-lab-type-token-row span {
+  color: var(--color-text-secondary);
+}
+
 .ui-lab-measure-grid {
   display: grid;
   gap: var(--space-2);
@@ -808,6 +995,11 @@
     grid-template-columns: 1fr;
   }
   .ui-lab-v2-map-table button {
+    grid-template-columns: 1fr;
+  }
+  .ui-lab-type-scale-row,
+  .ui-lab-type-token-head,
+  .ui-lab-type-token-row {
     grid-template-columns: 1fr;
   }
 }
