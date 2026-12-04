@@ -50,6 +50,24 @@
   background: var(--bg-secondary);
 }
 
+.auth-stay-signed-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text-primary);
+  font-size: var(--type-compact-size);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.auth-stay-signed-in input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skeleton-block { animation: none; }
 }

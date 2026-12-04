@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import type { Session } from '@supabase/supabase-js';
 import { AuthSessionProvider } from '@/components/auth/AuthContext';
 import BrandLogo from '@/components/layout/BrandLogo';
-import { supabase } from '@/lib/supabase';
+import { getStaySignedInPreference, setStaySignedInPreference, supabase } from '@/lib/supabase';
 
 export default function AuthGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -14,8 +14,13 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [staySignedIn, setStaySignedIn] = useState(true);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    setStaySignedIn(getStaySignedInPreference());
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -33,8 +38,9 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         if (!active) return;
         setSession(result.data.session);
       } catch {
+        // Timed out or failed: do not force a signed-out state. The listener
+        // below still recovers a persisted session when the lock clears.
         if (!active) return;
-        setSession(null);
       } finally {
         if (active) setLoading(false);
       }
@@ -72,6 +78,8 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       setSubmitting(false);
       return;
     }
+
+    setStaySignedInPreference(staySignedIn);
 
     const result =
       mode === 'signup'
@@ -114,6 +122,21 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
               Password
               <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} style={inputStyle} />
             </label>
+
+            {mode === 'signin' && (
+              <label className="auth-stay-signed-in">
+                <input
+                  type="checkbox"
+                  checked={staySignedIn}
+                  onChange={(e) => {
+                    const next = e.target.checked;
+                    setStaySignedIn(next);
+                    setStaySignedInPreference(next);
+                  }}
+                />
+                <span>Stay signed in on this device</span>
+              </label>
+            )}
 
             {message && <div style={{ fontSize:'var(--type-compact-size)', lineHeight: 1.45, padding: 12, borderRadius:'var(--radius-control-compact)', background: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}>{message}</div>}
 
