@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import AppProviders from '@/components/layout/AppProviders';
 import './globals.css';
 import '../components/layout/app-shell.css';
 import './product-system.css';
@@ -46,9 +45,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>
-        <AppProviders>{children}</AppProviders>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,0 +1,698 @@
+{
+  "$name": "AM Properties Typography (existing)",
+  "$description": "Existing typography only — for review and simplification before importing Figma text styles. Production CSS is unchanged.",
+  "$instructions": [
+    "1. Review semanticRoles as candidate text styles; collapse aliases (KPI, Button, Caption, Table header) if desired.",
+    "2. Decide whether Compact (13px) and Control mobile (15px) stay as named steps.",
+    "3. Add letter-spacing tokens — none exist today; see letterSpacing.usage for ad-hoc values.",
+    "4. Absorb or drop hardcodedSizes before cutting over the product.",
+    "5. Do not treat this file as a finalized Figma import until the scale is simplified."
+  ],
+  "meta": {
+    "source": "app/design-tokens.css",
+    "auditedSurfaces": [
+      "app/",
+      "components/"
+    ],
+    "productionChanged": false,
+    "letterSpacingTokenized": false,
+    "fontFamilyPrimary": "Inter",
+    "mobileBreakpoint": "max-width: 767px"
+  },
+  "fontFamily": {
+    "font-family-primary": {
+      "$type": "string",
+      "$value": "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    }
+  },
+  "sizes": {
+    "type-display-size": {
+      "$type": "number",
+      "$value": "56px",
+      "mobileValue": "44px"
+    },
+    "type-page-title-size": {
+      "$type": "number",
+      "$value": "36px",
+      "mobileValue": "32px"
+    },
+    "type-section-title-size": {
+      "$type": "number",
+      "$value": "24px",
+      "mobileValue": "22px"
+    },
+    "type-card-title-size": {
+      "$type": "number",
+      "$value": "18px"
+    },
+    "type-body-size": {
+      "$type": "number",
+      "$value": "16px",
+      "$description": "Matches --type-control-size on desktop."
+    },
+    "type-control-size": {
+      "$type": "number",
+      "$value": "16px",
+      "mobileValue": "15px",
+      "$description": "15px is only used here — not a named scale step."
+    },
+    "type-small-size": {
+      "$type": "number",
+      "$value": "14px"
+    },
+    "type-compact-size": {
+      "$type": "number",
+      "$value": "13px"
+    },
+    "type-label-size": {
+      "$type": "number",
+      "$value": "12px"
+    }
+  },
+  "lineHeights": {
+    "type-display-line": {
+      "$type": "number",
+      "$value": "1.07"
+    },
+    "type-page-title-line": {
+      "$type": "number",
+      "$value": "1.2"
+    },
+    "type-section-title-line": {
+      "$type": "number",
+      "$value": "1.25"
+    },
+    "type-card-title-line": {
+      "$type": "number",
+      "$value": "1.35",
+      "$description": "Same unitless value as label line."
+    },
+    "type-body-line": {
+      "$type": "number",
+      "$value": "1.5",
+      "$description": "Matches control line."
+    },
+    "type-control-line": {
+      "$type": "number",
+      "$value": "1.5"
+    },
+    "type-small-line": {
+      "$type": "number",
+      "$value": "1.45"
+    },
+    "type-compact-line": {
+      "$type": "number",
+      "$value": "1.4"
+    },
+    "type-label-line": {
+      "$type": "number",
+      "$value": "1.35"
+    }
+  },
+  "weights": {
+    "weight-regular": {
+      "$type": "number",
+      "$value": "400"
+    },
+    "weight-medium": {
+      "$type": "number",
+      "$value": "500"
+    },
+    "weight-semibold": {
+      "$type": "number",
+      "$value": "600"
+    },
+    "weight-bold": {
+      "$type": "number",
+      "$value": "700"
+    },
+    "type-control-weight": {
+      "$type": "number",
+      "$value": "var(--weight-medium)",
+      "resolvesTo": "500"
+    },
+    "type-control-weight-strong": {
+      "$type": "number",
+      "$value": "var(--weight-semibold)",
+      "resolvesTo": "600"
+    },
+    "type-button-weight": {
+      "$type": "number",
+      "$value": "var(--type-control-weight)",
+      "resolvesTo": "500",
+      "$description": "Alias chain → control → medium."
+    },
+    "type-kpi-weight": {
+      "$type": "number",
+      "$value": "var(--weight-semibold)",
+      "resolvesTo": "600"
+    }
+  },
+  "composites": {
+    "font-button": {
+      "$type": "string",
+      "$value": "var(--type-button-weight) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
+      "resolvesTo": "500 16px/1.5 Inter…"
+    },
+    "font-button-strong": {
+      "$type": "string",
+      "$value": "var(--type-control-weight-strong) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
+      "resolvesTo": "600 16px/1.5 Inter…"
+    },
+    "font-body": {
+      "$type": "string",
+      "$value": "var(--weight-regular) var(--type-body-size)/var(--type-body-line) var(--font-family-primary)",
+      "resolvesTo": "400 16px/1.5 Inter…"
+    },
+    "font-small": {
+      "$type": "string",
+      "$value": "var(--weight-regular) var(--type-small-size)/var(--type-small-line) var(--font-family-primary)",
+      "resolvesTo": "400 14px/1.45 Inter…"
+    },
+    "font-label": {
+      "$type": "string",
+      "$value": "var(--weight-regular) var(--type-label-size)/var(--type-label-line) var(--font-family-primary)",
+      "resolvesTo": "400 12px/1.35 Inter…"
+    },
+    "font-compact": {
+      "$type": "string",
+      "$value": "var(--weight-regular) var(--type-compact-size)/var(--type-compact-line) var(--font-family-primary)",
+      "resolvesTo": "400 13px/1.4 Inter…",
+      "$description": "Defined but rarely referenced vs raw --type-compact-* properties."
+    }
+  },
+  "aliases": {
+    "type-kpi-size": {
+      "$type": "number",
+      "$value": "var(--type-page-title-size)",
+      "resolvesTo": "36px (32px mobile)"
+    },
+    "type-kpi-line": {
+      "$type": "number",
+      "$value": "var(--type-page-title-line)",
+      "resolvesTo": "1.2"
+    },
+    "type-button-size": {
+      "$type": "number",
+      "$value": "var(--type-control-size)",
+      "resolvesTo": "16px (15px mobile)"
+    },
+    "type-button-line": {
+      "$type": "number",
+      "$value": "var(--type-control-line)",
+      "resolvesTo": "1.5"
+    },
+    "type-caption-size": {
+      "$type": "number",
+      "$value": "var(--type-label-size)",
+      "resolvesTo": "12px"
+    },
+    "type-caption-line": {
+      "$type": "number",
+      "$value": "var(--type-label-line)",
+      "resolvesTo": "1.35"
+    },
+    "type-table-header-size": {
+      "$type": "number",
+      "$value": "var(--type-label-size)",
+      "resolvesTo": "12px"
+    },
+    "type-table-header-line": {
+      "$type": "number",
+      "$value": "var(--type-label-line)",
+      "resolvesTo": "1.35"
+    }
+  },
+  "semanticRoles": [
+    {
+      "name": "Display",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "56px",
+        "lineHeight": "1.07",
+        "fontWeight": 600,
+        "letterSpacing": null,
+        "mobileFontSize": "44px"
+      },
+      "tokens": {
+        "size": "type-display-size",
+        "lineHeight": "type-display-line",
+        "weight": "weight-semibold"
+      },
+      "aliasesTo": null,
+      "note": "Mobile override ≤767px. Specimens often pair with bold (700) and negative tracking in CSS.",
+      "sample": "Display"
+    },
+    {
+      "name": "Page title",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "36px",
+        "lineHeight": "1.2",
+        "fontWeight": 600,
+        "letterSpacing": null,
+        "mobileFontSize": "32px"
+      },
+      "tokens": {
+        "size": "type-page-title-size",
+        "lineHeight": "type-page-title-line",
+        "weight": "weight-semibold"
+      },
+      "aliasesTo": null,
+      "note": "Mobile override ≤767px.",
+      "sample": "Page title"
+    },
+    {
+      "name": "Section title",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "24px",
+        "lineHeight": "1.25",
+        "fontWeight": 600,
+        "letterSpacing": null,
+        "mobileFontSize": "22px"
+      },
+      "tokens": {
+        "size": "type-section-title-size",
+        "lineHeight": "type-section-title-line",
+        "weight": "weight-semibold"
+      },
+      "aliasesTo": null,
+      "note": "Mobile override ≤767px.",
+      "sample": "Section title"
+    },
+    {
+      "name": "Card title",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "18px",
+        "lineHeight": "1.35",
+        "fontWeight": 600,
+        "letterSpacing": null,
+        "mobileFontSize": null
+      },
+      "tokens": {
+        "size": "type-card-title-size",
+        "lineHeight": "type-card-title-line",
+        "weight": "weight-semibold"
+      },
+      "aliasesTo": null,
+      "note": null,
+      "sample": "Card title"
+    },
+    {
+      "name": "Body",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "16px",
+        "lineHeight": "1.5",
+        "fontWeight": 400,
+        "letterSpacing": null,
+        "mobileFontSize": null
+      },
+      "tokens": {
+        "size": "type-body-size",
+        "lineHeight": "type-body-line",
+        "weight": "weight-regular"
+      },
+      "aliasesTo": null,
+      "note": "Same size/line as Control (16px / 1.5).",
+      "sample": "Body copy for longer reading."
+    },
+    {
+      "name": "Control",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "16px",
+        "lineHeight": "1.5",
+        "fontWeight": 500,
+        "letterSpacing": null,
+        "mobileFontSize": "15px"
+      },
+      "tokens": {
+        "size": "type-control-size",
+        "lineHeight": "type-control-line",
+        "weight": "type-control-weight"
+      },
+      "aliasesTo": null,
+      "note": "Same size/line as Body; weight medium. Mobile size 15px (not on a named step). Button aliases this.",
+      "sample": "Control / button"
+    },
+    {
+      "name": "Small",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "14px",
+        "lineHeight": "1.45",
+        "fontWeight": 400,
+        "letterSpacing": null,
+        "mobileFontSize": null
+      },
+      "tokens": {
+        "size": "type-small-size",
+        "lineHeight": "type-small-line",
+        "weight": "weight-regular"
+      },
+      "aliasesTo": null,
+      "note": null,
+      "sample": "Small supporting text."
+    },
+    {
+      "name": "Compact",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "13px",
+        "lineHeight": "1.4",
+        "fontWeight": 400,
+        "letterSpacing": null,
+        "mobileFontSize": null
+      },
+      "tokens": {
+        "size": "type-compact-size",
+        "lineHeight": "type-compact-line",
+        "weight": "weight-regular"
+      },
+      "aliasesTo": null,
+      "note": "Only non-integer gap between 12 and 14 on the scale.",
+      "sample": "Compact UI text."
+    },
+    {
+      "name": "Label",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "12px",
+        "lineHeight": "1.35",
+        "fontWeight": 400,
+        "letterSpacing": null,
+        "mobileFontSize": null
+      },
+      "tokens": {
+        "size": "type-label-size",
+        "lineHeight": "type-label-line",
+        "weight": "weight-regular"
+      },
+      "aliasesTo": null,
+      "note": "Caption and table-header alias this size/line.",
+      "sample": "Label / meta"
+    },
+    {
+      "name": "KPI",
+      "kind": "alias",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "36px",
+        "lineHeight": "1.2",
+        "fontWeight": 600,
+        "letterSpacing": null,
+        "mobileFontSize": "32px"
+      },
+      "tokens": {
+        "size": "type-kpi-size",
+        "lineHeight": "type-kpi-line",
+        "weight": "type-kpi-weight"
+      },
+      "aliasesTo": "--type-page-title-* + --weight-semibold",
+      "note": "Pure alias of page title size/line + semibold. Used on dashboard operating metrics.",
+      "sample": "$12,450"
+    },
+    {
+      "name": "Button",
+      "kind": "alias",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "16px",
+        "lineHeight": "1.5",
+        "fontWeight": 500,
+        "letterSpacing": null,
+        "mobileFontSize": "15px"
+      },
+      "tokens": {
+        "size": "type-button-size",
+        "lineHeight": "type-button-line",
+        "weight": "type-button-weight"
+      },
+      "aliasesTo": "--type-control-*",
+      "note": "Aliases control size/line/weight. Also exposed as --font-button / --font-button-strong.",
+      "sample": "Button label"
+    },
+    {
+      "name": "Caption",
+      "kind": "alias",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "12px",
+        "lineHeight": "1.35",
+        "fontWeight": 400,
+        "letterSpacing": null,
+        "mobileFontSize": null
+      },
+      "tokens": {
+        "size": "type-caption-size",
+        "lineHeight": "type-caption-line",
+        "weight": "weight-regular"
+      },
+      "aliasesTo": "--type-label-*",
+      "note": "Alias of label. Sparse usage (e.g. property workspace caption).",
+      "sample": "Caption"
+    },
+    {
+      "name": "Table header",
+      "kind": "alias",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "12px",
+        "lineHeight": "1.35",
+        "fontWeight": 500,
+        "letterSpacing": null,
+        "mobileFontSize": null
+      },
+      "tokens": {
+        "size": "type-table-header-size",
+        "lineHeight": "type-table-header-line",
+        "weight": "weight-medium"
+      },
+      "aliasesTo": "--type-label-*",
+      "note": "Alias of label size/line; globals.css pairs with medium weight + 0.5px tracking.",
+      "sample": "Table header"
+    }
+  ],
+  "letterSpacing": {
+    "tokenized": false,
+    "note": "No --tracking-* / --letter-spacing-* tokens exist. Values below are hardcoded in component CSS.",
+    "usage": [
+      {
+        "value": "0",
+        "count": 10,
+        "roleHint": "Explicit reset on buttons, titles, labels"
+      },
+      {
+        "value": "0.08em",
+        "count": 6,
+        "roleHint": "Uppercase kickers / section labels"
+      },
+      {
+        "value": "-0.035em",
+        "count": 4,
+        "roleHint": "Page titles / large values"
+      },
+      {
+        "value": "-0.025em",
+        "count": 4,
+        "roleHint": "Section titles"
+      },
+      {
+        "value": "-0.03em",
+        "count": 5,
+        "roleHint": "Landing / transaction heroes"
+      },
+      {
+        "value": "-0.02em",
+        "count": 3,
+        "roleHint": "Shell / expense labels"
+      },
+      {
+        "value": "-0.045em",
+        "count": 1,
+        "roleHint": "Display KPI (.pulse-earned-value)"
+      },
+      {
+        "value": "-0.04em",
+        "count": 1,
+        "roleHint": "Dashboard operating large value"
+      },
+      {
+        "value": "0.04em",
+        "count": 2,
+        "roleHint": "Uppercase landing / upcoming date"
+      },
+      {
+        "value": "0.12em",
+        "count": 1,
+        "roleHint": "Utilities property eyebrow"
+      },
+      {
+        "value": "0.5px",
+        "count": 2,
+        "roleHint": "globals.css table header tracking (px, not em)"
+      },
+      {
+        "value": "0.45px",
+        "count": 1,
+        "roleHint": "workspace-common mobile override"
+      },
+      {
+        "value": "-0.015em / -0.012em / -0.01em",
+        "count": 4,
+        "roleHint": "One-off title tightening"
+      }
+    ]
+  },
+  "hardcoded": {
+    "fontSizes": [
+      {
+        "value": "10px",
+        "count": 5,
+        "examples": [
+          ".eyebrow",
+          ".chart-legend",
+          ".unit-status",
+          ".bottom-nav-count",
+          "workspace mobile override"
+        ]
+      },
+      {
+        "value": "11px",
+        "count": 5,
+        "examples": [
+          ".nav-count",
+          ".review-check small",
+          ".utility-property-head span",
+          "origin-breakdown / property overrides"
+        ]
+      },
+      {
+        "value": "11.5px",
+        "count": 1,
+        "examples": [
+          ".property-subnav button (mobile)"
+        ]
+      },
+      {
+        "value": "12px",
+        "count": 1,
+        "examples": [
+          "raw 12px still appears beside --type-label-size"
+        ]
+      },
+      {
+        "value": "15px",
+        "count": 2,
+        "examples": [
+          "app-foundations mobile nav !important (also the control mobile token)"
+        ]
+      },
+      {
+        "value": "17px",
+        "count": 3,
+        "examples": [
+          ".property-panel-head h2",
+          ".property-preview-identity strong",
+          ".utility-card-type"
+        ]
+      },
+      {
+        "value": "20px",
+        "count": 2,
+        "examples": [
+          ".utility-property-head h2",
+          ".utility-detail-provider"
+        ]
+      },
+      {
+        "value": "26px",
+        "count": 1,
+        "examples": [
+          ".workspace-modal-head h2"
+        ]
+      },
+      {
+        "value": "28px",
+        "count": 1,
+        "examples": [
+          ".workspace-modal-close"
+        ]
+      }
+    ],
+    "note": "Raw font-size literals outside --type-* tokens (excl. ui-lab). Line-height and tracking bypasses are summarized in findings."
+  },
+  "inconsistencies": [
+    {
+      "severity": "warning",
+      "title": "No letter-spacing tokens",
+      "detail": "Tracking is entirely ad-hoc in component CSS (0, ±0.01–0.045em, 0.04–0.12em, plus 0.5px / 0.45px). Nothing in design-tokens.css defines tracking for display, title, or kicker roles."
+    },
+    {
+      "severity": "warning",
+      "title": "Redundant size aliases",
+      "detail": "--type-kpi-* aliases page title; --type-button-* aliases control; --type-caption-* and --type-table-header-* alias label. Useful as roles, but they do not add distinct measures — easy to mistake for a longer scale in Figma."
+    },
+    {
+      "severity": "warning",
+      "title": "Body and control share 16 / 1.5",
+      "detail": "--type-body-size/line and --type-control-size/line are identical on desktop (16px / 1.5). Control alone drops to 15px on mobile, so buttons diverge from body without a named 15px step."
+    },
+    {
+      "severity": "info",
+      "title": "Compact 13px is the only half-step",
+      "detail": "Scale sizes: 56, 36, 24, 18, 16, 14, 13, 12 (+ mobile 44, 32, 22, 15). Compact sits between small and label; several surfaces skip it and hardcode 11px / 10px instead."
+    },
+    {
+      "severity": "info",
+      "title": "Hardcoded sizes outside the scale",
+      "detail": "Product CSS still uses 10, 11, 11.5, 15, 17, 20, 26, 28px. Closest tokens would be label (12), compact (13), small (14), control mobile (15), card (18), section (24) — none match 10/11/17/20/26."
+    },
+    {
+      "severity": "info",
+      "title": "Line-height often bypassed",
+      "detail": "Many components set raw line-height (1, 1.1, 1.15, 1.2, 1.4, or px like 14/18/20/26) instead of the matching --type-*-line token, even when font-size uses a token."
+    },
+    {
+      "severity": "info",
+      "title": "Composite --font-* coverage is uneven",
+      "detail": "--font-button / --font-button-strong are widely used; --font-body / --font-small / --font-label appear mainly in ledger; --font-compact is barely referenced. Display, page title, section, card, and KPI have no composite shorthand."
+    },
+    {
+      "severity": "info",
+      "title": "Weight tokens exist; roles hardcode pairings",
+      "detail": "Four weights (400–700) are tokenized. Named roles do not own a default weight in CSS variables except control/button/KPI. Specimens assume semibold for titles, but call sites mix medium / semibold / bold freely."
+    }
+  ],
+  "mobileOverrides": {
+    "type-display-size": {
+      "desktop": "56px",
+      "mobile": "44px"
+    },
+    "type-page-title-size": {
+      "desktop": "36px",
+      "mobile": "32px"
+    },
+    "type-section-title-size": {
+      "desktop": "24px",
+      "mobile": "22px"
+    },
+    "type-control-size": {
+      "desktop": "16px",
+      "mobile": "15px"
+    },
+    "note": "Button aliases control, so button size also becomes 15px below 768px."
+  }
+}

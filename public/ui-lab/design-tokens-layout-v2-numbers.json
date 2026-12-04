@@ -1,0 +1,200 @@
+{
+  "$name": "AM Properties Layout V2 Numbers (Tokens Studio)",
+  "$description": "Clean Tokens Studio number variables for spacing, sizing, radius, and border width. Import as a Layout Numbers set. Not production CSS.",
+  "$instructions": [
+    "1. Import as a new Tokens Studio set (Layout V2 Numbers).",
+    "2. Create Number variables from spacing / sizing / borderRadius / borderWidth tokens.",
+    "3. Pair with Layout V2 Shadows for effect styles.",
+    "4. Border and focus colors stay in Color V2 — not duplicated here."
+  ],
+  "meta": {
+    "productionChanged": false,
+    "units": "px values as numeric strings for Figma Number variables"
+  },
+  "space": {
+    "2": {
+      "$type": "spacing",
+      "$value": "2",
+      "$description": "Optical adjustments only — hairlines, icon nudges."
+    },
+    "4": {
+      "$type": "spacing",
+      "$value": "4"
+    },
+    "8": {
+      "$type": "spacing",
+      "$value": "8"
+    },
+    "12": {
+      "$type": "spacing",
+      "$value": "12"
+    },
+    "16": {
+      "$type": "spacing",
+      "$value": "16",
+      "$description": "Suggested mobile page padding."
+    },
+    "20": {
+      "$type": "spacing",
+      "$value": "20"
+    },
+    "24": {
+      "$type": "spacing",
+      "$value": "24"
+    },
+    "32": {
+      "$type": "spacing",
+      "$value": "32",
+      "$description": "Suggested desktop page padding."
+    },
+    "40": {
+      "$type": "spacing",
+      "$value": "40"
+    },
+    "48": {
+      "$type": "spacing",
+      "$value": "48"
+    },
+    "64": {
+      "$type": "spacing",
+      "$value": "64"
+    },
+    "80": {
+      "$type": "spacing",
+      "$value": "80"
+    }
+  },
+  "spacePage": {
+    "desktop": {
+      "$type": "spacing",
+      "$value": "32",
+      "$description": "Suggested desktop page padding → space.32"
+    },
+    "mobile": {
+      "$type": "spacing",
+      "$value": "16",
+      "$description": "Suggested mobile page padding → space.16"
+    }
+  },
+  "control": {
+    "height": {
+      "sm": {
+        "$type": "sizing",
+        "$value": "32",
+        "$description": "Compact control"
+      },
+      "md": {
+        "$type": "sizing",
+        "$value": "40",
+        "$description": "Default desktop control"
+      },
+      "lg": {
+        "$type": "sizing",
+        "$value": "48",
+        "$description": "Default mobile control"
+      }
+    }
+  },
+  "icon": {
+    "12": {
+      "$type": "sizing",
+      "$value": "12"
+    },
+    "16": {
+      "$type": "sizing",
+      "$value": "16"
+    },
+    "20": {
+      "$type": "sizing",
+      "$value": "20"
+    },
+    "24": {
+      "$type": "sizing",
+      "$value": "24"
+    },
+    "32": {
+      "$type": "sizing",
+      "$value": "32"
+    }
+  },
+  "table": {
+    "row": {
+      "sm": {
+        "$type": "sizing",
+        "$value": "40"
+      },
+      "md": {
+        "$type": "sizing",
+        "$value": "48"
+      },
+      "lg": {
+        "$type": "sizing",
+        "$value": "64"
+      }
+    }
+  },
+  "touch": {
+    "min": {
+      "$type": "sizing",
+      "$value": "44",
+      "$description": "Minimum mobile touch target"
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "borderRadius",
+      "$value": "0"
+    },
+    "sm": {
+      "$type": "borderRadius",
+      "$value": "4",
+      "$description": "Chart bars, checkboxes"
+    },
+    "md": {
+      "$type": "borderRadius",
+      "$value": "8",
+      "$description": "Inputs"
+    },
+    "lg": {
+      "$type": "borderRadius",
+      "$value": "12",
+      "$description": "Cards, dropdowns"
+    },
+    "xl": {
+      "$type": "borderRadius",
+      "$value": "16",
+      "$description": "Popovers"
+    },
+    "2xl": {
+      "$type": "borderRadius",
+      "$value": "24",
+      "$description": "Modals"
+    },
+    "pill": {
+      "$type": "borderRadius",
+      "$value": "999",
+      "$description": "Buttons, chips"
+    }
+  },
+  "border": {
+    "width": {
+      "$type": "borderWidth",
+      "$value": "1",
+      "$description": "Standard border / divider width"
+    }
+  },
+  "focus": {
+    "outline": {
+      "width": {
+        "$type": "borderWidth",
+        "$value": "2",
+        "$description": "Keyboard focus outline width"
+      },
+      "offset": {
+        "$type": "spacing",
+        "$value": "2",
+        "$description": "Focus outline offset"
+      }
+    }
+  }
+}

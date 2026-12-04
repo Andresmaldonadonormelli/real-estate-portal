@@ -1,0 +1,3236 @@
+{
+  "$name": "AM Properties Color V2 (proposed)",
+  "$description": "Proposed only — not applied to the product. Import with Tokens Studio (or another Figma variables plugin that accepts DTCG tokens + $themes).",
+  "primitive": {
+    "neutral": {
+      "50": {
+        "$type": "color",
+        "$value": "#FAFAFA"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#F4F4F5"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#E4E4E7"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#D4D4D8"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#A1A1AA"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#71717A"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#52525B"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#3F3F46"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#27272A"
+      },
+      "850": {
+        "$type": "color",
+        "$value": "#202023"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#18181B"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#101012"
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#09090B"
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "black": {
+        "$type": "color",
+        "$value": "#000000"
+      }
+    },
+    "positive": {
+      "400": {
+        "$type": "color",
+        "$value": "#00B85C",
+        "$description": "Dark-mode status core"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#008542",
+        "$description": "Light-mode status core"
+      },
+      "soft": {
+        "light": {
+          "$type": "color",
+          "$value": "#E6F6EE"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(0, 184, 92, 0.16)"
+        }
+      },
+      "border": {
+        "light": {
+          "$type": "color",
+          "$value": "#8FD4B0"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(0, 184, 92, 0.40)"
+        }
+      },
+      "on": {
+        "light": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#04140C"
+        }
+      }
+    },
+    "negative": {
+      "400": {
+        "$type": "color",
+        "$value": "#FF453A",
+        "$description": "Dark-mode status core"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#D92D20",
+        "$description": "Light-mode status core"
+      },
+      "soft": {
+        "light": {
+          "$type": "color",
+          "$value": "#FCEBEA"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(255, 69, 58, 0.16)"
+        }
+      },
+      "border": {
+        "light": {
+          "$type": "color",
+          "$value": "#F5B4AF"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(255, 69, 58, 0.40)"
+        }
+      },
+      "on": {
+        "light": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#1A0504"
+        }
+      }
+    },
+    "warning": {
+      "400": {
+        "$type": "color",
+        "$value": "#D99B16",
+        "$description": "Dark-mode status core"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#92600A",
+        "$description": "Light-mode status core"
+      },
+      "soft": {
+        "light": {
+          "$type": "color",
+          "$value": "#F8F1E6"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(217, 155, 22, 0.16)"
+        }
+      },
+      "border": {
+        "light": {
+          "$type": "color",
+          "$value": "#E8C98A"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(217, 155, 22, 0.40)"
+        }
+      },
+      "on": {
+        "light": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#1A1203"
+        }
+      }
+    },
+    "info": {
+      "400": {
+        "$type": "color",
+        "$value": "#60A5FA",
+        "$description": "Dark-mode status core"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#2563EB",
+        "$description": "Light-mode status core"
+      },
+      "soft": {
+        "light": {
+          "$type": "color",
+          "$value": "#E8F0FE"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(96, 165, 250, 0.16)"
+        }
+      },
+      "border": {
+        "light": {
+          "$type": "color",
+          "$value": "#A8C7F7"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "rgba(96, 165, 250, 0.40)"
+        }
+      },
+      "on": {
+        "light": {
+          "$type": "color",
+          "$value": "#FFFFFF"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#071225"
+        }
+      }
+    },
+    "category": {
+      "maintenance": {
+        "light": {
+          "$type": "color",
+          "$value": "#C2410C"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#FB923C"
+        }
+      },
+      "management": {
+        "light": {
+          "$type": "color",
+          "$value": "#4F46E5"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#A5B4FC"
+        }
+      },
+      "mortgage": {
+        "light": {
+          "$type": "color",
+          "$value": "#1D4ED8"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#93C5FD"
+        }
+      },
+      "utilities": {
+        "light": {
+          "$type": "color",
+          "$value": "#0E7490"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#67E8F9"
+        }
+      },
+      "insurance": {
+        "light": {
+          "$type": "color",
+          "$value": "#3730A3"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#C7D2FE"
+        }
+      },
+      "taxes": {
+        "light": {
+          "$type": "color",
+          "$value": "#A16207"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#FCD34D"
+        }
+      },
+      "capex": {
+        "light": {
+          "$type": "color",
+          "$value": "#9D174D"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#F9A8D4"
+        }
+      },
+      "legal": {
+        "light": {
+          "$type": "color",
+          "$value": "#6D28D9"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#DDD6FE"
+        }
+      },
+      "review": {
+        "light": {
+          "$type": "color",
+          "$value": "#854D0E"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#FACC15"
+        }
+      },
+      "leasing": {
+        "light": {
+          "$type": "color",
+          "$value": "#047857"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#6EE7B7"
+        }
+      },
+      "uncategorized": {
+        "light": {
+          "$type": "color",
+          "$value": "#B45309"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#FDBA74"
+        }
+      },
+      "other": {
+        "light": {
+          "$type": "color",
+          "$value": "#52525B"
+        },
+        "dark": {
+          "$type": "color",
+          "$value": "#A1A1AA"
+        }
+      }
+    }
+  },
+  "semantic/light": {
+    "color": {
+      "page": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}",
+        "$description": "White page in light; dark page is neutral.950 (#101012)."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}"
+      },
+      "surface-subtle": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}"
+      },
+      "surface-hover": {
+        "$type": "color",
+        "$value": "{primitive.neutral.100}"
+      },
+      "surface-raised": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}"
+      },
+      "input": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}"
+      },
+      "media": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}"
+      },
+      "skeleton": {
+        "$type": "color",
+        "$value": "{primitive.neutral.200}"
+      },
+      "skeleton-edge": {
+        "$type": "color",
+        "$value": "{primitive.neutral.100}"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "rgba(9, 9, 11, 0.48)",
+        "$description": "Literal alpha on near-black / black."
+      },
+      "text-primary": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}"
+      },
+      "text-secondary": {
+        "$type": "color",
+        "$value": "{primitive.neutral.600}",
+        "$description": "600/400 chosen for AA on page backgrounds."
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{primitive.neutral.500}",
+        "$description": "Light uses 500 for AA on white; dark muted is #A1A1AA (neutral.400)."
+      },
+      "text-inverse": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{primitive.neutral.200}"
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{primitive.neutral.300}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{primitive.neutral.100}"
+      },
+      "hover-control": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{primitive.neutral.200}"
+      },
+      "active-text": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}"
+      },
+      "action": {
+        "$type": "color",
+        "$value": "{primitive.neutral.black}",
+        "$description": "Primary button fill."
+      },
+      "action-text": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}"
+      },
+      "action-hover": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "accent-soft": {
+        "$type": "color",
+        "$value": "{primitive.neutral.100}"
+      },
+      "slider-thumb": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}"
+      },
+      "slider-thumb-border": {
+        "$type": "color",
+        "$value": "{primitive.neutral.200}"
+      },
+      "slider-fill": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}"
+      },
+      "slider-track": {
+        "$type": "color",
+        "$value": "{primitive.neutral.300}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}",
+        "$description": "Neutral focus until a brand accent exists."
+      },
+      "unread": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}",
+        "$description": "Was purple; now neutral action."
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{primitive.neutral.black}",
+        "$description": "Alias of action / neutral until a brand accent is chosen."
+      },
+      "brand-strong": {
+        "$type": "color",
+        "$value": "{primitive.neutral.900}"
+      },
+      "brand-soft": {
+        "$type": "color",
+        "$value": "{primitive.neutral.100}"
+      },
+      "brand-border": {
+        "$type": "color",
+        "$value": "{primitive.neutral.300}"
+      },
+      "brand-fill": {
+        "$type": "color",
+        "$value": "{primitive.neutral.400}"
+      },
+      "on-brand": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}"
+      },
+      "positive": {
+        "$type": "color",
+        "$value": "{primitive.positive.500}",
+        "$description": "Light positive is #008542."
+      },
+      "on-positive": {
+        "$type": "color",
+        "$value": "{primitive.positive.on.light}"
+      },
+      "positive-soft": {
+        "$type": "color",
+        "$value": "{primitive.positive.soft.light}"
+      },
+      "positive-border": {
+        "$type": "color",
+        "$value": "{primitive.positive.border.light}"
+      },
+      "negative": {
+        "$type": "color",
+        "$value": "{primitive.negative.500}"
+      },
+      "on-negative": {
+        "$type": "color",
+        "$value": "{primitive.negative.on.light}"
+      },
+      "negative-soft": {
+        "$type": "color",
+        "$value": "{primitive.negative.soft.light}"
+      },
+      "negative-border": {
+        "$type": "color",
+        "$value": "{primitive.negative.border.light}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{primitive.warning.500}"
+      },
+      "warning-soft": {
+        "$type": "color",
+        "$value": "{primitive.warning.soft.light}"
+      },
+      "warning-border": {
+        "$type": "color",
+        "$value": "{primitive.warning.border.light}"
+      },
+      "information": {
+        "$type": "color",
+        "$value": "{primitive.info.500}",
+        "$description": "Functional blue — separate from brand."
+      }
+    },
+    "chart": {
+      "income": {
+        "$type": "color",
+        "$value": "{primitive.positive.500}",
+        "$description": "Income uses positive family."
+      },
+      "expense": {
+        "$type": "color",
+        "$value": "{primitive.neutral.500}"
+      },
+      "expense-muted": {
+        "$type": "color",
+        "$value": "{primitive.neutral.400}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{primitive.neutral.300}"
+      },
+      "quiet": {
+        "$type": "color",
+        "$value": "{primitive.neutral.100}"
+      },
+      "comparison": {
+        "$type": "color",
+        "$value": "{primitive.neutral.300}"
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "rgba(24, 24, 27, 0.08)"
+      },
+      "zero": {
+        "$type": "color",
+        "$value": "{primitive.neutral.300}"
+      },
+      "guide": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}"
+      },
+      "axis": {
+        "$type": "color",
+        "$value": "{primitive.neutral.500}"
+      },
+      "tooltip-surface": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}"
+      },
+      "tooltip-border": {
+        "$type": "color",
+        "$value": "{primitive.neutral.200}"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{primitive.neutral.100}"
+      }
+    },
+    "category": {
+      "maintenance": {
+        "$type": "color",
+        "$value": "{primitive.category.maintenance.light}"
+      },
+      "management": {
+        "$type": "color",
+        "$value": "{primitive.category.management.light}"
+      },
+      "mortgage": {
+        "$type": "color",
+        "$value": "{primitive.category.mortgage.light}"
+      },
+      "utilities": {
+        "$type": "color",
+        "$value": "{primitive.category.utilities.light}"
+      },
+      "insurance": {
+        "$type": "color",
+        "$value": "{primitive.category.insurance.light}"
+      },
+      "taxes": {
+        "$type": "color",
+        "$value": "{primitive.category.taxes.light}"
+      },
+      "capex": {
+        "$type": "color",
+        "$value": "{primitive.category.capex.light}"
+      },
+      "legal": {
+        "$type": "color",
+        "$value": "{primitive.category.legal.light}"
+      },
+      "review": {
+        "$type": "color",
+        "$value": "{primitive.category.review.light}"
+      },
+      "leasing": {
+        "$type": "color",
+        "$value": "{primitive.category.leasing.light}"
+      },
+      "uncategorized": {
+        "$type": "color",
+        "$value": "{primitive.category.uncategorized.light}"
+      },
+      "other": {
+        "$type": "color",
+        "$value": "{primitive.category.other.light}"
+      }
+    }
+  },
+  "semantic/dark": {
+    "color": {
+      "page": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}",
+        "$description": "White page in light; dark page is neutral.950 (#101012)."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{primitive.neutral.900}"
+      },
+      "surface-subtle": {
+        "$type": "color",
+        "$value": "{primitive.neutral.850}"
+      },
+      "surface-hover": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "surface-raised": {
+        "$type": "color",
+        "$value": "{primitive.neutral.850}"
+      },
+      "input": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}"
+      },
+      "media": {
+        "$type": "color",
+        "$value": "{primitive.neutral.900}"
+      },
+      "skeleton": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "skeleton-edge": {
+        "$type": "color",
+        "$value": "{primitive.neutral.700}"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.66)",
+        "$description": "Literal alpha on near-black / black."
+      },
+      "text-primary": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}"
+      },
+      "text-secondary": {
+        "$type": "color",
+        "$value": "{primitive.neutral.400}",
+        "$description": "600/400 chosen for AA on page backgrounds."
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{primitive.neutral.400}",
+        "$description": "Light uses 500 for AA on white; dark muted is #A1A1AA (neutral.400)."
+      },
+      "text-inverse": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{primitive.neutral.200}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{primitive.neutral.700}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "hover-control": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "active": {
+        "$type": "color",
+        "$value": "{primitive.neutral.700}"
+      },
+      "active-text": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}"
+      },
+      "action": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}",
+        "$description": "Primary button fill."
+      },
+      "action-text": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}"
+      },
+      "action-hover": {
+        "$type": "color",
+        "$value": "{primitive.neutral.200}"
+      },
+      "accent-soft": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "slider-thumb": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}"
+      },
+      "slider-thumb-border": {
+        "$type": "color",
+        "$value": "{primitive.neutral.700}"
+      },
+      "slider-fill": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}"
+      },
+      "slider-track": {
+        "$type": "color",
+        "$value": "{primitive.neutral.700}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}",
+        "$description": "Neutral focus until a brand accent exists."
+      },
+      "unread": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}",
+        "$description": "Was purple; now neutral action."
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{primitive.neutral.white}",
+        "$description": "Alias of action / neutral until a brand accent is chosen."
+      },
+      "brand-strong": {
+        "$type": "color",
+        "$value": "{primitive.neutral.100}"
+      },
+      "brand-soft": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "brand-border": {
+        "$type": "color",
+        "$value": "{primitive.neutral.700}"
+      },
+      "brand-fill": {
+        "$type": "color",
+        "$value": "{primitive.neutral.600}"
+      },
+      "on-brand": {
+        "$type": "color",
+        "$value": "{primitive.neutral.950}"
+      },
+      "positive": {
+        "$type": "color",
+        "$value": "{primitive.positive.400}",
+        "$description": "Light positive is #008542."
+      },
+      "on-positive": {
+        "$type": "color",
+        "$value": "{primitive.positive.on.dark}"
+      },
+      "positive-soft": {
+        "$type": "color",
+        "$value": "{primitive.positive.soft.dark}"
+      },
+      "positive-border": {
+        "$type": "color",
+        "$value": "{primitive.positive.border.dark}"
+      },
+      "negative": {
+        "$type": "color",
+        "$value": "{primitive.negative.400}"
+      },
+      "on-negative": {
+        "$type": "color",
+        "$value": "{primitive.negative.on.dark}"
+      },
+      "negative-soft": {
+        "$type": "color",
+        "$value": "{primitive.negative.soft.dark}"
+      },
+      "negative-border": {
+        "$type": "color",
+        "$value": "{primitive.negative.border.dark}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{primitive.warning.400}"
+      },
+      "warning-soft": {
+        "$type": "color",
+        "$value": "{primitive.warning.soft.dark}"
+      },
+      "warning-border": {
+        "$type": "color",
+        "$value": "{primitive.warning.border.dark}"
+      },
+      "information": {
+        "$type": "color",
+        "$value": "{primitive.info.400}",
+        "$description": "Functional blue — separate from brand."
+      }
+    },
+    "chart": {
+      "income": {
+        "$type": "color",
+        "$value": "{primitive.positive.400}",
+        "$description": "Income uses positive family."
+      },
+      "expense": {
+        "$type": "color",
+        "$value": "{primitive.neutral.400}"
+      },
+      "expense-muted": {
+        "$type": "color",
+        "$value": "{primitive.neutral.500}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{primitive.neutral.700}"
+      },
+      "quiet": {
+        "$type": "color",
+        "$value": "{primitive.neutral.850}"
+      },
+      "comparison": {
+        "$type": "color",
+        "$value": "{primitive.neutral.700}"
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.08)"
+      },
+      "zero": {
+        "$type": "color",
+        "$value": "{primitive.neutral.700}"
+      },
+      "guide": {
+        "$type": "color",
+        "$value": "{primitive.neutral.50}"
+      },
+      "axis": {
+        "$type": "color",
+        "$value": "{primitive.neutral.400}"
+      },
+      "tooltip-surface": {
+        "$type": "color",
+        "$value": "{primitive.neutral.900}"
+      },
+      "tooltip-border": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{primitive.neutral.800}"
+      }
+    },
+    "category": {
+      "maintenance": {
+        "$type": "color",
+        "$value": "{primitive.category.maintenance.dark}"
+      },
+      "management": {
+        "$type": "color",
+        "$value": "{primitive.category.management.dark}"
+      },
+      "mortgage": {
+        "$type": "color",
+        "$value": "{primitive.category.mortgage.dark}"
+      },
+      "utilities": {
+        "$type": "color",
+        "$value": "{primitive.category.utilities.dark}"
+      },
+      "insurance": {
+        "$type": "color",
+        "$value": "{primitive.category.insurance.dark}"
+      },
+      "taxes": {
+        "$type": "color",
+        "$value": "{primitive.category.taxes.dark}"
+      },
+      "capex": {
+        "$type": "color",
+        "$value": "{primitive.category.capex.dark}"
+      },
+      "legal": {
+        "$type": "color",
+        "$value": "{primitive.category.legal.dark}"
+      },
+      "review": {
+        "$type": "color",
+        "$value": "{primitive.category.review.dark}"
+      },
+      "leasing": {
+        "$type": "color",
+        "$value": "{primitive.category.leasing.dark}"
+      },
+      "uncategorized": {
+        "$type": "color",
+        "$value": "{primitive.category.uncategorized.dark}"
+      },
+      "other": {
+        "$type": "color",
+        "$value": "{primitive.category.other.dark}"
+      }
+    }
+  },
+  "$themes": [
+    {
+      "id": "light",
+      "name": "Light",
+      "selectedTokenSets": {
+        "primitive": "enabled",
+        "semantic/light": "enabled",
+        "semantic/dark": "disabled"
+      }
+    },
+    {
+      "id": "dark",
+      "name": "Dark",
+      "selectedTokenSets": {
+        "primitive": "enabled",
+        "semantic/light": "disabled",
+        "semantic/dark": "enabled"
+      }
+    }
+  ],
+  "$metadata": {
+    "tokenSetOrder": [
+      "primitive",
+      "semantic/light",
+      "semantic/dark"
+    ],
+    "modes": [
+      "Light",
+      "Dark"
+    ],
+    "mapping": [
+      {
+        "existing": "--color-page",
+        "proposed": "semantic.color.page",
+        "status": "map",
+        "detail": "Light becomes white; dark becomes neutral.950 (#101012)."
+      },
+      {
+        "existing": "--color-surface",
+        "proposed": "semantic.color.surface",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-surface-subtle",
+        "proposed": "semantic.color.surface-subtle",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-surface-hover",
+        "proposed": "semantic.color.surface-hover",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-surface-raised",
+        "proposed": "semantic.color.surface-raised",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-input",
+        "proposed": "semantic.color.input",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-media",
+        "proposed": "semantic.color.media",
+        "status": "map",
+        "detail": "Dark now uses surface instead of inherited white."
+      },
+      {
+        "existing": "--color-skeleton",
+        "proposed": "semantic.color.skeleton",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-skeleton-edge",
+        "proposed": "semantic.color.skeleton-edge",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-overlay",
+        "proposed": "semantic.color.overlay",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-text-primary",
+        "proposed": "semantic.color.text-primary",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-text-secondary",
+        "proposed": "semantic.color.text-secondary",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-text-muted",
+        "proposed": "semantic.color.text-muted",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-text-inverse",
+        "proposed": "semantic.color.text-inverse",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-link",
+        "proposed": "semantic.color.link",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-border",
+        "proposed": "semantic.color.border",
+        "status": "map",
+        "detail": "Solid neutral steps instead of green-tinted rgba."
+      },
+      {
+        "existing": "--color-border-strong",
+        "proposed": "semantic.color.border-strong",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-hover",
+        "proposed": "semantic.color.hover",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-hover-control",
+        "proposed": "semantic.color.hover-control",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-active",
+        "proposed": "semantic.color.active",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-active-text",
+        "proposed": "semantic.color.active-text",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-action",
+        "proposed": "semantic.color.action",
+        "status": "map",
+        "detail": "True black / white primary buttons."
+      },
+      {
+        "existing": "--color-action-text",
+        "proposed": "semantic.color.action-text",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-action-hover",
+        "proposed": "semantic.color.action-hover",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-accent-soft",
+        "proposed": "semantic.color.accent-soft",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-slider-thumb",
+        "proposed": "semantic.color.slider-thumb",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-slider-thumb-border",
+        "proposed": "semantic.color.slider-thumb-border",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-slider-fill",
+        "proposed": "semantic.color.slider-fill",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-slider-track",
+        "proposed": "semantic.color.slider-track",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-focus",
+        "proposed": "semantic.color.focus",
+        "status": "map",
+        "detail": "Was brand purple; now neutral."
+      },
+      {
+        "existing": "--color-unread",
+        "proposed": "semantic.color.unread",
+        "status": "map",
+        "detail": "Was purple; unused in product CSS — keep as neutral placeholder."
+      },
+      {
+        "existing": "--color-brand",
+        "proposed": "semantic.color.brand",
+        "status": "map",
+        "detail": "Neutral alias until a brand accent exists."
+      },
+      {
+        "existing": "--color-brand-strong",
+        "proposed": "semantic.color.brand-strong",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-brand-soft",
+        "proposed": "semantic.color.brand-soft",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-brand-border",
+        "proposed": "semantic.color.brand-border",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-brand-fill",
+        "proposed": "semantic.color.brand-fill",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-on-brand",
+        "proposed": "semantic.color.on-brand",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-positive",
+        "proposed": "semantic.color.positive",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-on-positive",
+        "proposed": "semantic.color.on-positive",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-positive-soft",
+        "proposed": "semantic.color.positive-soft",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-positive-border",
+        "proposed": "semantic.color.positive-border",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-negative",
+        "proposed": "semantic.color.negative",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-on-negative",
+        "proposed": "semantic.color.on-negative",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-negative-soft",
+        "proposed": "semantic.color.negative-soft",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-negative-border",
+        "proposed": "semantic.color.negative-border",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-warning",
+        "proposed": "semantic.color.warning",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-warning-soft",
+        "proposed": "semantic.color.warning-soft",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-warning-border",
+        "proposed": "semantic.color.warning-border",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-information",
+        "proposed": "semantic.color.information",
+        "status": "map",
+        "detail": "Functional blue; no longer mirrors brand purple in dark."
+      },
+      {
+        "existing": "--chart-income",
+        "proposed": "semantic.chart.income",
+        "status": "consolidate",
+        "detail": "Was purple; now positive green family."
+      },
+      {
+        "existing": "--chart-expense",
+        "proposed": "semantic.chart.expense",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-expense-muted",
+        "proposed": "semantic.chart.expense-muted",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-muted",
+        "proposed": "semantic.chart.muted",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-quiet",
+        "proposed": "semantic.chart.quiet",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-comparison",
+        "proposed": "semantic.chart.comparison",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-grid",
+        "proposed": "semantic.chart.grid",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-zero",
+        "proposed": "semantic.chart.zero",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-guide",
+        "proposed": "semantic.chart.guide",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-axis",
+        "proposed": "semantic.chart.axis",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-tooltip-surface",
+        "proposed": "semantic.chart.tooltip-surface",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-tooltip-border",
+        "proposed": "semantic.chart.tooltip-border",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-category-neutral",
+        "proposed": "semantic.category.other",
+        "status": "consolidate",
+        "detail": "Use shared other/neutral category."
+      },
+      {
+        "existing": "--chart-series-track",
+        "proposed": "semantic.chart.track",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-series-maintenance",
+        "proposed": "semantic.category.maintenance",
+        "status": "consolidate",
+        "detail": "Same family as --color-category-maintenance."
+      },
+      {
+        "existing": "--chart-series-management",
+        "proposed": "semantic.category.management",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-series-utilities",
+        "proposed": "semantic.category.utilities",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-series-insurance",
+        "proposed": "semantic.category.insurance",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-series-taxes",
+        "proposed": "semantic.category.taxes",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-series-legal",
+        "proposed": "semantic.category.legal",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-series-leasing",
+        "proposed": "semantic.category.leasing",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-series-uncategorized",
+        "proposed": "semantic.category.uncategorized",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-expense-maintenance",
+        "proposed": "semantic.category.maintenance",
+        "status": "consolidate",
+        "detail": "Duplicate of series/category — retire separate hex."
+      },
+      {
+        "existing": "--chart-expense-management",
+        "proposed": "semantic.category.management",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-expense-utilities",
+        "proposed": "semantic.category.utilities",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-expense-other",
+        "proposed": "semantic.category.other",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--chart-expense-uncategorized",
+        "proposed": "semantic.category.uncategorized",
+        "status": "consolidate",
+        "detail": ""
+      },
+      {
+        "existing": "--color-category-maintenance",
+        "proposed": "semantic.category.maintenance",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-category-management",
+        "proposed": "semantic.category.management",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-category-mortgage",
+        "proposed": "semantic.category.mortgage",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-category-utilities",
+        "proposed": "semantic.category.utilities",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-category-insurance",
+        "proposed": "semantic.category.insurance",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-category-taxes",
+        "proposed": "semantic.category.taxes",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-category-capex",
+        "proposed": "semantic.category.capex",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-category-legal",
+        "proposed": "semantic.category.legal",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--color-category-review",
+        "proposed": "semantic.category.review",
+        "status": "map",
+        "detail": ""
+      },
+      {
+        "existing": "--theme-* / --bg-* / --text-* / --positive / --accent / …",
+        "proposed": "same semantic paths",
+        "status": "alias",
+        "detail": "Legacy aliases continue to point at --color-* / --chart-* until cutover; then re-point to V2 semantic CSS variables."
+      },
+      {
+        "existing": "--cash-flow-result",
+        "proposed": "semantic.color.information",
+        "status": "alias",
+        "detail": "Currently aliases information."
+      },
+      {
+        "existing": "--theme-noi",
+        "proposed": "semantic.color.brand",
+        "status": "alias",
+        "detail": "Was brand purple; becomes neutral brand alias."
+      },
+      {
+        "existing": "Desktop --color-page #f4f4f4 override",
+        "proposed": null,
+        "status": "retire",
+        "detail": "Drop ≥768px page tint override; light page is always white."
+      }
+    ],
+    "hardcodedAndUnused": [
+      {
+        "kind": "hardcoded",
+        "where": "components/property/property-workspace-foundations.css",
+        "detail": "Dark improve-range thumbs use #f5f5f5 instead of slider-thumb token."
+      },
+      {
+        "kind": "hardcoded",
+        "where": "components/layout/app-foundations.css · workspace-common.css",
+        "detail": "Modal/sheet overlays use raw rgba(0,0,0,.45–.52) instead of overlay token."
+      },
+      {
+        "kind": "hardcoded",
+        "where": "app/layout.tsx viewport themeColor",
+        "detail": "#ffffff / #000000 — should follow page/action neutrals after cutover."
+      },
+      {
+        "kind": "hardcoded",
+        "where": "components/transactions/TransactionDetailModal.tsx",
+        "detail": "Chase mark SVG fill #117ACA (third-party mark; keep out of system)."
+      },
+      {
+        "kind": "unused",
+        "where": "--color-unread",
+        "detail": "Defined in design-tokens; no product CSS/TS consumers outside token aliases."
+      },
+      {
+        "kind": "unused",
+        "where": "--color-focus as unique value",
+        "detail": "Only aliases brand today; no direct --color-focus reads found outside tokens."
+      },
+      {
+        "kind": "unused",
+        "where": "--theme-noi",
+        "detail": "Alias defined; no direct consumer found outside token file."
+      },
+      {
+        "kind": "redundant",
+        "where": "--chart-series-* vs --chart-expense-* vs --color-category-*",
+        "detail": "Near-duplicate hex families; V2 collapses to semantic.category.*."
+      }
+    ],
+    "contrast": [
+      {
+        "name": "Text primary on page",
+        "mode": "light",
+        "foreground": "#101012",
+        "background": "#FFFFFF",
+        "ratio": 19.01,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Text secondary on page",
+        "mode": "light",
+        "foreground": "#52525B",
+        "background": "#FFFFFF",
+        "ratio": 7.73,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Text muted on page",
+        "mode": "light",
+        "foreground": "#71717A",
+        "background": "#FFFFFF",
+        "ratio": 4.83,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Action text on action",
+        "mode": "light",
+        "foreground": "#FFFFFF",
+        "background": "#000000",
+        "ratio": 21,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "On-positive on positive",
+        "mode": "light",
+        "foreground": "#FFFFFF",
+        "background": "#008542",
+        "ratio": 4.74,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "On-negative on negative",
+        "mode": "light",
+        "foreground": "#FFFFFF",
+        "background": "#D92D20",
+        "ratio": 4.83,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Positive on page",
+        "mode": "light",
+        "foreground": "#008542",
+        "background": "#FFFFFF",
+        "ratio": 4.74,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Negative on page",
+        "mode": "light",
+        "foreground": "#D92D20",
+        "background": "#FFFFFF",
+        "ratio": 4.83,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Warning on page",
+        "mode": "light",
+        "foreground": "#92600A",
+        "background": "#FFFFFF",
+        "ratio": 5.38,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Category maintenance on page",
+        "mode": "light",
+        "foreground": "#C2410C",
+        "background": "#FFFFFF",
+        "ratio": 5.18,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Category management on page",
+        "mode": "light",
+        "foreground": "#4F46E5",
+        "background": "#FFFFFF",
+        "ratio": 6.29,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Category mortgage on page",
+        "mode": "light",
+        "foreground": "#1D4ED8",
+        "background": "#FFFFFF",
+        "ratio": 6.7,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Text primary on page",
+        "mode": "dark",
+        "foreground": "#FAFAFA",
+        "background": "#101012",
+        "ratio": 18.21,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Text secondary on page",
+        "mode": "dark",
+        "foreground": "#A1A1AA",
+        "background": "#101012",
+        "ratio": 7.42,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Text muted on page",
+        "mode": "dark",
+        "foreground": "#A1A1AA",
+        "background": "#101012",
+        "ratio": 7.42,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Action text on action",
+        "mode": "dark",
+        "foreground": "#101012",
+        "background": "#FFFFFF",
+        "ratio": 19.01,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "On-positive on positive",
+        "mode": "dark",
+        "foreground": "#04140C",
+        "background": "#00B85C",
+        "ratio": 7.21,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "On-negative on negative",
+        "mode": "dark",
+        "foreground": "#1A0504",
+        "background": "#FF453A",
+        "ratio": 5.78,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Positive on page",
+        "mode": "dark",
+        "foreground": "#00B85C",
+        "background": "#101012",
+        "ratio": 7.25,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Negative on page",
+        "mode": "dark",
+        "foreground": "#FF453A",
+        "background": "#101012",
+        "ratio": 5.58,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Warning on page",
+        "mode": "dark",
+        "foreground": "#D99B16",
+        "background": "#101012",
+        "ratio": 7.83,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Category maintenance on page",
+        "mode": "dark",
+        "foreground": "#FB923C",
+        "background": "#101012",
+        "ratio": 8.4,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Category management on page",
+        "mode": "dark",
+        "foreground": "#A5B4FC",
+        "background": "#101012",
+        "ratio": 9.53,
+        "aaNormal": true,
+        "aaLarge": true
+      },
+      {
+        "name": "Category mortgage on page",
+        "mode": "dark",
+        "foreground": "#93C5FD",
+        "background": "#101012",
+        "ratio": 10.54,
+        "aaNormal": true,
+        "aaLarge": true
+      }
+    ]
+  },
+  "collections": {
+    "Primitives": {
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "neutral/50",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FAFAFA"
+          }
+        },
+        {
+          "name": "neutral/100",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#F4F4F5"
+          }
+        },
+        {
+          "name": "neutral/200",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#E4E4E7"
+          }
+        },
+        {
+          "name": "neutral/300",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#D4D4D8"
+          }
+        },
+        {
+          "name": "neutral/400",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#A1A1AA"
+          }
+        },
+        {
+          "name": "neutral/500",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#71717A"
+          }
+        },
+        {
+          "name": "neutral/600",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#52525B"
+          }
+        },
+        {
+          "name": "neutral/700",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#3F3F46"
+          }
+        },
+        {
+          "name": "neutral/800",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#27272A"
+          }
+        },
+        {
+          "name": "neutral/850",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#202023"
+          }
+        },
+        {
+          "name": "neutral/900",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#18181B"
+          }
+        },
+        {
+          "name": "neutral/950",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#101012"
+          }
+        },
+        {
+          "name": "neutral/1000",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#09090B"
+          }
+        },
+        {
+          "name": "neutral/white",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FFFFFF"
+          }
+        },
+        {
+          "name": "neutral/black",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#000000"
+          }
+        },
+        {
+          "name": "positive/500",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#008542"
+          },
+          "description": "Light-mode status core"
+        },
+        {
+          "name": "positive/400",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#00B85C"
+          },
+          "description": "Dark-mode status core"
+        },
+        {
+          "name": "positive/soft/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#E6F6EE"
+          }
+        },
+        {
+          "name": "positive/soft/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "rgba(0, 184, 92, 0.16)"
+          }
+        },
+        {
+          "name": "positive/border/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#8FD4B0"
+          }
+        },
+        {
+          "name": "positive/border/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "rgba(0, 184, 92, 0.40)"
+          }
+        },
+        {
+          "name": "positive/on/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FFFFFF"
+          }
+        },
+        {
+          "name": "positive/on/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#04140C"
+          }
+        },
+        {
+          "name": "negative/500",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#D92D20"
+          },
+          "description": "Light-mode status core"
+        },
+        {
+          "name": "negative/400",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FF453A"
+          },
+          "description": "Dark-mode status core"
+        },
+        {
+          "name": "negative/soft/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FCEBEA"
+          }
+        },
+        {
+          "name": "negative/soft/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "rgba(255, 69, 58, 0.16)"
+          }
+        },
+        {
+          "name": "negative/border/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#F5B4AF"
+          }
+        },
+        {
+          "name": "negative/border/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "rgba(255, 69, 58, 0.40)"
+          }
+        },
+        {
+          "name": "negative/on/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FFFFFF"
+          }
+        },
+        {
+          "name": "negative/on/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#1A0504"
+          }
+        },
+        {
+          "name": "warning/500",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#92600A"
+          },
+          "description": "Light-mode status core"
+        },
+        {
+          "name": "warning/400",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#D99B16"
+          },
+          "description": "Dark-mode status core"
+        },
+        {
+          "name": "warning/soft/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#F8F1E6"
+          }
+        },
+        {
+          "name": "warning/soft/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "rgba(217, 155, 22, 0.16)"
+          }
+        },
+        {
+          "name": "warning/border/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#E8C98A"
+          }
+        },
+        {
+          "name": "warning/border/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "rgba(217, 155, 22, 0.40)"
+          }
+        },
+        {
+          "name": "warning/on/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FFFFFF"
+          }
+        },
+        {
+          "name": "warning/on/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#1A1203"
+          }
+        },
+        {
+          "name": "info/500",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#2563EB"
+          },
+          "description": "Light-mode status core"
+        },
+        {
+          "name": "info/400",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#60A5FA"
+          },
+          "description": "Dark-mode status core"
+        },
+        {
+          "name": "info/soft/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#E8F0FE"
+          }
+        },
+        {
+          "name": "info/soft/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "rgba(96, 165, 250, 0.16)"
+          }
+        },
+        {
+          "name": "info/border/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#A8C7F7"
+          }
+        },
+        {
+          "name": "info/border/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "rgba(96, 165, 250, 0.40)"
+          }
+        },
+        {
+          "name": "info/on/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FFFFFF"
+          }
+        },
+        {
+          "name": "info/on/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#071225"
+          }
+        },
+        {
+          "name": "category/maintenance/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#C2410C"
+          }
+        },
+        {
+          "name": "category/maintenance/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FB923C"
+          }
+        },
+        {
+          "name": "category/management/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#4F46E5"
+          }
+        },
+        {
+          "name": "category/management/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#A5B4FC"
+          }
+        },
+        {
+          "name": "category/mortgage/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#1D4ED8"
+          }
+        },
+        {
+          "name": "category/mortgage/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#93C5FD"
+          }
+        },
+        {
+          "name": "category/utilities/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#0E7490"
+          }
+        },
+        {
+          "name": "category/utilities/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#67E8F9"
+          }
+        },
+        {
+          "name": "category/insurance/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#3730A3"
+          }
+        },
+        {
+          "name": "category/insurance/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#C7D2FE"
+          }
+        },
+        {
+          "name": "category/taxes/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#A16207"
+          }
+        },
+        {
+          "name": "category/taxes/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FCD34D"
+          }
+        },
+        {
+          "name": "category/capex/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#9D174D"
+          }
+        },
+        {
+          "name": "category/capex/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#F9A8D4"
+          }
+        },
+        {
+          "name": "category/legal/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#6D28D9"
+          }
+        },
+        {
+          "name": "category/legal/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#DDD6FE"
+          }
+        },
+        {
+          "name": "category/review/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#854D0E"
+          }
+        },
+        {
+          "name": "category/review/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FACC15"
+          }
+        },
+        {
+          "name": "category/leasing/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#047857"
+          }
+        },
+        {
+          "name": "category/leasing/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#6EE7B7"
+          }
+        },
+        {
+          "name": "category/uncategorized/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#B45309"
+          }
+        },
+        {
+          "name": "category/uncategorized/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#FDBA74"
+          }
+        },
+        {
+          "name": "category/other/light",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#52525B"
+          }
+        },
+        {
+          "name": "category/other/dark",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Value": "#A1A1AA"
+          }
+        }
+      ]
+    },
+    "Semantic": {
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "variables": [
+        {
+          "name": "color/page",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#101012"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.white",
+            "Dark": "primitive.neutral.950"
+          },
+          "description": "White page in light; dark page is neutral.950 (#101012)."
+        },
+        {
+          "name": "color/surface",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#18181B"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.white",
+            "Dark": "primitive.neutral.900"
+          }
+        },
+        {
+          "name": "color/surface-subtle",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FAFAFA",
+            "Dark": "#202023"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.50",
+            "Dark": "primitive.neutral.850"
+          }
+        },
+        {
+          "name": "color/surface-hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#F4F4F5",
+            "Dark": "#27272A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.100",
+            "Dark": "primitive.neutral.800"
+          }
+        },
+        {
+          "name": "color/surface-raised",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#202023"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.white",
+            "Dark": "primitive.neutral.850"
+          }
+        },
+        {
+          "name": "color/input",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FAFAFA",
+            "Dark": "#101012"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.50",
+            "Dark": "primitive.neutral.950"
+          }
+        },
+        {
+          "name": "color/media",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#18181B"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.white",
+            "Dark": "primitive.neutral.900"
+          }
+        },
+        {
+          "name": "color/skeleton",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#E4E4E7",
+            "Dark": "#27272A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.200",
+            "Dark": "primitive.neutral.800"
+          }
+        },
+        {
+          "name": "color/skeleton-edge",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#F4F4F5",
+            "Dark": "#3F3F46"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.100",
+            "Dark": "primitive.neutral.700"
+          }
+        },
+        {
+          "name": "color/overlay",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "rgba(9, 9, 11, 0.48)",
+            "Dark": "rgba(0, 0, 0, 0.66)"
+          },
+          "aliasByMode": {
+            "Light": "rgba(9, 9, 11, 0.48)",
+            "Dark": "rgba(0, 0, 0, 0.66)"
+          },
+          "description": "Literal alpha on near-black / black."
+        },
+        {
+          "name": "color/text-primary",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#101012",
+            "Dark": "#FAFAFA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.950",
+            "Dark": "primitive.neutral.50"
+          }
+        },
+        {
+          "name": "color/text-secondary",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#52525B",
+            "Dark": "#A1A1AA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.600",
+            "Dark": "primitive.neutral.400"
+          },
+          "description": "600/400 chosen for AA on page backgrounds."
+        },
+        {
+          "name": "color/text-muted",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#71717A",
+            "Dark": "#A1A1AA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.500",
+            "Dark": "primitive.neutral.400"
+          },
+          "description": "Light uses 500 for AA on white; dark muted is #A1A1AA (neutral.400)."
+        },
+        {
+          "name": "color/text-inverse",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#101012"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.white",
+            "Dark": "primitive.neutral.950"
+          }
+        },
+        {
+          "name": "color/link",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#27272A",
+            "Dark": "#E4E4E7"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.800",
+            "Dark": "primitive.neutral.200"
+          }
+        },
+        {
+          "name": "color/border",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#E4E4E7",
+            "Dark": "#27272A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.200",
+            "Dark": "primitive.neutral.800"
+          }
+        },
+        {
+          "name": "color/border-strong",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#D4D4D8",
+            "Dark": "#3F3F46"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.300",
+            "Dark": "primitive.neutral.700"
+          }
+        },
+        {
+          "name": "color/hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#F4F4F5",
+            "Dark": "#27272A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.100",
+            "Dark": "primitive.neutral.800"
+          }
+        },
+        {
+          "name": "color/hover-control",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FAFAFA",
+            "Dark": "#27272A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.50",
+            "Dark": "primitive.neutral.800"
+          }
+        },
+        {
+          "name": "color/active",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#E4E4E7",
+            "Dark": "#3F3F46"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.200",
+            "Dark": "primitive.neutral.700"
+          }
+        },
+        {
+          "name": "color/active-text",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#101012",
+            "Dark": "#FAFAFA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.950",
+            "Dark": "primitive.neutral.50"
+          }
+        },
+        {
+          "name": "color/action",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#000000",
+            "Dark": "#FFFFFF"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.black",
+            "Dark": "primitive.neutral.white"
+          },
+          "description": "Primary button fill."
+        },
+        {
+          "name": "color/action-text",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#101012"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.white",
+            "Dark": "primitive.neutral.950"
+          }
+        },
+        {
+          "name": "color/action-hover",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#27272A",
+            "Dark": "#E4E4E7"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.800",
+            "Dark": "primitive.neutral.200"
+          }
+        },
+        {
+          "name": "color/accent-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#F4F4F5",
+            "Dark": "#27272A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.100",
+            "Dark": "primitive.neutral.800"
+          }
+        },
+        {
+          "name": "color/slider-thumb",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#FAFAFA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.white",
+            "Dark": "primitive.neutral.50"
+          }
+        },
+        {
+          "name": "color/slider-thumb-border",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#E4E4E7",
+            "Dark": "#3F3F46"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.200",
+            "Dark": "primitive.neutral.700"
+          }
+        },
+        {
+          "name": "color/slider-fill",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#101012",
+            "Dark": "#FAFAFA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.950",
+            "Dark": "primitive.neutral.50"
+          }
+        },
+        {
+          "name": "color/slider-track",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#D4D4D8",
+            "Dark": "#3F3F46"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.300",
+            "Dark": "primitive.neutral.700"
+          }
+        },
+        {
+          "name": "color/focus",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#101012",
+            "Dark": "#FAFAFA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.950",
+            "Dark": "primitive.neutral.50"
+          },
+          "description": "Neutral focus until a brand accent exists."
+        },
+        {
+          "name": "color/unread",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#101012",
+            "Dark": "#FAFAFA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.950",
+            "Dark": "primitive.neutral.50"
+          },
+          "description": "Was purple; now neutral action."
+        },
+        {
+          "name": "color/brand",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#000000",
+            "Dark": "#FFFFFF"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.black",
+            "Dark": "primitive.neutral.white"
+          },
+          "description": "Alias of action / neutral until a brand accent is chosen."
+        },
+        {
+          "name": "color/brand-strong",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#18181B",
+            "Dark": "#F4F4F5"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.900",
+            "Dark": "primitive.neutral.100"
+          }
+        },
+        {
+          "name": "color/brand-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#F4F4F5",
+            "Dark": "#27272A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.100",
+            "Dark": "primitive.neutral.800"
+          }
+        },
+        {
+          "name": "color/brand-border",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#D4D4D8",
+            "Dark": "#3F3F46"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.300",
+            "Dark": "primitive.neutral.700"
+          }
+        },
+        {
+          "name": "color/brand-fill",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#A1A1AA",
+            "Dark": "#52525B"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.400",
+            "Dark": "primitive.neutral.600"
+          }
+        },
+        {
+          "name": "color/on-brand",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#101012"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.white",
+            "Dark": "primitive.neutral.950"
+          }
+        },
+        {
+          "name": "color/positive",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#008542",
+            "Dark": "#00B85C"
+          },
+          "aliasByMode": {
+            "Light": "primitive.positive.500",
+            "Dark": "primitive.positive.400"
+          },
+          "description": "Light positive is #008542."
+        },
+        {
+          "name": "color/on-positive",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#04140C"
+          },
+          "aliasByMode": {
+            "Light": "primitive.positive.on.light",
+            "Dark": "primitive.positive.on.dark"
+          }
+        },
+        {
+          "name": "color/positive-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#E6F6EE",
+            "Dark": "rgba(0, 184, 92, 0.16)"
+          },
+          "aliasByMode": {
+            "Light": "primitive.positive.soft.light",
+            "Dark": "primitive.positive.soft.dark"
+          }
+        },
+        {
+          "name": "color/positive-border",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#8FD4B0",
+            "Dark": "rgba(0, 184, 92, 0.40)"
+          },
+          "aliasByMode": {
+            "Light": "primitive.positive.border.light",
+            "Dark": "primitive.positive.border.dark"
+          }
+        },
+        {
+          "name": "color/negative",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#D92D20",
+            "Dark": "#FF453A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.negative.500",
+            "Dark": "primitive.negative.400"
+          }
+        },
+        {
+          "name": "color/on-negative",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#1A0504"
+          },
+          "aliasByMode": {
+            "Light": "primitive.negative.on.light",
+            "Dark": "primitive.negative.on.dark"
+          }
+        },
+        {
+          "name": "color/negative-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FCEBEA",
+            "Dark": "rgba(255, 69, 58, 0.16)"
+          },
+          "aliasByMode": {
+            "Light": "primitive.negative.soft.light",
+            "Dark": "primitive.negative.soft.dark"
+          }
+        },
+        {
+          "name": "color/negative-border",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#F5B4AF",
+            "Dark": "rgba(255, 69, 58, 0.40)"
+          },
+          "aliasByMode": {
+            "Light": "primitive.negative.border.light",
+            "Dark": "primitive.negative.border.dark"
+          }
+        },
+        {
+          "name": "color/warning",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#92600A",
+            "Dark": "#D99B16"
+          },
+          "aliasByMode": {
+            "Light": "primitive.warning.500",
+            "Dark": "primitive.warning.400"
+          }
+        },
+        {
+          "name": "color/warning-soft",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#F8F1E6",
+            "Dark": "rgba(217, 155, 22, 0.16)"
+          },
+          "aliasByMode": {
+            "Light": "primitive.warning.soft.light",
+            "Dark": "primitive.warning.soft.dark"
+          }
+        },
+        {
+          "name": "color/warning-border",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#E8C98A",
+            "Dark": "rgba(217, 155, 22, 0.40)"
+          },
+          "aliasByMode": {
+            "Light": "primitive.warning.border.light",
+            "Dark": "primitive.warning.border.dark"
+          }
+        },
+        {
+          "name": "color/information",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#2563EB",
+            "Dark": "#60A5FA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.info.500",
+            "Dark": "primitive.info.400"
+          },
+          "description": "Functional blue — separate from brand."
+        },
+        {
+          "name": "chart/income",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#008542",
+            "Dark": "#00B85C"
+          },
+          "aliasByMode": {
+            "Light": "primitive.positive.500",
+            "Dark": "primitive.positive.400"
+          },
+          "description": "Income uses positive family."
+        },
+        {
+          "name": "chart/expense",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#71717A",
+            "Dark": "#A1A1AA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.500",
+            "Dark": "primitive.neutral.400"
+          }
+        },
+        {
+          "name": "chart/expense-muted",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#A1A1AA",
+            "Dark": "#71717A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.400",
+            "Dark": "primitive.neutral.500"
+          }
+        },
+        {
+          "name": "chart/muted",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#D4D4D8",
+            "Dark": "#3F3F46"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.300",
+            "Dark": "primitive.neutral.700"
+          }
+        },
+        {
+          "name": "chart/quiet",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#F4F4F5",
+            "Dark": "#202023"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.100",
+            "Dark": "primitive.neutral.850"
+          }
+        },
+        {
+          "name": "chart/comparison",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#D4D4D8",
+            "Dark": "#3F3F46"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.300",
+            "Dark": "primitive.neutral.700"
+          }
+        },
+        {
+          "name": "chart/grid",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "rgba(24, 24, 27, 0.08)",
+            "Dark": "rgba(255, 255, 255, 0.08)"
+          },
+          "aliasByMode": {
+            "Light": "rgba(24, 24, 27, 0.08)",
+            "Dark": "rgba(255, 255, 255, 0.08)"
+          }
+        },
+        {
+          "name": "chart/zero",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#D4D4D8",
+            "Dark": "#3F3F46"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.300",
+            "Dark": "primitive.neutral.700"
+          }
+        },
+        {
+          "name": "chart/guide",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#101012",
+            "Dark": "#FAFAFA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.950",
+            "Dark": "primitive.neutral.50"
+          }
+        },
+        {
+          "name": "chart/axis",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#71717A",
+            "Dark": "#A1A1AA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.500",
+            "Dark": "primitive.neutral.400"
+          }
+        },
+        {
+          "name": "chart/tooltip-surface",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#FFFFFF",
+            "Dark": "#18181B"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.white",
+            "Dark": "primitive.neutral.900"
+          }
+        },
+        {
+          "name": "chart/tooltip-border",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#E4E4E7",
+            "Dark": "#27272A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.200",
+            "Dark": "primitive.neutral.800"
+          }
+        },
+        {
+          "name": "chart/track",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#F4F4F5",
+            "Dark": "#27272A"
+          },
+          "aliasByMode": {
+            "Light": "primitive.neutral.100",
+            "Dark": "primitive.neutral.800"
+          }
+        },
+        {
+          "name": "category/maintenance",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#C2410C",
+            "Dark": "#FB923C"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.maintenance.light",
+            "Dark": "primitive.category.maintenance.dark"
+          }
+        },
+        {
+          "name": "category/management",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#4F46E5",
+            "Dark": "#A5B4FC"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.management.light",
+            "Dark": "primitive.category.management.dark"
+          }
+        },
+        {
+          "name": "category/mortgage",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#1D4ED8",
+            "Dark": "#93C5FD"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.mortgage.light",
+            "Dark": "primitive.category.mortgage.dark"
+          }
+        },
+        {
+          "name": "category/utilities",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#0E7490",
+            "Dark": "#67E8F9"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.utilities.light",
+            "Dark": "primitive.category.utilities.dark"
+          }
+        },
+        {
+          "name": "category/insurance",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#3730A3",
+            "Dark": "#C7D2FE"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.insurance.light",
+            "Dark": "primitive.category.insurance.dark"
+          }
+        },
+        {
+          "name": "category/taxes",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#A16207",
+            "Dark": "#FCD34D"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.taxes.light",
+            "Dark": "primitive.category.taxes.dark"
+          }
+        },
+        {
+          "name": "category/capex",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#9D174D",
+            "Dark": "#F9A8D4"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.capex.light",
+            "Dark": "primitive.category.capex.dark"
+          }
+        },
+        {
+          "name": "category/legal",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#6D28D9",
+            "Dark": "#DDD6FE"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.legal.light",
+            "Dark": "primitive.category.legal.dark"
+          }
+        },
+        {
+          "name": "category/review",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#854D0E",
+            "Dark": "#FACC15"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.review.light",
+            "Dark": "primitive.category.review.dark"
+          }
+        },
+        {
+          "name": "category/leasing",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#047857",
+            "Dark": "#6EE7B7"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.leasing.light",
+            "Dark": "primitive.category.leasing.dark"
+          }
+        },
+        {
+          "name": "category/uncategorized",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#B45309",
+            "Dark": "#FDBA74"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.uncategorized.light",
+            "Dark": "primitive.category.uncategorized.dark"
+          }
+        },
+        {
+          "name": "category/other",
+          "type": "COLOR",
+          "valuesByMode": {
+            "Light": "#52525B",
+            "Dark": "#A1A1AA"
+          },
+          "aliasByMode": {
+            "Light": "primitive.category.other.light",
+            "Dark": "primitive.category.other.dark"
+          }
+        }
+      ]
+    }
+  }
+}
