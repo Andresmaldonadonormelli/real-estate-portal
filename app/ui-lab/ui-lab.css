@@ -1231,6 +1231,109 @@
   font-style: normal;
 }
 
+.ui-lab-type-v2-tracking {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-2);
+}
+
+.ui-lab-type-v2-tracking button {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control-compact);
+  background: var(--color-page);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ui-lab-type-v2-tracking code,
+.ui-lab-type-v2-tracking span {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  color: var(--color-text-secondary);
+}
+
+.ui-lab-type-v2-tracking strong {
+  font-size: var(--type-small-size);
+  line-height: var(--type-small-line);
+}
+
+.ui-lab-type-v2-scale {
+  display: grid;
+  gap: 0;
+}
+
+.ui-lab-type-v2-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ui-lab-type-v2-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ui-lab-type-v2-row:first-child {
+  padding-top: 0;
+}
+
+.ui-lab-type-v2-sample,
+.ui-lab-type-v2-mobile-sample {
+  margin: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.ui-lab-type-v2-meta {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ui-lab-type-v2-meta > span,
+.ui-lab-type-v2-meta > code {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  color: var(--color-text-secondary);
+}
+
+.ui-lab-type-v2-mobile-sample {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.ui-lab-type-token-row[data-status] span:nth-child(2) {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.ui-lab-type-token-row[data-status="absorb"] span:nth-child(2),
+.ui-lab-type-token-row[data-status="retire"] span:nth-child(2) {
+  color: var(--color-warning);
+}
+
+.ui-lab-type-token-row em.ui-lab-type-note {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+}
+
+@media (max-width: 960px) {
+  .ui-lab-type-v2-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .ui-lab-v2-panel {
   background: #ffffff;
 }

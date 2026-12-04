@@ -26,7 +26,7 @@ export default function V2ColorBoard() {
     <section className="ui-lab-section ui-lab-v2">
       <SectionHeader
         system="proposed"
-        title="Design explorations · Color V2"
+        title="Color V2"
         description="Proposed only — not production tokens. Current Foundations colors stay under Foundations → Colors. Refine in Figma, then bring back."
         actions={
           <>

@@ -28,7 +28,7 @@ export default function TypographySection() {
       <SectionHeader
         system="current"
         title="Typography"
-        description="Existing type tokens only — review and simplify before Figma text styles. Production typography is unchanged."
+        description="Current production type tokens only. Proposed Typography V2 (text styles + Tokens Studio export) lives under Playground — not mixed here."
         actions={
           <>
             <button

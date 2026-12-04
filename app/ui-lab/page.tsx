@@ -4,6 +4,7 @@ import LabShell from './LabShell';
 import V2ColorBoard from './foundations/V2ColorBoard';
 import type { LabSectionId } from './nav';
 import ArchiveSection from './sections/archive/ArchiveSection';
+import TypographyV2Section from './sections/playground/TypographyV2Section';
 import {
   BadgesIndicatorsSection,
   ButtonsSection,
@@ -50,7 +51,8 @@ const SECTIONS: Record<LabSectionId, () => React.ReactElement> = {
   'patterns/property-cards': PropertyCardsSection,
   'patterns/portfolio-insights': PortfolioInsightsSection,
   'patterns/empty-states': EmptyStatesSection,
-  'playground/design-explorations': V2ColorBoard,
+  'playground/color-v2': V2ColorBoard,
+  'playground/typography-v2': TypographyV2Section,
   'archive/legacy': ArchiveSection,
 };
 

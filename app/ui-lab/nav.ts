@@ -21,7 +21,8 @@ export type LabSectionId =
   | 'patterns/property-cards'
   | 'patterns/portfolio-insights'
   | 'patterns/empty-states'
-  | 'playground/design-explorations'
+  | 'playground/color-v2'
+  | 'playground/typography-v2'
   | 'archive/legacy';
 
 export type LabNavItem = {
@@ -82,7 +83,8 @@ export const LAB_NAV: LabNavGroup[] = [
     id: 'playground',
     label: 'Playground',
     items: [
-      { id: 'playground/design-explorations', label: 'Design explorations', system: 'proposed', status: 'ready' },
+      { id: 'playground/color-v2', label: 'Color V2', system: 'proposed', status: 'ready' },
+      { id: 'playground/typography-v2', label: 'Typography V2', system: 'proposed', status: 'ready' },
     ],
   },
   {
