@@ -1,4 +1,4 @@
-import { categoryNeedsReview, transactionTypeForCategory, type LedgerFlow } from './accounting.ts';
+import { categoryNeedsReview, isUncategorized, transactionTypeForCategory, type LedgerFlow } from './accounting.ts';
 
 export type RuleDirection = 'incoming' | 'outgoing';
 
@@ -56,6 +56,7 @@ export function normalizeMatchText(value?: string | null) {
     .toLowerCase()
     .replace(NOISE, ' ')
     .replace(/[^a-z0-9&.' -]+/g, ' ')
+    .replace(/\b\d{2,}\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -104,7 +105,11 @@ export function ruleMatches(rule: Pick<TransactionRule, 'enabled' | 'match_text'
   const ruleMask = normalizeAccountMask(rule.match_account_mask);
   const candidateMask = normalizeAccountMask(candidate.source_account_mask);
   if (ruleMask) {
-    if (!candidateMask || candidateMask !== ruleMask) return false;
+    if (candidateMask) {
+      if (candidateMask !== ruleMask) return false;
+    } else if (!rule.match_property_id || candidate.property_id !== rule.match_property_id) {
+      return false;
+    }
   } else if (rule.match_property_id) {
     if (!candidate.property_id || candidate.property_id !== rule.match_property_id) return false;
   }
@@ -118,11 +123,18 @@ export function matchingRules(rules: TransactionRule[], candidate: MatchCandidat
   return rules.filter(rule => ruleMatches(rule, candidate));
 }
 
+export function sameRuleTarget(rule: Pick<TransactionRule, 'match_text' | 'match_direction' | 'match_account_mask'>, draft: Pick<RuleDraft, 'match_text' | 'match_direction' | 'match_account_mask'>) {
+  return rule.match_direction === draft.match_direction
+    && normalizeMatchText(rule.match_text) === normalizeMatchText(draft.match_text)
+    && normalizeAccountMask(rule.match_account_mask) === normalizeAccountMask(draft.match_account_mask);
+}
+
 export function applyTransactionRules(rules: TransactionRule[], candidate: MatchCandidate, fallbackType: LedgerFlow = 'expense'): RuleApplication {
   const matches = matchingRules(rules.filter(rule => rule.enabled && !rule.archived_at), candidate);
   if (matches.length === 0) return { status: 'none' };
-  if (matches.length > 1) return { status: 'conflict', rules: matches };
-  const rule = matches[0];
+  const categories = [...new Set(matches.map(match => match.assign_category))];
+  if (categories.length > 1) return { status: 'conflict', rules: matches };
+  const rule = matches.slice().sort((a, b) => normalizeMatchText(b.match_text).length - normalizeMatchText(a.match_text).length)[0];
   const category = rule.assign_category;
   return {
     status: 'match',
@@ -140,7 +152,7 @@ export function classifyWithRules<T extends { category: string; type: LedgerFlow
   rules: TransactionRule[],
   candidate: MatchCandidate,
 ): T & { ruleStatus: RuleApplication['status'] } {
-  if (!/needs review|uncategor/i.test(draft.category)) return { ...draft, ruleStatus: 'none' };
+  if (!isUncategorized(draft.category)) return { ...draft, ruleStatus: 'none' };
 
   const applied = applyTransactionRules(rules, candidate, draft.type);
   if (applied.status === 'match') {
@@ -162,6 +174,50 @@ export function classifyWithRules<T extends { category: string; type: LedgerFlow
     };
   }
   return { ...draft, ruleStatus: 'none' };
+}
+
+export type CategoryPatch = {
+  id: string;
+  fromCategory: string;
+  category: string;
+  type: LedgerFlow;
+  needs_review: boolean;
+};
+
+export type UncategorizedRow = {
+  id: string;
+  category?: string | null;
+  type?: string | null;
+  amount?: number | null;
+  payee_source?: string | null;
+  description?: string | null;
+  property_id?: string | null;
+  source_account_mask?: string | null;
+};
+
+/** Category update for a row that still needs one. Property is intentionally omitted. */
+export function ruleUpdateForUncategorized(row: Omit<UncategorizedRow, 'id'>, rules: TransactionRule[]) {
+  if (!isUncategorized(row.category)) return null;
+  const fallback: LedgerFlow = row.type === 'income' || row.type === 'transfer' || row.type === 'expense' ? row.type : 'expense';
+  const applied = applyTransactionRules(rules, {
+    payee_source: row.payee_source,
+    description: row.description,
+    amount: Number(row.amount || 0),
+    property_id: row.property_id,
+    source_account_mask: row.source_account_mask,
+  }, fallback);
+  if (applied.status !== 'match' || isUncategorized(applied.category)) return null;
+  return { category: applied.category, type: applied.type, needs_review: applied.needs_review };
+}
+
+export function patchesForUncategorized(rows: UncategorizedRow[], rules: TransactionRule[]): CategoryPatch[] {
+  const patches: CategoryPatch[] = [];
+  for (const row of rows) {
+    const next = ruleUpdateForUncategorized(row, rules);
+    if (!next || next.category === row.category) continue;
+    patches.push({ id: row.id, fromCategory: row.category || 'Needs Review', ...next });
+  }
+  return patches;
 }
 
 export function describeRuleMatch(rule: Pick<TransactionRule, 'match_text' | 'match_direction' | 'match_account_mask' | 'match_property_id'>, propertyName?: string | null) {

@@ -92,12 +92,12 @@ export default function RulesTab({ properties }:{ properties: Property[] }) {
     {error && <div className="ledger-rules-error">{error}</div>}
     <div className="ledger-rules-intro">
       <strong>Transaction rules</strong>
-      <span>Match bank account, direction, and payee. Amount and date can vary. Changes apply to future imports only.</span>
+      <span>Match bank account, direction, and payee. Amount and date can vary. Uncategorized matches pick up the category. Transactions you already categorized keep their category and property.</span>
     </div>
     {!rules.length ? (
       <div className="ledger-empty-state">
         <strong>No rules yet</strong>
-        <span>When you categorize a bank transaction, choose Apply to future matches to create one.</span>
+        <span>Categorizing a bank transaction remembers the vendor for the next match.</span>
       </div>
     ) : (
       <div className="ledger-rules-list">
