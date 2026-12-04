@@ -6,7 +6,6 @@ export default function IconographySection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
         title="Iconography"
         description="Placeholder for the shared Lucide icon set, sizes, and stroke rules used across the portal."
       />

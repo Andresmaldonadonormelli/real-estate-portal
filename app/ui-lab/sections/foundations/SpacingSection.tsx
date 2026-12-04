@@ -7,7 +7,6 @@ export default function SpacingSection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
         title="Spacing & sizing"
         description="Current --space-* scale from design-tokens.css. Included in the Colors foundations JSON export — no separate spacing file yet."
       />

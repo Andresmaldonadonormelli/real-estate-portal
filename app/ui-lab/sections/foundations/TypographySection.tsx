@@ -26,9 +26,8 @@ export default function TypographySection() {
   return (
     <section className="ui-lab-section ui-lab-typography">
       <SectionHeader
-        system="current"
         title="Typography"
-        description="Current production type tokens only. Proposed Typography V2 (text styles + Tokens Studio export) lives under Playground — not mixed here."
+        description="Current production type tokens. Switch to Proposed for Typography V2 — tokens stay isolated from production."
         actions={
           <>
             <button

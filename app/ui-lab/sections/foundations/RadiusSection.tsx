@@ -7,7 +7,6 @@ export default function RadiusSection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
         title="Radius"
         description="Current corner-radius tokens. Included in the Colors foundations JSON export."
       />

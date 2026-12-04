@@ -2,8 +2,6 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { ThemeMode } from './foundations/catalog';
-import { systemLabel, type LabSystem } from './nav';
-
 type LabThemeContextValue = {
   theme: ThemeMode;
   setTheme: (theme: ThemeMode) => void;
@@ -62,21 +60,19 @@ export function copyText(value: string) {
 export function SectionHeader({
   title,
   description,
-  system,
   actions,
+  showTitle = false,
 }: {
-  title: string;
+  title?: string;
   description: string;
-  system: LabSystem;
   actions?: ReactNode;
+  /** Title is usually in the top bar; set true only for standalone/embedded titles. */
+  showTitle?: boolean;
 }) {
   return (
     <div className="ui-lab-section-head">
       <div>
-        <div className="ui-lab-section-kicker">
-          <span data-system={system}>{systemLabel(system)}</span>
-        </div>
-        <h2>{title}</h2>
+        {showTitle && title ? <h2>{title}</h2> : null}
         <p>{description}</p>
       </div>
       {actions ? <div className="ui-lab-export-actions">{actions}</div> : null}

@@ -8,7 +8,6 @@ import NotificationBell from '@/components/dashboard/NotificationBell';
 import { Button } from '@/components/ui/Button';
 import { LAB_PROPERTIES } from '../../fixtures';
 import {
-  Collapsible,
   FramePreview,
   Meta,
   PlaceholderNote,
@@ -32,7 +31,6 @@ export function ButtonsSection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
         title="Buttons"
         description="Shared Button and product action classes from the application — not duplicated lab implementations."
       />
@@ -83,13 +81,24 @@ export function ButtonsSection() {
             <State label="Actions"><span className="actions-page-cta">Review</span></State>
           </div>
         </div>
-        <Collapsible title="Quiet / unused variants">
-          <Meta source="Button quiet · .secondary-pill" used="Styles exist; limited or no current callers. Also listed under Archive." />
+      </ThemeSurface>
+    </section>
+  );
+}
+
+export function ButtonsArchiveSection() {
+  return (
+    <section className="ui-lab-section">
+      <SectionHeader description="Unused or superseded button variants. Not part of the current control set." />
+      <ThemeSurface>
+        <div className="ui-lab-group">
+          <h4>Quiet / secondary pill</h4>
+          <Meta source="Button quiet · .secondary-pill" used="Limited or no current callers." />
           <div className="ui-lab-states">
             <State label="Quiet"><Button variant="quiet" onClick={noop}>View</Button></State>
             <State label="Secondary pill"><button type="button" className="secondary-pill">Filter</button></State>
           </div>
-        </Collapsible>
+        </div>
       </ThemeSurface>
     </section>
   );
@@ -98,7 +107,7 @@ export function ButtonsSection() {
 export function InputsFormsSection() {
   return (
     <section className="ui-lab-section">
-      <SectionHeader system="current" title="Inputs & forms" description="Shared inputs, search fields, and form controls from the product." />
+      <SectionHeader title="Inputs & forms" description="Shared inputs, search fields, and form controls from the product." />
       <PlaceholderNote title="Planned" detail="Wire ProductSelect, ledger search, and account form fields here using the real shared components and mock values only." />
     </section>
   );
@@ -118,7 +127,6 @@ export function SelectionControlsSection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
         title="Selection controls"
         description="Property pickers, selects, and segmented option groups from the live product components."
       />
@@ -207,7 +215,6 @@ export function TabsNavigationSection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
         title="Tabs & navigation"
         description="Shared segmented controls and underline tabs used across property, portfolio, and ledger."
       />
@@ -266,11 +273,29 @@ export function TabsNavigationSection() {
   );
 }
 
+export function TabsArchiveSection() {
+  const [legacy, setLegacy] = useState('table');
+  return (
+    <section className="ui-lab-section">
+      <SectionHeader description="Superseded navigation patterns that still ship in CSS but are unused." />
+      <ThemeSurface>
+        <div className="ui-lab-group">
+          <h4>Older segmented class</h4>
+          <Meta source="components/shared/workspace-common.css" used="No component renders .segmented today." />
+          <div className="segmented" role="group" aria-label="Unused segmented">
+            <button type="button" className={legacy === 'table' ? 'active' : ''} onClick={() => setLegacy('table')}>Table</button>
+            <button type="button" className={legacy === 'months' ? 'active' : ''} onClick={() => setLegacy('months')}>Months</button>
+          </div>
+        </div>
+      </ThemeSurface>
+    </section>
+  );
+}
+
 export function BadgesIndicatorsSection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
         title="Badges & indicators"
         description="Status chips from portfolio, units, transactions, and account — real product classes."
       />
@@ -324,7 +349,7 @@ export function BadgesIndicatorsSection() {
 export function DropdownsTooltipsSection() {
   return (
     <section className="ui-lab-section">
-      <SectionHeader system="current" title="Dropdowns & tooltips" description="Menus, popovers, and chart tooltips from shared product surfaces." />
+      <SectionHeader title="Dropdowns & tooltips" description="Menus, popovers, and chart tooltips from shared product surfaces." />
       <PlaceholderNote title="Planned" detail="Connected-account menus and chart tooltips will be mounted here with mock data only." />
     </section>
   );
@@ -334,7 +359,6 @@ export function ModalsDrawersSection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
         title="Modals & drawers"
         description="Notification drawer and other shared overlays. Mock feed only — no live portfolio."
       />
@@ -355,7 +379,7 @@ export function ModalsDrawersSection() {
 export function TablesSection() {
   return (
     <section className="ui-lab-section">
-      <SectionHeader system="current" title="Tables" description="Ledger and statement table patterns from shared product CSS." />
+      <SectionHeader title="Tables" description="Ledger and statement table patterns from shared product CSS." />
       <PlaceholderNote title="Planned" detail="Mount ledger feed rows and statement metrics with fixtures only." />
     </section>
   );

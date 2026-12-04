@@ -33,9 +33,7 @@ export default function ColorsSection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
-        title="Colors"
-        description="Current production color tokens from app/design-tokens.css. Proposed V2 lives under Playground — not mixed here."
+        description="Current production color tokens from app/design-tokens.css. Switch to Proposed for Color V2 — tokens stay isolated."
         actions={
           <>
             <button type="button" className="ui-lab-export" onClick={() => downloadJson(buildFigmaExport(), 'am-properties-design-tokens.json')}>
@@ -61,42 +59,46 @@ export default function ColorsSection() {
       </Collapsible>
 
       <div className="ui-lab-group">
-        <h4>Extracted primitive values</h4>
-        <Meta
-          source="Literals inlined into semantic tokens"
-          used="No named primitive scale yet. Unique hex/rgba values for Figma recreation."
-        />
-        <div className="ui-lab-primitive-grid">
+        <h4>Primitives</h4>
+        <Meta source="Literals inlined into semantic tokens" used="Compact extracted values — no named primitive scale yet." />
+        <div className="ui-lab-primitive-compact">
           {primitives.map((swatch) => (
-            <article key={swatch.id} className="ui-lab-primitive">
-              <div className="ui-lab-primitive-swatches">
-                {swatch.light ? <span style={{ background: swatch.light }} title={`Light ${swatch.light}`} /> : null}
-                {swatch.dark ? <span style={{ background: swatch.dark }} title={`Dark ${swatch.dark}`} /> : null}
-              </div>
+            <button
+              key={swatch.id}
+              type="button"
+              className="ui-lab-primitive-chip"
+              title={swatch.usedBy.slice(0, 6).join(', ')}
+              onClick={() => copyText(swatch.light || swatch.dark || '')}
+            >
+              <span className="ui-lab-primitive-chip-swatches">
+                {swatch.light ? <i style={{ background: swatch.light }} /> : null}
+                {swatch.dark ? <i style={{ background: swatch.dark }} /> : null}
+              </span>
               <code>{swatch.light || swatch.dark}</code>
-              {swatch.light && swatch.dark && swatch.light !== swatch.dark ? <code>{swatch.dark}</code> : null}
-              <p>
-                {swatch.usedBy.slice(0, 4).join(', ')}
-                {swatch.usedBy.length > 4 ? ` +${swatch.usedBy.length - 4}` : ''}
-              </p>
-            </article>
+            </button>
           ))}
         </div>
       </div>
 
       <div className="ui-lab-group">
-        <h4>Semantic colors</h4>
-        <Meta source="--color-* and --chart-* in design-tokens.css" used={`Live preview follows the global ${theme} toggle. Declared light/dark values stay listed on each swatch.`} />
-        <ThemeSurface>
+        <h4>Semantic tokens</h4>
+        <Meta source="--color-* and --chart-*" used={`Preview follows the global ${theme} toggle.`} />
+        <ThemeSurface className="ui-lab-color-table-wrap">
           {COLOR_GROUPS.map((group) => {
             const tokens = SEMANTIC_COLORS.filter((token) => token.group === group);
             if (!tokens.length) return null;
             return (
-              <div key={group} className="ui-lab-color-group">
-                <h4>{COLOR_GROUP_LABELS[group]}</h4>
-                <div className="ui-lab-swatch-list">
+              <div key={group} className="ui-lab-color-table-group">
+                <h5>{COLOR_GROUP_LABELS[group]}</h5>
+                <div className="ui-lab-color-table" role="table">
+                  <div className="ui-lab-color-table-head" role="row">
+                    <span role="columnheader">Token</span>
+                    <span role="columnheader">Light</span>
+                    <span role="columnheader">Dark</span>
+                    <span role="columnheader">Live</span>
+                  </div>
                   {tokens.map((token) => (
-                    <ColorSwatch key={token.name} token={token} />
+                    <SemanticRow key={token.name} token={token} />
                   ))}
                 </div>
               </div>
@@ -106,7 +108,7 @@ export default function ColorsSection() {
       </div>
 
       <Collapsible title="Legacy aliases">
-        <Meta source="Alias block in design-tokens.css" used="--theme-*, --bg-*, --text-*, status and accent aliases. Prefer semantic --color-* in Figma." />
+        <Meta source="Alias block in design-tokens.css" used="Prefer semantic --color-* in Figma." />
         <div className="ui-lab-alias-table">
           {ALIAS_COLORS.map((alias) => (
             <button key={alias.name} type="button" onClick={() => copyText(alias.name)} title="Copy token name">
@@ -119,14 +121,14 @@ export default function ColorsSection() {
       </Collapsible>
 
       <Collapsible title="JSON export preview">
-        <Meta source="Generated from the foundations catalog" used="Same payload as Download tokens JSON. Includes color collections plus other foundation measures for migration mapping." />
+        <Meta source="Foundations catalog" used="Same payload as Download tokens JSON." />
         <pre className="ui-lab-json">{exportPreview}</pre>
       </Collapsible>
     </section>
   );
 }
 
-function ColorSwatch({ token }: { token: ColorToken }) {
+function SemanticRow({ token }: { token: ColorToken }) {
   const { theme } = useLabTheme();
   const ref = useRef<HTMLSpanElement | null>(null);
   const [computed, setComputed] = useState(token[theme]);
@@ -138,16 +140,22 @@ function ColorSwatch({ token }: { token: ColorToken }) {
   }, [token, theme]);
 
   return (
-    <button type="button" className="ui-lab-swatch" onClick={() => copyText(token.name)} title="Copy token name">
-      <span ref={ref} className="ui-lab-swatch-chip" style={{ background: `var(${token.name})` }} />
-      <span className="ui-lab-swatch-copy">
+    <button type="button" className="ui-lab-color-table-row" role="row" onClick={() => copyText(token.name)} title="Copy token name">
+      <span role="cell" className="ui-lab-color-table-token">
+        <span ref={ref} className="ui-lab-color-table-chip" style={{ background: `var(${token.name})` }} />
         <code>{token.name}</code>
-        <strong>{token[theme]}</strong>
-        <em>{computed}</em>
-        <small>
-          Light {token.light} · Dark {token.dark}
-          {token.note ? ` · ${token.note}` : ''}
-        </small>
+      </span>
+      <span role="cell">
+        <i style={{ background: token.light }} />
+        <code>{token.light}</code>
+      </span>
+      <span role="cell">
+        <i style={{ background: token.dark }} />
+        <code>{token.dark}</code>
+      </span>
+      <span role="cell">
+        <code>{computed}</code>
+        {token.note ? <em>{token.note}</em> : null}
       </span>
     </button>
   );

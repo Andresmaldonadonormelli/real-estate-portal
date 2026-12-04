@@ -20,9 +20,7 @@ export default function TypographyV2Section() {
   return (
     <section className="ui-lab-section ui-lab-type-v2">
       <SectionHeader
-        system="proposed"
-        title="Typography V2"
-        description="Proposed Inter text styles — separate from Foundations → Typography (current). Not applied to production. Import into Figma via Tokens Studio as native Text Styles."
+        description="Proposed Inter text styles — not applied to production. Import into Figma via Tokens Studio as native Text Styles. Use Current for live tokens."
         actions={
           <>
             <button

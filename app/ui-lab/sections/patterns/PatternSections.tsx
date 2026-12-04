@@ -5,7 +5,7 @@ import { PlaceholderNote, SectionHeader } from '../../shared';
 function PatternStub({ title, detail }: { title: string; detail: string }) {
   return (
     <section className="ui-lab-section">
-      <SectionHeader system="current" title={title} description={detail} />
+      <SectionHeader title={title} description={detail} />
       <PlaceholderNote
         title="Planned pattern"
         detail="Will mount the real shared product modules with mock fixtures only — no production layout or financial logic changes."

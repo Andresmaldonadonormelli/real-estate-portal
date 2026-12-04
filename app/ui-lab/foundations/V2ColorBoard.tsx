@@ -25,9 +25,7 @@ export default function V2ColorBoard() {
   return (
     <section className="ui-lab-section ui-lab-v2">
       <SectionHeader
-        system="proposed"
-        title="Color V2"
-        description="Proposed only — not production tokens. Current Foundations colors stay under Foundations → Colors. Refine in Figma, then bring back."
+        description="Proposed Color V2 — not production tokens. Use Current for live design-tokens.css. Refine in Figma, then bring back."
         actions={
           <>
             <button type="button" className="ui-lab-export" onClick={() => downloadJson(buildV2FigmaFreeExport(), 'am-properties-design-tokens-v2-figma-free.json')}>

@@ -4,22 +4,20 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   DEFAULT_SECTION,
   LAB_NAV,
+  buildHash,
+  defaultVersion,
   findSection,
-  systemLabel,
+  parseHash,
+  versionLabel,
   type LabSectionId,
+  type LabVersion,
 } from './nav';
 import { LabThemeProvider, useLabTheme } from './shared';
-
-function readHashSection(): LabSectionId {
-  if (typeof window === 'undefined') return DEFAULT_SECTION;
-  const raw = window.location.hash.replace(/^#/, '');
-  return findSection(raw).id;
-}
 
 export default function LabShell({
   renderSection,
 }: {
-  renderSection: (id: LabSectionId) => ReactNode;
+  renderSection: (id: LabSectionId, version: LabVersion) => ReactNode;
 }) {
   return (
     <LabThemeProvider>
@@ -31,42 +29,56 @@ export default function LabShell({
 function LabShellInner({
   renderSection,
 }: {
-  renderSection: (id: LabSectionId) => ReactNode;
+  renderSection: (id: LabSectionId, version: LabVersion) => ReactNode;
 }) {
   const { theme, setTheme } = useLabTheme();
   const [sectionId, setSectionId] = useState<LabSectionId>(DEFAULT_SECTION);
+  const [version, setVersion] = useState<LabVersion>(() => defaultVersion(findSection(DEFAULT_SECTION)));
   const [navOpen, setNavOpen] = useState(false);
   const section = useMemo(() => findSection(sectionId), [sectionId]);
+  const visibleVersions = section.versions;
 
   useEffect(() => {
-    const sync = () => setSectionId(readHashSection());
+    const sync = () => {
+      const parsed = parseHash(window.location.hash);
+      setSectionId(parsed.section);
+      setVersion(parsed.version);
+      const expected = buildHash(parsed.section, parsed.version);
+      if (window.location.hash !== expected) {
+        window.history.replaceState(null, '', expected);
+      }
+    };
     if (!window.location.hash) {
-      window.history.replaceState(null, '', `#${DEFAULT_SECTION}`);
+      const initial = findSection(DEFAULT_SECTION);
+      window.history.replaceState(null, '', buildHash(initial.id, defaultVersion(initial)));
     }
     sync();
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
 
-  function go(id: LabSectionId) {
-    window.location.hash = id;
-    setSectionId(id);
+  function goSection(id: LabSectionId) {
+    const next = findSection(id);
+    const nextVersion = defaultVersion(next);
+    window.location.hash = `${next.id}/${nextVersion}`;
+    setSectionId(next.id);
+    setVersion(nextVersion);
     setNavOpen(false);
   }
 
+  function goVersion(next: LabVersion) {
+    if (!section.versions.includes(next)) return;
+    window.location.hash = `${section.id}/${next}`;
+    setVersion(next);
+  }
+
   return (
-    <div className="ui-lab" data-theme={theme}>
+    <div className="ui-lab" data-theme={theme} data-lab-version={version}>
       <aside className={`ui-lab-sidebar ${navOpen ? 'is-open' : ''}`}>
         <div className="ui-lab-sidebar-brand">
           <p className="ui-lab-kicker">AM Properties</p>
           <strong>UI Lab</strong>
           <span>Public · mock data only</span>
-        </div>
-
-        <div className="ui-lab-system-legend" aria-label="Design system legend">
-          <span data-system="current">Current</span>
-          <span data-system="proposed">Proposed</span>
-          <span data-system="archive">Archived</span>
         </div>
 
         <nav className="ui-lab-nav" aria-label="UI Lab">
@@ -79,8 +91,7 @@ function LabShellInner({
                     <button
                       type="button"
                       className={item.id === sectionId ? 'is-active' : undefined}
-                      data-system={item.system}
-                      onClick={() => go(item.id)}
+                      onClick={() => goSection(item.id)}
                     >
                       <span>{item.label}</span>
                       {item.status && item.status !== 'ready' ? (
@@ -95,7 +106,9 @@ function LabShellInner({
         </nav>
       </aside>
 
-      {navOpen ? <button type="button" className="ui-lab-nav-backdrop" aria-label="Close navigation" onClick={() => setNavOpen(false)} /> : null}
+      {navOpen ? (
+        <button type="button" className="ui-lab-nav-backdrop" aria-label="Close navigation" onClick={() => setNavOpen(false)} />
+      ) : null}
 
       <div className="ui-lab-main">
         <header className="ui-lab-topbar">
@@ -103,8 +116,23 @@ function LabShellInner({
             Menu
           </button>
           <div className="ui-lab-topbar-copy">
-            <p className="ui-lab-kicker">{systemLabel(section.system)} design system</p>
             <h1>{section.label}</h1>
+            {visibleVersions.length > 1 ? (
+              <div className="ui-lab-version-tabs" role="tablist" aria-label={`${section.label} version`}>
+                {visibleVersions.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    role="tab"
+                    aria-selected={version === item}
+                    className={version === item ? 'is-active' : undefined}
+                    onClick={() => goVersion(item)}
+                  >
+                    {versionLabel(item)}
+                  </button>
+                ))}
+              </div>
+            ) : null}
           </div>
           <div className="ui-lab-theme-toggle" role="group" aria-label="Color theme">
             <button type="button" aria-pressed={theme === 'light'} onClick={() => setTheme('light')}>
@@ -116,7 +144,7 @@ function LabShellInner({
           </div>
         </header>
 
-        <div className="ui-lab-content">{renderSection(sectionId)}</div>
+        <div className="ui-lab-content">{renderSection(sectionId, version)}</div>
       </div>
     </div>
   );

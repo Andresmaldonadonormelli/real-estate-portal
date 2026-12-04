@@ -10,7 +10,6 @@ export default function BordersShadowsSection() {
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        system="current"
         title="Borders & shadows"
         description="Current border width/color tokens and elevation shadows. Included in the Colors foundations JSON export."
       />
