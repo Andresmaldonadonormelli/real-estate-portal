@@ -14,20 +14,7 @@ import {
   resolveSemantic,
   type Mode,
 } from './v2/system';
-
-function downloadJson(payload: unknown, filename: string) {
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  URL.revokeObjectURL(url);
-}
-
-function copyText(value: string) {
-  void navigator.clipboard?.writeText(value);
-}
+import { Collapsible, SectionHeader, copyText, downloadJson } from '../shared';
 
 export default function V2ColorBoard() {
   const exportPreview = useMemo(() => JSON.stringify(buildV2FigmaExport(), null, 2), []);
@@ -37,40 +24,36 @@ export default function V2ColorBoard() {
 
   return (
     <section className="ui-lab-section ui-lab-v2">
-      <div className="ui-lab-foundations-head">
-        <div>
-          <h2>Color system V2 (proposed)</h2>
-          <p>
-            Review-only proposal. Live product styles still use the Foundations tokens above.
-            Monochrome UI, white light page, dark page #101012, black/white actions,
-            brand aliases neutrals, strong financial green/red, one shared category family for charts and ledger.
-          </p>
-        </div>
-        <div className="ui-lab-export-actions">
-          <button type="button" className="ui-lab-export" onClick={() => downloadJson(buildV2FigmaFreeExport(), 'am-properties-design-tokens-v2-figma-free.json')}>
-            Download Figma Free JSON
-          </button>
-          <a className="ui-lab-export-link" href="/ui-lab/design-tokens-v2-figma-free.json" target="_blank" rel="noreferrer">
-            Open free-plan export
-          </a>
-          <button type="button" className="ui-lab-export-link" onClick={() => downloadJson(buildV2FigmaExport(), 'am-properties-design-tokens-v2.json')}>
-            Download dual-mode JSON
-          </button>
-          <a className="ui-lab-export-link" href="/ui-lab/design-tokens-v2.json" target="_blank" rel="noreferrer">
-            Open dual-mode export
-          </a>
-        </div>
-      </div>
+      <SectionHeader
+        system="proposed"
+        title="Design explorations · Color V2"
+        description="Proposed only — not production tokens. Current Foundations colors stay under Foundations → Colors. Refine in Figma, then bring back."
+        actions={
+          <>
+            <button type="button" className="ui-lab-export" onClick={() => downloadJson(buildV2FigmaFreeExport(), 'am-properties-design-tokens-v2-figma-free.json')}>
+              Download Figma Free JSON
+            </button>
+            <a className="ui-lab-export-link" href="/ui-lab/design-tokens-v2-figma-free.json" target="_blank" rel="noreferrer">
+              Open free-plan JSON
+            </a>
+            <button type="button" className="ui-lab-export-link" onClick={() => downloadJson(buildV2FigmaExport(), 'am-properties-design-tokens-v2.json')}>
+              Download dual-mode JSON
+            </button>
+            <a className="ui-lab-export-link" href="/ui-lab/design-tokens-v2.json" target="_blank" rel="noreferrer">
+              Open dual-mode JSON
+            </a>
+          </>
+        }
+      />
 
-      <div className="ui-lab-group">
-        <h4>Direction</h4>
+      <Collapsible title="Direction" defaultOpen>
         <ul className="ui-lab-findings">
           <li data-severity="info"><strong>Two layers</strong><span>Primitives (neutral + status + category) → semantic roles. Dual-mode export kept; free-plan export splits Light/Dark into separate single-mode collections.</span></li>
           <li data-severity="info"><strong>Brand is neutral for now</strong><span>semantic.color.brand* aliases black/white/gray so a future accent can swap without renaming roles.</span></li>
           <li data-severity="info"><strong>Charts share category primitives</strong><span>--chart-series-*, --chart-expense-*, and --color-category-* collapse to semantic.category.*.</span></li>
           <li data-severity="warning"><strong>Not applied yet</strong><span>Do not treat these as live CSS variables. Import into Figma, refine, then bring back.</span></li>
         </ul>
-      </div>
+      </Collapsible>
 
       <div className="ui-lab-group">
         <h4>Primitive · Neutral</h4>
@@ -160,8 +143,7 @@ export default function V2ColorBoard() {
         </div>
       </div>
 
-      <div className="ui-lab-group">
-        <h4>Existing → V2 mapping</h4>
+      <Collapsible title="Existing → V2 mapping">
         <div className="ui-lab-v2-map-table">
           {EXISTING_TO_V2.map((row) => (
             <button key={row.existing + row.proposed} type="button" data-status={row.status} onClick={() => copyText(row.proposed || row.existing)}>
@@ -172,10 +154,9 @@ export default function V2ColorBoard() {
             </button>
           ))}
         </div>
-      </div>
+      </Collapsible>
 
-      <div className="ui-lab-group">
-        <h4>Hardcoded & unused</h4>
+      <Collapsible title="Hardcoded & unused notes">
         <ul className="ui-lab-findings">
           {HARDCODED_AND_UNUSED.map((item) => (
             <li key={item.where + item.detail} data-severity={item.kind === 'hardcoded' ? 'warning' : 'info'}>
@@ -184,25 +165,23 @@ export default function V2ColorBoard() {
             </li>
           ))}
         </ul>
-      </div>
+      </Collapsible>
 
-      <div className="ui-lab-group">
-        <h4>Figma Free export (three single-mode collections)</h4>
+      <Collapsible title="Figma Free JSON preview">
         <p className="ui-lab-meta">
           <code>Primitives · Semantic / Light · Semantic / Dark</code>
-          <span>For Figma Starter plans without variable modes. Both semantic collections alias the same Primitives set via {'{Primitives…}'} references. Import Primitives first.</span>
+          <span>Starter plans without variable modes. Import Primitives first; both semantic sets alias the same Primitives.</span>
         </p>
         <pre className="ui-lab-json">{freeExportPreview}</pre>
-      </div>
+      </Collapsible>
 
-      <div className="ui-lab-group">
-        <h4>Dual-mode JSON export (kept for later)</h4>
+      <Collapsible title="Dual-mode JSON preview (kept for later)">
         <p className="ui-lab-meta">
           <code>Tokens Studio / DTCG-style + Light/Dark modes</code>
-          <span>Includes primitive aliases, Light/Dark $themes, mapping, and contrast metadata. Use when your Figma plan supports modes.</span>
+          <span>Includes aliases, $themes, mapping, and contrast metadata.</span>
         </p>
         <pre className="ui-lab-json">{exportPreview}</pre>
-      </div>
+      </Collapsible>
     </section>
   );
 }
