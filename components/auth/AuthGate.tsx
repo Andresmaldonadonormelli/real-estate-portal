@@ -1,21 +1,25 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import type { Session } from '@supabase/supabase-js';
 import { AuthSessionProvider } from '@/components/auth/AuthContext';
 import BrandLogo from '@/components/layout/BrandLogo';
-import { supabase } from '@/lib/supabase';
+import { getStaySignedInPreference, setStaySignedInPreference, supabase } from '@/lib/supabase';
 
 export default function AuthGate({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [staySignedIn, setStaySignedIn] = useState(true);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    setStaySignedIn(getStaySignedInPreference());
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -33,8 +37,9 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         if (!active) return;
         setSession(result.data.session);
       } catch {
+        // Timed out or failed: do not force a signed-out state. The listener
+        // below still recovers a persisted session when the lock clears.
         if (!active) return;
-        setSession(null);
       } finally {
         if (active) setLoading(false);
       }
@@ -73,6 +78,8 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    setStaySignedInPreference(staySignedIn);
+
     const result =
       mode === 'signup'
         ? await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } })
@@ -86,8 +93,6 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     }
     setSubmitting(false);
   }
-
-  if (pathname === '/ui-lab' || pathname.startsWith('/ui-lab/')) return <>{children}</>;
 
   if (loading) {
     return <div className="auth-loading-shell" role="status" aria-label="Loading portal"><div className="auth-loading-card"><div className="skeleton-block" style={{width:110,height:16,marginBottom:18}}/><div className="skeleton-block" style={{width:'58%',height:30,marginBottom:12}}/><div className="skeleton-block" style={{width:'82%',height:14,marginBottom:26}}/><div className="skeleton-block" style={{height:44,marginBottom:12}}/><div className="skeleton-block" style={{height:44,marginBottom:18}}/><div className="skeleton-block" style={{height:44}}/></div></div>;
@@ -115,6 +120,21 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
               <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} style={inputStyle} />
             </label>
 
+            {mode === 'signin' && (
+              <label className="auth-stay-signed-in">
+                <input
+                  type="checkbox"
+                  checked={staySignedIn}
+                  onChange={(e) => {
+                    const next = e.target.checked;
+                    setStaySignedIn(next);
+                    setStaySignedInPreference(next);
+                  }}
+                />
+                <span>Stay signed in on this device</span>
+              </label>
+            )}
+
             {message && <div style={{ fontSize:'var(--type-compact-size)', lineHeight: 1.45, padding: 12, borderRadius:'var(--radius-control-compact)', background: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}>{message}</div>}
 
             <button type="submit" disabled={submitting} style={primaryButtonStyle}>
@@ -125,6 +145,10 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           <button type="button" onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setMessage(''); }} style={{ marginTop: 16, width: '100%', border: 0, background: 'transparent', color: 'var(--accent)', cursor: 'pointer', padding: 10 }}>
             {mode === 'signin' ? 'Need an account? Sign up' : 'Already have an account? Sign in'}
           </button>
+
+          <Link href="/ui-lab" className="auth-public-lab-link">
+            Open UI Lab
+          </Link>
         </div>
       </div>
     );

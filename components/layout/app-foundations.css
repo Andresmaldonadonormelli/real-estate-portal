@@ -50,6 +50,38 @@
   background: var(--bg-secondary);
 }
 
+.auth-stay-signed-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text-primary);
+  font-size: var(--type-compact-size);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.auth-stay-signed-in input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.auth-public-lab-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: var(--type-compact-size);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skeleton-block { animation: none; }
 }

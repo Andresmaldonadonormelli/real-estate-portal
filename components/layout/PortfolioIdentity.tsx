@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Banknote, Building2, Check, ChevronDown, FileText, Home, Plus, Receipt, Settings } from 'lucide-react';
+import { Banknote, Building2, Check, ChevronDown, FileText, Home, Plus, Receipt } from 'lucide-react';
 import NotificationBell from '@/components/dashboard/NotificationBell';
 import { shortPropertyName } from '@/lib/formatters';
 import { cachedSupabaseRequest, PROPERTY_FIELDS } from '@/lib/supabaseData';
@@ -106,9 +105,6 @@ export default function PortfolioIdentity() {
         </div>}
       </div>
       <NotificationBell />
-      <Link href="/account" className="portfolio-icon-button" aria-label="Settings">
-        <Settings size={18} />
-      </Link>
       <div className="pulse-add-menu" ref={addRef}>
         <button type="button" className="pulse-add-button" aria-expanded={addOpen} aria-haspopup="menu" onClick={() => { setAddOpen(open => !open); setScopeOpen(false); }}><Plus size={18} /><span>Add</span><ChevronDown size={16} aria-hidden="true" /></button>
         {addOpen && <div className="pulse-add-options" role="menu">

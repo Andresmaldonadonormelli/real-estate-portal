@@ -6,7 +6,7 @@ import { PageAction, ProductSelect, SecondaryButton, SegmentedControl, Underline
 import PropertyPicker from '@/components/common/PropertyPicker';
 import NotificationBell from '@/components/dashboard/NotificationBell';
 import { Button } from '@/components/ui/Button';
-import { propertyChipName } from '@/lib/formatters';
+import FoundationsBoard from './foundations/FoundationsBoard';
 import { LAB_PROPERTIES } from './fixtures';
 
 function noop() {}
@@ -26,8 +26,10 @@ export default function UiLabPage() {
       <header className="ui-lab-header">
         <p className="ui-lab-kicker">AM Properties</p>
         <h1>UI Lab</h1>
-        <p>Buttons, property pickers, segmented controls, status badges, and the notification popover. Each theme panel uses the same components the portal imports. Hover, press, and tab a control to see its live states.</p>
+        <p>Public design reference — no sign-in required. Foundations document the existing design tokens. Below that: buttons, property pickers, segmented controls, status badges, and the notification popover. Each theme panel uses the same components the portal imports.</p>
       </header>
+
+      <FoundationsBoard />
 
       <section className="ui-lab-section">
         <h2>Buttons</h2>

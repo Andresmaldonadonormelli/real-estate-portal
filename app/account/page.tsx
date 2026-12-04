@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Archive, Landmark, Lightbulb, LogOut, SlidersHorizontal, UserRound } from 'lucide-react';
+import { Archive, FlaskConical, Landmark, Lightbulb, LogOut, SlidersHorizontal, UserRound } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/components/auth/AuthContext';
 import { PageHeader } from '@/components/common/ProductControls';
@@ -60,6 +60,12 @@ function GeneralSection() {
       <h3>Appearance</h3>
       <p>Light, dark, or match this device.</p>
       <ThemeToggle variant="menu" />
+    </section>
+    <hr className="settings-rule" />
+    <section className="settings-block">
+      <h3>UI Lab</h3>
+      <p>Browse the shared controls, states, and theme samples used across the portal.</p>
+      <Link href="/ui-lab" className="settings-lab-link"><FlaskConical size={16} strokeWidth={1.75} /><span>Open UI Lab</span></Link>
     </section>
   </>;
 }
