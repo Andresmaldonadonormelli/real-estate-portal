@@ -1,4 +1,4 @@
-.nav-link { display: flex; align-items: center; gap: 12px; color: var(--text-primary); text-decoration: none; transition: background-color .18s ease, color .18s ease; }
+.nav-link { display: flex; align-items: center; gap: var(--space-3); color: var(--text-primary); text-decoration: none; transition: background-color .18s ease, color .18s ease; }
 
 .nav-link.active { background: var(--nav-active-bg); color: var(--nav-active-text) !important; font-weight:var(--weight-semibold); }
 
@@ -18,16 +18,16 @@
 
 .skeleton-grid {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .skeleton-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .skeleton-card-row {
   display: flex;
-  gap: 14px;
+  gap: var(--space-3);
   align-items: center;
-  padding: 16px;
+  padding: var(--space-4);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   background: var(--bg-secondary);
@@ -37,14 +37,14 @@
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: var(--space-6);
   background: var(--bg-primary);
 }
 
 .auth-loading-card {
   width: 100%;
   max-width: 420px;
-  padding: 28px;
+  padding: var(--space-6) var(--space-8);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   background: var(--bg-secondary);
@@ -53,8 +53,8 @@
 .auth-stay-signed-in {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
   color: var(--text-primary);
   font-size: var(--type-compact-size);
   line-height: 1.4;
@@ -73,7 +73,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--touch-min);
   margin-top: 8px;
   color: var(--text-secondary);
   font-size: var(--type-compact-size);
@@ -95,7 +95,7 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   padding: 10px 12px;
   border: 1px solid var(--border-color);
   border-radius:var(--radius-control);
@@ -138,7 +138,7 @@
 .mobile-menu-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: 46px;
   padding: 10px 12px;
   margin-bottom: 8px;
@@ -224,13 +224,13 @@
   /* 2. Month labels should read as chart labels, not annotations. */
   .interactive-cashflow .chart-label,
   .origin-x-label{
-    font-size:15px!important;
+    font-size:var(--type-control-size)!important;
     font-weight:var(--weight-medium)!important;
   }
 
   .interactive-cashflow .chart-label.selected,
   .origin-x-label.selected{
-    font-size:15px!important;
+    font-size:var(--type-control-size)!important;
     font-weight:var(--weight-bold)!important;
   }
 

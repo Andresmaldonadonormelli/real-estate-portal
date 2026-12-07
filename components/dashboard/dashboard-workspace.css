@@ -127,7 +127,7 @@
   text-decoration: none;
 }
 
-.actions-page-icon { width: 42px; height: 42px; border-radius:var(--radius-control); display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-dark); }
+.actions-page-icon { width: var(--control-height-tab); height: var(--control-height-tab); border-radius:var(--radius-control); display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-dark); }
 
 .actions-page-copy strong { display:block; font-size:var(--type-body-size); line-height:var(--type-body-line); }
 
@@ -307,7 +307,7 @@
 
 .pulse-kicker{display:block;font-size:var(--type-small-size);line-height:var(--type-small-line);font-weight:var(--weight-medium);color:var(--text-secondary)}
 
-.pulse-earned-value{display:block;margin-top:var(--space-2);font-size:var(--type-display-size);line-height:var(--type-display-line);font-weight:var(--weight-bold);letter-spacing:-.045em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.pulse-earned-value{display:block;margin-top:var(--space-2);font-size:var(--type-display-size);line-height:var(--type-display-line);font-weight:var(--weight-bold);letter-spacing:var(--tracking-tight-4);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 
 .pulse-metric{min-width:0;padding:0 var(--space-4);border-left:1px solid var(--border-color)}
 

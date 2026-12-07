@@ -1,9 +1,10 @@
 /*
-  RE PORTAL DESIGN TOKENS
+  RE PORTAL DESIGN TOKENS — V2 applied (preview)
   ------------------------------------------------------------
+  Values from UI Lab Color V2, Typography V2, and Layout V2.
   Semantic tokens are the source of truth. Legacy names (--theme-*,
   --bg-*, --text-*, --positive, --chart-*) alias these so existing
-  styles keep the approved light and dark colors.
+  styles keep working without layout/structure changes.
   Light values also live on [data-theme="light"] so a light panel can
   sit inside a dark document.
 */
@@ -12,25 +13,54 @@
 [data-theme="light"] {
   --font-family-primary: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --type-page-title-size: 36px;
-  --type-page-title-line: 1.2;
-  --type-section-title-size: 24px;
-  --type-section-title-line: 1.25;
-  --type-card-title-size: 18px;
-  --type-card-title-line: 1.35;
-  --type-body-size: 16px;
-  --type-body-line: 1.5;
-  --type-small-size: 14px;
-  --type-small-line: 1.45;
-  --type-compact-size: 13px;
-  --type-compact-line: 1.4;
-  --type-label-size: 12px;
-  --type-label-line: 1.35;
+  /* Typography V2 — sizes / lines (px for line where V2 specifies absolute) */
+  --tracking-tight-4: -0.04em;
+  --tracking-tight-3: -0.03em;
+  --tracking-tight-2: -0.02em;
+  --tracking-tight-1: -0.01em;
+  --tracking-normal: 0em;
+
   --type-display-size: 56px;
-  --type-display-line: 1.07;
-  --type-kpi-size: var(--type-page-title-size);
-  --type-kpi-line: var(--type-page-title-line);
+  --type-display-line: 60px;
+  --type-display-tracking: var(--tracking-tight-4);
+
+  --type-page-title-size: 32px;
+  --type-page-title-line: 38px;
+  --type-page-title-tracking: var(--tracking-tight-3);
+
+  --type-section-title-size: 24px;
+  --type-section-title-line: 30px;
+  --type-section-title-tracking: var(--tracking-tight-2);
+
+  --type-card-title-size: 18px;
+  --type-card-title-line: 24px;
+  --type-card-title-tracking: var(--tracking-tight-1);
+
+  --type-body-size: 16px;
+  --type-body-line: 24px;
+  --type-body-tracking: var(--tracking-normal);
+
+  --type-small-size: 14px;
+  --type-small-line: 20px;
+  --type-small-tracking: var(--tracking-normal);
+
+  /* Compact absorbed into Small Regular (Typography V2) */
+  --type-compact-size: var(--type-small-size);
+  --type-compact-line: var(--type-small-line);
+
+  --type-label-size: 12px;
+  --type-label-line: 16px;
+  --type-label-tracking: var(--tracking-normal);
+
+  --type-kpi-size: 36px;
+  --type-kpi-line: 40px;
   --type-kpi-weight: var(--weight-semibold);
+  --type-kpi-tracking: var(--tracking-tight-3);
+
+  --type-financial-small-size: 24px;
+  --type-financial-small-line: 28px;
+  --type-financial-small-tracking: var(--tracking-tight-2);
+
   --type-table-header-size: var(--type-label-size);
   --type-table-header-line: var(--type-label-line);
 
@@ -39,8 +69,9 @@
   --weight-semibold: 600;
   --weight-bold: 700;
 
-  --type-control-size: 16px;
-  --type-control-line: 1.5;
+  /* Controls / buttons → Body Medium */
+  --type-control-size: var(--type-body-size);
+  --type-control-line: var(--type-body-line);
   --type-control-weight: var(--weight-medium);
   --type-control-weight-strong: var(--weight-semibold);
   --type-button-size: var(--type-control-size);
@@ -57,6 +88,8 @@
   --type-caption-size: var(--type-label-size);
   --type-caption-line: var(--type-label-line);
 
+  /* Layout V2 — spacing */
+  --space-0: 2px; /* optical only */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -65,217 +98,264 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-page-desktop: var(--space-8);
+  --space-page-mobile: var(--space-4);
 
-  --radius-bar: 4px;
-  --radius-control-compact: 8px;
-  --radius-control: 12px;
-  --radius-module: 16px;
-  --radius-navigation: 18px;
-  --radius-card: 20px;
-  --radius-shell: 22px;
-  --radius-large: 24px;
+  /* Layout V2 — radius (existing names remapped) */
+  --radius-none: 0;
+  --radius-bar: 4px;              /* sm — charts / checkboxes */
+  --radius-control-compact: 8px;  /* md — inputs */
+  --radius-control: 12px;         /* lg — cards / dropdowns */
+  --radius-module: 12px;          /* cards / modules → lg */
+  --radius-navigation: 12px;      /* consolidated to lg */
+  --radius-card: 12px;            /* cards → lg */
+  --radius-shell: 12px;           /* consolidated to lg */
+  --radius-large: 24px;           /* 2xl — modals */
+  --radius-popover: 16px;         /* xl — popovers */
   --radius-sheet: var(--radius-large);
   --radius-pill: 999px;
   --radius: var(--radius-control-compact);
   --radius-lg: var(--radius-control);
 
+  /* Layout V2 — control / icon / table / touch */
+  --control-height-sm: 32px;
   --control-height-desktop: 40px;
   --control-height-mobile: 48px;
   --control-height: var(--control-height-desktop);
-  --control-height-segment: 34px;
-  --control-height-tab: 42px;
-  --control-height-nav: 44px;
+  --control-height-segment: var(--control-height-sm);
+  --control-height-tab: var(--control-height-desktop);
+  --control-height-nav: 44px; /* touch.min */
   --bar-height: 52px;
+  --table-row-sm: 40px;
+  --table-row-md: 48px;
+  --table-row-lg: 64px;
+  --touch-min: 44px;
+
+  --icon-xs: 12px;
   --icon-sm: 16px;
-  --icon-md: 18px;
-  --icon-nav: 23px;
-  --icon-nav-mobile: 26px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+  --icon-nav: var(--icon-lg);
+  --icon-nav-mobile: var(--icon-lg);
+
   --motion-fast: 160ms;
   --border-width: 1px;
+  --focus-outline-width: 2px;
+  --focus-outline-offset: 2px;
 
-  --shadow-card: none;
-  --shadow-card-hover: none;
-  --shadow-overlay: 0 16px 40px rgba(18, 22, 20, 0.12), 0 2px 8px rgba(18, 22, 20, 0.06);
-  --shadow-popover: 0 12px 32px rgba(18, 22, 20, 0.10), 0 2px 8px rgba(18, 22, 20, 0.05);
-  --shadow-toast: 0 14px 38px rgba(0, 0, 0, 0.16);
-  --shadow-slider: 0 2px 7px rgba(0, 0, 0, 0.22);
+  /* Layout V2 — shadows (cards default none) */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.10);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-card: var(--shadow-none);
+  --shadow-card-hover: var(--shadow-none);
+  --shadow-overlay: var(--shadow-lg);
+  --shadow-popover: var(--shadow-md);
+  --shadow-toast: var(--shadow-lg);
+  --shadow-slider: var(--shadow-sm);
 
-  /* Light color */
-  --color-page: #f4f3f7;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f3f3f5;
-  --color-surface-hover: #ececee;
-  --color-surface-raised: #ffffff;
-  --color-input: #f6f6f7;
-  --color-text-primary: #171918;
-  --color-text-secondary: #68706c;
-  --color-text-muted: #929995;
-  --color-text-inverse: #ffffff;
-  --color-border: rgba(18, 22, 20, 0.10);
-  --color-border-strong: rgba(18, 22, 20, 0.18);
+  /* Color V2 — light */
+  --color-page: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #FAFAFA;
+  --color-surface-hover: #F4F4F5;
+  --color-surface-raised: #FFFFFF;
+  --color-input: #FAFAFA;
+  --color-text-primary: #101012;
+  --color-text-secondary: #52525B;
+  --color-text-muted: #71717A;
+  --color-text-inverse: #FFFFFF;
+  --color-border: #E4E4E7;
+  --color-border-strong: #D4D4D8;
   --color-hover: var(--color-surface-hover);
-  --color-hover-control: #f6f8fa;
-  --color-active: #e6e6e9;
-  --color-active-text: #171918;
-  --color-overlay: rgba(9, 12, 10, 0.48);
-  --color-action: #020202;
-  --color-action-text: #ffffff;
-  --color-action-hover: #242424;
-  --color-media: #ffffff;
-  --color-link: #353633;
-  --color-accent-soft: #f0f0ed;
-  --color-skeleton: #e8eaec;
-  --color-skeleton-edge: #f2f3f4;
-  --color-slider-thumb: #ffffff;
-  --color-slider-thumb-border: rgba(0, 0, 0, 0.06);
-  --color-slider-fill: #111312;
-  --color-slider-track: #cfd2d0;
+  --color-hover-control: #FAFAFA;
+  --color-active: #E4E4E7;
+  --color-active-text: #101012;
+  --color-overlay: rgba(9, 9, 11, 0.48);
+  --color-action: #000000;
+  --color-action-text: #FFFFFF;
+  --color-action-hover: #27272A;
+  --color-media: #FFFFFF;
+  --color-link: #27272A;
+  --color-accent-soft: #F4F4F5;
+  --color-skeleton: #E4E4E7;
+  --color-skeleton-edge: #F4F4F5;
+  --color-slider-thumb: #FFFFFF;
+  --color-slider-thumb-border: #E4E4E7;
+  --color-slider-fill: #101012;
+  --color-slider-track: #D4D4D8;
 
-  --color-brand: #6b4fd4;
-  --color-brand-strong: #5538c2;
-  --color-brand-soft: #efe9fc;
-  --color-brand-border: #d5c7f7;
-  --color-brand-fill: #baa1f7;
-  --color-on-brand: #ffffff;
-  --color-unread: #af69fa;
-  --color-focus: var(--color-brand);
+  /* Brand → neutrals (Color V2) */
+  --color-brand: #000000;
+  --color-brand-strong: #18181B;
+  --color-brand-soft: #F4F4F5;
+  --color-brand-border: #D4D4D8;
+  --color-brand-fill: #A1A1AA;
+  --color-on-brand: #FFFFFF;
+  --color-unread: #101012;
+  --color-focus: #101012;
 
-  --color-positive: #0e9a42;
-  --color-on-positive: #ffffff;
-  --color-positive-soft: #e7fbef;
-  --color-positive-border: #9ee9b5;
-  --color-negative: #ff6542;
-  --color-on-negative: #ffffff;
-  --color-negative-soft: #ffece7;
-  --color-negative-border: #ffc4b6;
-  --color-warning: #9a7600;
-  --color-warning-soft: #fbf5e0;
-  --color-warning-border: #efd789;
-  --color-information: #087cf0;
+  /* Financial status — Color V2 */
+  --color-positive: #008542;
+  --color-on-positive: #FFFFFF;
+  --color-positive-soft: #E6F6EE;
+  --color-positive-border: #8FD4B0;
+  --color-negative: #D92D20;
+  --color-on-negative: #FFFFFF;
+  --color-negative-soft: #FCEBEA;
+  --color-negative-border: #F5B4AF;
+  --color-warning: #92600A;
+  --color-warning-soft: #F8F1E6;
+  --color-warning-border: #E8C98A;
+  --color-information: #2563EB;
 
-  --chart-income: #af69fa;
-  --chart-expense: #8d8796;
-  --chart-expense-muted: #8d8a94;
-  --chart-muted: #c9c6d1;
-  --chart-quiet: #f1f0f3;
+  /* Charts — Color V2 */
+  --chart-income: #008542;
+  --chart-expense: #71717A;
+  --chart-expense-muted: #A1A1AA;
+  --chart-muted: #D4D4D8;
+  --chart-quiet: #F4F4F5;
   --chart-comparison: var(--chart-muted);
-  --chart-grid: rgba(23, 25, 24, 0.07);
+  --chart-grid: rgba(24, 24, 27, 0.08);
   --chart-zero: var(--color-border-strong);
   --chart-guide: var(--color-text-primary);
-  --chart-axis: var(--color-text-secondary);
-  --chart-tooltip-surface: var(--color-page);
+  --chart-axis: var(--color-text-muted);
+  --chart-tooltip-surface: var(--color-surface);
   --chart-tooltip-border: var(--color-border);
-  --chart-category-neutral: #7d8480;
+  --chart-category-neutral: #52525B;
 
-  --chart-series-uncategorized: #c9840a;
-  --chart-series-track: #ececee;
-  --chart-series-maintenance: #d97706;
-  --chart-series-management: #7a45d6;
-  --chart-series-utilities: #3b6fe0;
-  --chart-series-insurance: #3d56d6;
-  --chart-series-taxes: #c49214;
-  --chart-series-legal: #c44b86;
-  --chart-series-leasing: #1f9a5c;
-  --chart-expense-maintenance: #e07a12;
-  --chart-expense-management: #7a45d6;
-  --chart-expense-utilities: #3b6fe0;
-  --chart-expense-other: #5e6872;
-  --chart-expense-uncategorized: #c9840a;
+  --chart-series-uncategorized: #B45309;
+  --chart-series-track: #F4F4F5;
+  --chart-series-maintenance: #C2410C;
+  --chart-series-management: #4F46E5;
+  --chart-series-utilities: #0E7490;
+  --chart-series-insurance: #3730A3;
+  --chart-series-taxes: #A16207;
+  --chart-series-legal: #6D28D9;
+  --chart-series-leasing: #047857;
+  --chart-expense-maintenance: #C2410C;
+  --chart-expense-management: #4F46E5;
+  --chart-expense-utilities: #0E7490;
+  --chart-expense-other: #52525B;
+  --chart-expense-uncategorized: #B45309;
 
-  --color-category-maintenance: #e27613;
-  --color-category-management: #7c5bd6;
-  --color-category-mortgage: #3f7ee8;
-  --color-category-utilities: #1495af;
-  --color-category-insurance: #5869d6;
-  --color-category-taxes: #b98013;
-  --color-category-capex: #bd4c9d;
-  --color-category-legal: #7659c7;
-  --color-category-review: #b88700;
+  --color-category-maintenance: #C2410C;
+  --color-category-management: #4F46E5;
+  --color-category-mortgage: #1D4ED8;
+  --color-category-utilities: #0E7490;
+  --color-category-insurance: #3730A3;
+  --color-category-taxes: #A16207;
+  --color-category-capex: #9D174D;
+  --color-category-legal: #6D28D9;
+  --color-category-review: #854D0E;
+  --color-category-leasing: #047857;
+  --color-category-uncategorized: #B45309;
+  --color-category-other: #52525B;
 }
 
 
 [data-theme="dark"] {
-  --color-page: #0c0b10;
-  --color-surface: #16141c;
-  --color-surface-subtle: #1e1e22;
-  --color-surface-hover: #2a2a2e;
-  --color-surface-raised: #1c1c20;
-  --color-input: #141416;
-  --color-text-primary: #f4f5f3;
-  --color-text-secondary: #aeb5b1;
-  --color-text-muted: #7f8782;
-  --color-text-inverse: #101210;
-  --color-border: rgba(255, 255, 255, 0.10);
-  --color-border-strong: rgba(255, 255, 255, 0.18);
-  --color-hover-control: #2a2a2e;
-  --color-active: #2a2a2e;
-  --color-active-text: #f4f5f3;
+  --color-page: #101012;
+  --color-surface: #18181B;
+  --color-surface-subtle: #202023;
+  --color-surface-hover: #27272A;
+  --color-surface-raised: #202023;
+  --color-input: #101012;
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #A1A1AA;
+  --color-text-inverse: #101012;
+  --color-border: #27272A;
+  --color-border-strong: #3F3F46;
+  --color-hover-control: #27272A;
+  --color-active: #3F3F46;
+  --color-active-text: #FAFAFA;
   --color-overlay: rgba(0, 0, 0, 0.66);
-  --color-action: #f3f4f2;
-  --color-action-text: #101210;
-  --color-action-hover: #dfe3df;
-  --color-link: #e6e6e1;
-  --color-accent-soft: rgba(255, 255, 255, 0.075);
-  --color-skeleton: #1a1d1b;
-  --color-skeleton-edge: #252927;
-  --color-slider-thumb: #f7f7f7;
-  --color-slider-thumb-border: rgba(255, 255, 255, 0.08);
-  /* Keep elevation shadows black in dark mode — mixing text-primary turns them into glows. */
-  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.45);
-  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.55);
-  --shadow-overlay: 0 18px 48px rgba(0, 0, 0, 0.72), 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-popover: 0 14px 36px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45);
-  --shadow-toast: 0 14px 38px rgba(0, 0, 0, 0.6);
-  --shadow-slider: 0 2px 8px rgba(0, 0, 0, 0.5);
-  --color-slider-fill: #f4f5f4;
-  --color-slider-track: #343837;
-  --color-brand: #c4b0ff;
-  --color-brand-strong: #d6c8ff;
-  --color-brand-soft: rgba(186, 161, 247, 0.16);
-  --color-brand-border: rgba(186, 161, 247, 0.34);
-  --color-on-brand: #120c24;
-  --color-positive: #3dce74;
-  --color-on-positive: #062412;
-  --color-positive-soft: rgba(61, 190, 106, 0.16);
-  --color-positive-border: rgba(61, 190, 106, 0.34);
-  --color-negative: #ff7d64;
-  --color-negative-soft: rgba(255, 101, 66, 0.16);
-  --color-negative-border: rgba(255, 125, 100, 0.40);
-  --color-warning: #eeba0b;
-  --color-warning-soft: rgba(238, 186, 11, 0.14);
-  --color-warning-border: rgba(238, 186, 11, 0.34);
-  --color-information: #c4b0ff;
-  --chart-income: #c084fc;
-  --chart-expense: #4d495c;
-  --chart-expense-muted: #8a8596;
-  --chart-muted: #3a3742;
-  --chart-quiet: #1e1c26;
+  --color-action: #FFFFFF;
+  --color-action-text: #101012;
+  --color-action-hover: #E4E4E7;
+  --color-link: #E4E4E7;
+  --color-accent-soft: #27272A;
+  --color-skeleton: #27272A;
+  --color-skeleton-edge: #3F3F46;
+  --color-slider-thumb: #FAFAFA;
+  --color-slider-thumb-border: #3F3F46;
+  --color-slider-fill: #FAFAFA;
+  --color-slider-track: #3F3F46;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35), 0 1px 4px rgba(0, 0, 0, 0.20);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.50), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-card: var(--shadow-none);
+  --shadow-card-hover: var(--shadow-none);
+  --shadow-overlay: var(--shadow-lg);
+  --shadow-popover: var(--shadow-md);
+  --shadow-toast: var(--shadow-lg);
+  --shadow-slider: var(--shadow-sm);
+
+  --color-brand: #FFFFFF;
+  --color-brand-strong: #F4F4F5;
+  --color-brand-soft: #27272A;
+  --color-brand-border: #3F3F46;
+  --color-brand-fill: #52525B;
+  --color-on-brand: #101012;
+  --color-unread: #FAFAFA;
+  --color-focus: #FAFAFA;
+
+  --color-positive: #00B85C;
+  --color-on-positive: #04140C;
+  --color-positive-soft: rgba(0, 184, 92, 0.16);
+  --color-positive-border: rgba(0, 184, 92, 0.40);
+  --color-negative: #FF453A;
+  --color-on-negative: #1A0504;
+  --color-negative-soft: rgba(255, 69, 58, 0.16);
+  --color-negative-border: rgba(255, 69, 58, 0.40);
+  --color-warning: #D99B16;
+  --color-warning-soft: rgba(217, 155, 22, 0.16);
+  --color-warning-border: rgba(217, 155, 22, 0.40);
+  --color-information: #60A5FA;
+
+  --chart-income: #00B85C;
+  --chart-expense: #A1A1AA;
+  --chart-expense-muted: #71717A;
+  --chart-muted: #3F3F46;
+  --chart-quiet: #202023;
   --chart-grid: rgba(255, 255, 255, 0.08);
-  --chart-category-neutral: #8b928e;
-  --chart-series-uncategorized: #f0c14a;
-  --chart-series-track: #2a2832;
-  --chart-series-maintenance: #f0a04a;
-  --chart-series-management: #c4a2ff;
-  --chart-series-utilities: #8eb0ff;
-  --chart-series-insurance: #9aabff;
-  --chart-series-taxes: #f0c15a;
-  --chart-series-legal: #f0a0c4;
-  --chart-series-leasing: #6dcea0;
-  --chart-expense-maintenance: #f0a04a;
-  --chart-expense-management: #c4a2ff;
-  --chart-expense-utilities: #8eb0ff;
-  --chart-expense-other: #b7b4bf;
-  --chart-expense-uncategorized: #f0c14a;
-  --color-category-maintenance: #ff9638;
-  --color-category-management: #9c79ff;
-  --color-category-mortgage: #69a0ff;
-  --color-category-utilities: #3ac1dc;
-  --color-category-insurance: #8291ff;
-  --color-category-taxes: #f3b447;
-  --color-category-capex: #ed74c8;
-  --color-category-legal: #a382ff;
-  --color-category-review: #f4c84a;
+  --chart-category-neutral: #A1A1AA;
+  --chart-series-uncategorized: #FDBA74;
+  --chart-series-track: #27272A;
+  --chart-series-maintenance: #FB923C;
+  --chart-series-management: #A5B4FC;
+  --chart-series-utilities: #67E8F9;
+  --chart-series-insurance: #C7D2FE;
+  --chart-series-taxes: #FCD34D;
+  --chart-series-legal: #DDD6FE;
+  --chart-series-leasing: #6EE7B7;
+  --chart-expense-maintenance: #FB923C;
+  --chart-expense-management: #A5B4FC;
+  --chart-expense-utilities: #67E8F9;
+  --chart-expense-other: #A1A1AA;
+  --chart-expense-uncategorized: #FDBA74;
+
+  --color-category-maintenance: #FB923C;
+  --color-category-management: #A5B4FC;
+  --color-category-mortgage: #93C5FD;
+  --color-category-utilities: #67E8F9;
+  --color-category-insurance: #C7D2FE;
+  --color-category-taxes: #FCD34D;
+  --color-category-capex: #F9A8D4;
+  --color-category-legal: #DDD6FE;
+  --color-category-review: #FACC15;
+  --color-category-leasing: #6EE7B7;
+  --color-category-uncategorized: #FDBA74;
+  --color-category-other: #A1A1AA;
 }
+
 :root,
 [data-theme="light"],
 [data-theme="dark"] {
@@ -333,7 +413,7 @@
   --theme-warning: var(--color-warning);
   --theme-warning-soft: var(--color-warning-soft);
   --theme-warning-border: var(--color-warning-border);
-  --theme-noi: var(--color-brand);
+  --theme-noi: var(--color-information);
   --theme-maintenance: var(--color-category-maintenance);
   --theme-management: var(--color-category-management);
   --theme-mortgage: var(--color-category-mortgage);
@@ -430,26 +510,12 @@
 @media (max-width: 767px) {
   :root {
     --type-display-size: 44px;
-    --type-page-title-size: 32px;
-    --type-section-title-size: 22px;
-    --type-control-size: 15px;
+    --type-display-line: 47px;
+    --type-page-title-size: 28px;
+    --type-page-title-line: 33px;
+    --type-kpi-size: 32px;
+    --type-kpi-line: 36px;
     --control-height: var(--control-height-mobile);
     --control-height-segment: var(--control-height-mobile);
-  }
-}
-
-@media (min-width: 768px) {
-  :root:not([data-theme="dark"]) {
-    --color-page: #f4f4f4;
-  }
-
-  :root {
-    --shadow-card: 0 2px 10px rgba(18, 22, 20, 0.04);
-    --shadow-card-hover: 0 8px 24px rgba(18, 22, 20, 0.06);
-  }
-
-  [data-theme="dark"] {
-    --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.45);
-    --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.55);
   }
 }

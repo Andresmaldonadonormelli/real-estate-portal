@@ -31,7 +31,7 @@
   .pulse-action-section{display:block}.pulse-action-section .pulse-action-center{padding:0!important}
   .property-workspace-header{margin-bottom:var(--space-5)}
   .property-workspace-image{width:88px;height:72px}
-  .property-subnav{display:grid;width:100%;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;margin-bottom:var(--space-6);overflow:visible}.property-subnav button{min-width:0!important;min-height:42px!important;padding:0 var(--space-2)!important;font:var(--font-button)!important;letter-spacing:0!important}.property-subnav button.active{font:var(--font-button-strong)!important}
+  .property-subnav{display:grid;width:100%;max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;margin-bottom:var(--space-6);overflow:visible}.property-subnav button{min-width:0!important;min-height:var(--control-height-tab)!important;padding:0 var(--space-2)!important;font:var(--font-button)!important;letter-spacing:0!important}.property-subnav button.active{font:var(--font-button-strong)!important}
   .property-overview-layout{grid-template-columns:1fr;gap:var(--space-6)}
   .property-chart-footer{gap:var(--space-2)}.property-chart-footer .property-chart-periods{gap:var(--space-4)}.property-chart-footer .property-chart-modes{width:max-content!important}.property-chart-modes button{padding:0 var(--space-2)}
   .property-overview-main{display:grid;min-width:0;gap:0}
