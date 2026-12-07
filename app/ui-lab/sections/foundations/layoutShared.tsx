@@ -1,7 +1,11 @@
 'use client';
 
 import type { HardcodedHit, LayoutFinding, LayoutToken } from '../../foundations/layoutAudit';
-import { buildLayoutFoundationsExport } from '../../foundations/layoutAudit';
+import {
+  buildLayoutFoundationsExport,
+  buildLayoutNumbersExport,
+  buildLayoutShadowsExport,
+} from '../../foundations/layoutAudit';
 import { Collapsible, Meta, copyText, downloadJson } from '../../shared';
 
 export function LayoutDownloadActions() {
@@ -16,6 +20,26 @@ export function LayoutDownloadActions() {
       </button>
       <a className="ui-lab-export-link" href="/ui-lab/design-tokens-layout.json" target="_blank" rel="noreferrer">
         Open JSON
+      </a>
+      <button
+        type="button"
+        className="ui-lab-export-link"
+        onClick={() => downloadJson(buildLayoutNumbersExport(), 'am-properties-design-tokens-layout-numbers.json')}
+      >
+        Numbers (Tokens Studio)
+      </button>
+      <a className="ui-lab-export-link" href="/ui-lab/design-tokens-layout-numbers.json" target="_blank" rel="noreferrer">
+        Open numbers
+      </a>
+      <button
+        type="button"
+        className="ui-lab-export-link"
+        onClick={() => downloadJson(buildLayoutShadowsExport(), 'am-properties-design-tokens-layout-shadows.json')}
+      >
+        Shadows (Tokens Studio)
+      </button>
+      <a className="ui-lab-export-link" href="/ui-lab/design-tokens-layout-shadows.json" target="_blank" rel="noreferrer">
+        Open shadows
       </a>
     </>
   );
@@ -124,12 +148,22 @@ export function HardcodedTable({ rows, valueLabel = 'Value' }: { rows: Hardcoded
 export function LayoutJsonPreview() {
   const preview = JSON.stringify(buildLayoutFoundationsExport(), null, 2);
   return (
-    <Collapsible title="Combined layout JSON preview">
-      <Meta
-        source="buildLayoutFoundationsExport()"
-        used="Same payload for Spacing, Radius, and Borders & shadows downloads — four groups in one file."
-      />
-      <pre className="ui-lab-json">{preview}</pre>
-    </Collapsible>
+    <>
+      <Collapsible title="Combined layout JSON preview">
+        <Meta
+          source="buildLayoutFoundationsExport()"
+          used="Same payload for Spacing, Radius, and Borders & shadows downloads — four groups in one file."
+        />
+        <pre className="ui-lab-json">{preview}</pre>
+      </Collapsible>
+      <Collapsible title="Tokens Studio numbers preview">
+        <Meta source="buildLayoutNumbersExport()" used="Companion file for Figma Number variables." />
+        <pre className="ui-lab-json">{JSON.stringify(buildLayoutNumbersExport(), null, 2)}</pre>
+      </Collapsible>
+      <Collapsible title="Tokens Studio shadows preview">
+        <Meta source="buildLayoutShadowsExport()" used="Companion file for Figma Effect styles." />
+        <pre className="ui-lab-json">{JSON.stringify(buildLayoutShadowsExport(), null, 2)}</pre>
+      </Collapsible>
+    </>
   );
 }

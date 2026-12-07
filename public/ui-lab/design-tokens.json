@@ -2,7 +2,7 @@
   "meta": {
     "name": "AM Properties",
     "source": "app/design-tokens.css",
-    "note": "Existing tokens only. Semantic --color-* is the source of truth; primitives are extracted literals for Figma import.",
+    "note": "Production Color V2. Semantic --color-* is the source of truth; primitives are extracted literals plus foundations/v2/system.ts NEUTRAL/STATUS/CATEGORY.",
     "modes": [
       "light",
       "dark"
@@ -15,81 +15,80 @@
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "#f4f3f7",
-          "dark": "#0c0b10"
-        },
-        "note": "Desktop light (≥768px) overrides :root to #f4f4f4 when not dark."
+          "light": "#FFFFFF",
+          "dark": "#101012"
+        }
       },
       "color-surface": {
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#16141c"
+          "light": "#FFFFFF",
+          "dark": "#18181B"
         }
       },
       "color-surface-subtle": {
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "#f3f3f5",
-          "dark": "#1e1e22"
+          "light": "#FAFAFA",
+          "dark": "#202023"
         }
       },
       "color-surface-hover": {
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "#ececee",
-          "dark": "#2a2a2e"
+          "light": "#F4F4F5",
+          "dark": "#27272A"
         }
       },
       "color-surface-raised": {
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#1c1c20"
+          "light": "#FFFFFF",
+          "dark": "#202023"
         }
       },
       "color-input": {
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "#f6f6f7",
-          "dark": "#141416"
+          "light": "#FAFAFA",
+          "dark": "#101012"
         }
       },
       "color-media": {
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#ffffff"
+          "light": "#FFFFFF",
+          "dark": "#18181B"
         },
-        "note": "No dark override — inherits light value."
+        "note": "Dark uses surface (neutral.900), not inherited white."
       },
       "color-skeleton": {
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "#e8eaec",
-          "dark": "#1a1d1b"
+          "light": "#E4E4E7",
+          "dark": "#27272A"
         }
       },
       "color-skeleton-edge": {
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "#f2f3f4",
-          "dark": "#252927"
+          "light": "#F4F4F5",
+          "dark": "#3F3F46"
         }
       },
       "color-overlay": {
         "type": "COLOR",
         "group": "background-surface",
         "valuesByMode": {
-          "light": "rgba(9, 12, 10, 0.48)",
+          "light": "rgba(9, 9, 11, 0.48)",
           "dark": "rgba(0, 0, 0, 0.66)"
         }
       },
@@ -97,56 +96,56 @@
         "type": "COLOR",
         "group": "text",
         "valuesByMode": {
-          "light": "#171918",
-          "dark": "#f4f5f3"
+          "light": "#101012",
+          "dark": "#FAFAFA"
         }
       },
       "color-text-secondary": {
         "type": "COLOR",
         "group": "text",
         "valuesByMode": {
-          "light": "#68706c",
-          "dark": "#aeb5b1"
+          "light": "#52525B",
+          "dark": "#A1A1AA"
         }
       },
       "color-text-muted": {
         "type": "COLOR",
         "group": "text",
         "valuesByMode": {
-          "light": "#929995",
-          "dark": "#7f8782"
+          "light": "#71717A",
+          "dark": "#A1A1AA"
         }
       },
       "color-text-inverse": {
         "type": "COLOR",
         "group": "text",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#101210"
+          "light": "#FFFFFF",
+          "dark": "#101012"
         }
       },
       "color-link": {
         "type": "COLOR",
         "group": "text",
         "valuesByMode": {
-          "light": "#353633",
-          "dark": "#e6e6e1"
+          "light": "#27272A",
+          "dark": "#E4E4E7"
         }
       },
       "color-border": {
         "type": "COLOR",
         "group": "border",
         "valuesByMode": {
-          "light": "rgba(18, 22, 20, 0.10)",
-          "dark": "rgba(255, 255, 255, 0.10)"
+          "light": "#E4E4E7",
+          "dark": "#27272A"
         }
       },
       "color-border-strong": {
         "type": "COLOR",
         "group": "border",
         "valuesByMode": {
-          "light": "rgba(18, 22, 20, 0.18)",
-          "dark": "rgba(255, 255, 255, 0.18)"
+          "light": "#D4D4D8",
+          "dark": "#3F3F46"
         }
       },
       "color-hover": {
@@ -162,292 +161,290 @@
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#f6f8fa",
-          "dark": "#2a2a2e"
+          "light": "#FAFAFA",
+          "dark": "#27272A"
         }
       },
       "color-active": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#e6e6e9",
-          "dark": "#2a2a2e"
+          "light": "#E4E4E7",
+          "dark": "#3F3F46"
         }
       },
       "color-active-text": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#171918",
-          "dark": "#f4f5f3"
+          "light": "#101012",
+          "dark": "#FAFAFA"
         }
       },
       "color-action": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#020202",
-          "dark": "#f3f4f2"
+          "light": "#000000",
+          "dark": "#FFFFFF"
         }
       },
       "color-action-text": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#101210"
+          "light": "#FFFFFF",
+          "dark": "#101012"
         }
       },
       "color-action-hover": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#242424",
-          "dark": "#dfe3df"
+          "light": "#27272A",
+          "dark": "#E4E4E7"
         }
       },
       "color-accent-soft": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#f0f0ed",
-          "dark": "rgba(255, 255, 255, 0.075)"
+          "light": "#F4F4F5",
+          "dark": "#27272A"
         }
       },
       "color-slider-thumb": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#f7f7f7"
+          "light": "#FFFFFF",
+          "dark": "#FAFAFA"
         }
       },
       "color-slider-thumb-border": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "rgba(0, 0, 0, 0.06)",
-          "dark": "rgba(255, 255, 255, 0.08)"
+          "light": "#E4E4E7",
+          "dark": "#3F3F46"
         }
       },
       "color-slider-fill": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#111312",
-          "dark": "#f4f5f4"
+          "light": "#101012",
+          "dark": "#FAFAFA"
         }
       },
       "color-slider-track": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#cfd2d0",
-          "dark": "#343837"
+          "light": "#D4D4D8",
+          "dark": "#3F3F46"
         }
       },
       "color-focus": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "var(--color-brand)",
-          "dark": "var(--color-brand)"
+          "light": "#101012",
+          "dark": "#FAFAFA"
         },
-        "note": "Alias of --color-brand; no separate dark literal."
+        "note": "Neutral focus (was brand purple in V1)."
       },
       "color-unread": {
         "type": "COLOR",
         "group": "interactive",
         "valuesByMode": {
-          "light": "#af69fa",
-          "dark": "#af69fa"
-        },
-        "note": "No dark override — inherits light value."
+          "light": "#101012",
+          "dark": "#FAFAFA"
+        }
       },
       "color-positive": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#0e9a42",
-          "dark": "#3dce74"
+          "light": "#008542",
+          "dark": "#00B85C"
         }
       },
       "color-on-positive": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#062412"
+          "light": "#FFFFFF",
+          "dark": "#04140C"
         }
       },
       "color-positive-soft": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#e7fbef",
-          "dark": "rgba(61, 190, 106, 0.16)"
+          "light": "#E6F6EE",
+          "dark": "rgba(0, 184, 92, 0.16)"
         }
       },
       "color-positive-border": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#9ee9b5",
-          "dark": "rgba(61, 190, 106, 0.34)"
+          "light": "#8FD4B0",
+          "dark": "rgba(0, 184, 92, 0.40)"
         }
       },
       "color-negative": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#ff6542",
-          "dark": "#ff7d64"
+          "light": "#D92D20",
+          "dark": "#FF453A"
         }
       },
       "color-on-negative": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#ffffff"
-        },
-        "note": "No dark override — inherits light value."
+          "light": "#FFFFFF",
+          "dark": "#1A0504"
+        }
       },
       "color-negative-soft": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#ffece7",
-          "dark": "rgba(255, 101, 66, 0.16)"
+          "light": "#FCEBEA",
+          "dark": "rgba(255, 69, 58, 0.16)"
         }
       },
       "color-negative-border": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#ffc4b6",
-          "dark": "rgba(255, 125, 100, 0.40)"
+          "light": "#F5B4AF",
+          "dark": "rgba(255, 69, 58, 0.40)"
         }
       },
       "color-warning": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#9a7600",
-          "dark": "#eeba0b"
+          "light": "#92600A",
+          "dark": "#D99B16"
         }
       },
       "color-warning-soft": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#fbf5e0",
-          "dark": "rgba(238, 186, 11, 0.14)"
+          "light": "#F8F1E6",
+          "dark": "rgba(217, 155, 22, 0.16)"
         }
       },
       "color-warning-border": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#efd789",
-          "dark": "rgba(238, 186, 11, 0.34)"
+          "light": "#E8C98A",
+          "dark": "rgba(217, 155, 22, 0.40)"
         }
       },
       "color-information": {
         "type": "COLOR",
         "group": "financial-status",
         "valuesByMode": {
-          "light": "#087cf0",
-          "dark": "#c4b0ff"
+          "light": "#2563EB",
+          "dark": "#60A5FA"
         }
       },
       "color-brand": {
         "type": "COLOR",
         "group": "brand",
         "valuesByMode": {
-          "light": "#6b4fd4",
-          "dark": "#c4b0ff"
-        }
+          "light": "#000000",
+          "dark": "#FFFFFF"
+        },
+        "note": "Neutral alias until a brand accent exists."
       },
       "color-brand-strong": {
         "type": "COLOR",
         "group": "brand",
         "valuesByMode": {
-          "light": "#5538c2",
-          "dark": "#d6c8ff"
+          "light": "#18181B",
+          "dark": "#F4F4F5"
         }
       },
       "color-brand-soft": {
         "type": "COLOR",
         "group": "brand",
         "valuesByMode": {
-          "light": "#efe9fc",
-          "dark": "rgba(186, 161, 247, 0.16)"
+          "light": "#F4F4F5",
+          "dark": "#27272A"
         }
       },
       "color-brand-border": {
         "type": "COLOR",
         "group": "brand",
         "valuesByMode": {
-          "light": "#d5c7f7",
-          "dark": "rgba(186, 161, 247, 0.34)"
+          "light": "#D4D4D8",
+          "dark": "#3F3F46"
         }
       },
       "color-brand-fill": {
         "type": "COLOR",
         "group": "brand",
         "valuesByMode": {
-          "light": "#baa1f7",
-          "dark": "#baa1f7"
-        },
-        "note": "No dark override — inherits light value."
+          "light": "#A1A1AA",
+          "dark": "#52525B"
+        }
       },
       "color-on-brand": {
         "type": "COLOR",
         "group": "brand",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#120c24"
+          "light": "#FFFFFF",
+          "dark": "#101012"
         }
       },
       "chart-income": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#af69fa",
-          "dark": "#c084fc"
+          "light": "#008542",
+          "dark": "#00B85C"
         }
       },
       "chart-expense": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#8d8796",
-          "dark": "#4d495c"
+          "light": "#71717A",
+          "dark": "#A1A1AA"
         }
       },
       "chart-expense-muted": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#8d8a94",
-          "dark": "#8a8596"
+          "light": "#A1A1AA",
+          "dark": "#71717A"
         }
       },
       "chart-muted": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#c9c6d1",
-          "dark": "#3a3742"
+          "light": "#D4D4D8",
+          "dark": "#3F3F46"
         }
       },
       "chart-quiet": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#f1f0f3",
-          "dark": "#1e1c26"
+          "light": "#F4F4F5",
+          "dark": "#202023"
         }
       },
       "chart-comparison": {
@@ -462,7 +459,7 @@
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "rgba(23, 25, 24, 0.07)",
+          "light": "rgba(24, 24, 27, 0.08)",
           "dark": "rgba(255, 255, 255, 0.08)"
         }
       },
@@ -486,16 +483,16 @@
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "var(--color-text-secondary)",
-          "dark": "var(--color-text-secondary)"
+          "light": "var(--color-text-muted)",
+          "dark": "var(--color-text-muted)"
         }
       },
       "chart-tooltip-surface": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "var(--color-page)",
-          "dark": "var(--color-page)"
+          "light": "var(--color-surface)",
+          "dark": "var(--color-surface)"
         }
       },
       "chart-tooltip-border": {
@@ -510,1201 +507,796 @@
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#7d8480",
-          "dark": "#8b928e"
+          "light": "#52525B",
+          "dark": "#A1A1AA"
         }
       },
       "chart-series-uncategorized": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#c9840a",
-          "dark": "#f0c14a"
+          "light": "#B45309",
+          "dark": "#FDBA74"
         }
       },
       "chart-series-track": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#ececee",
-          "dark": "#2a2832"
+          "light": "#F4F4F5",
+          "dark": "#27272A"
         }
       },
       "chart-series-maintenance": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#d97706",
-          "dark": "#f0a04a"
+          "light": "#C2410C",
+          "dark": "#FB923C"
         }
       },
       "chart-series-management": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#7a45d6",
-          "dark": "#c4a2ff"
+          "light": "#4F46E5",
+          "dark": "#A5B4FC"
         }
       },
       "chart-series-utilities": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#3b6fe0",
-          "dark": "#8eb0ff"
+          "light": "#0E7490",
+          "dark": "#67E8F9"
         }
       },
       "chart-series-insurance": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#3d56d6",
-          "dark": "#9aabff"
+          "light": "#3730A3",
+          "dark": "#C7D2FE"
         }
       },
       "chart-series-taxes": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#c49214",
-          "dark": "#f0c15a"
+          "light": "#A16207",
+          "dark": "#FCD34D"
         }
       },
       "chart-series-legal": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#c44b86",
-          "dark": "#f0a0c4"
+          "light": "#6D28D9",
+          "dark": "#DDD6FE"
         }
       },
       "chart-series-leasing": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#1f9a5c",
-          "dark": "#6dcea0"
+          "light": "#047857",
+          "dark": "#6EE7B7"
         }
       },
       "chart-expense-maintenance": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#e07a12",
-          "dark": "#f0a04a"
+          "light": "#C2410C",
+          "dark": "#FB923C"
         }
       },
       "chart-expense-management": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#7a45d6",
-          "dark": "#c4a2ff"
+          "light": "#4F46E5",
+          "dark": "#A5B4FC"
         }
       },
       "chart-expense-utilities": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#3b6fe0",
-          "dark": "#8eb0ff"
+          "light": "#0E7490",
+          "dark": "#67E8F9"
         }
       },
       "chart-expense-other": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#5e6872",
-          "dark": "#b7b4bf"
+          "light": "#52525B",
+          "dark": "#A1A1AA"
         }
       },
       "chart-expense-uncategorized": {
         "type": "COLOR",
         "group": "chart",
         "valuesByMode": {
-          "light": "#c9840a",
-          "dark": "#f0c14a"
+          "light": "#B45309",
+          "dark": "#FDBA74"
         }
       },
       "color-category-maintenance": {
         "type": "COLOR",
         "group": "category",
         "valuesByMode": {
-          "light": "#e27613",
-          "dark": "#ff9638"
+          "light": "#C2410C",
+          "dark": "#FB923C"
         }
       },
       "color-category-management": {
         "type": "COLOR",
         "group": "category",
         "valuesByMode": {
-          "light": "#7c5bd6",
-          "dark": "#9c79ff"
+          "light": "#4F46E5",
+          "dark": "#A5B4FC"
         }
       },
       "color-category-mortgage": {
         "type": "COLOR",
         "group": "category",
         "valuesByMode": {
-          "light": "#3f7ee8",
-          "dark": "#69a0ff"
+          "light": "#1D4ED8",
+          "dark": "#93C5FD"
         }
       },
       "color-category-utilities": {
         "type": "COLOR",
         "group": "category",
         "valuesByMode": {
-          "light": "#1495af",
-          "dark": "#3ac1dc"
+          "light": "#0E7490",
+          "dark": "#67E8F9"
         }
       },
       "color-category-insurance": {
         "type": "COLOR",
         "group": "category",
         "valuesByMode": {
-          "light": "#5869d6",
-          "dark": "#8291ff"
+          "light": "#3730A3",
+          "dark": "#C7D2FE"
         }
       },
       "color-category-taxes": {
         "type": "COLOR",
         "group": "category",
         "valuesByMode": {
-          "light": "#b98013",
-          "dark": "#f3b447"
+          "light": "#A16207",
+          "dark": "#FCD34D"
         }
       },
       "color-category-capex": {
         "type": "COLOR",
         "group": "category",
         "valuesByMode": {
-          "light": "#bd4c9d",
-          "dark": "#ed74c8"
+          "light": "#9D174D",
+          "dark": "#F9A8D4"
         }
       },
       "color-category-legal": {
         "type": "COLOR",
         "group": "category",
         "valuesByMode": {
-          "light": "#7659c7",
-          "dark": "#a382ff"
+          "light": "#6D28D9",
+          "dark": "#DDD6FE"
         }
       },
       "color-category-review": {
         "type": "COLOR",
         "group": "category",
         "valuesByMode": {
-          "light": "#b88700",
-          "dark": "#f4c84a"
+          "light": "#854D0E",
+          "dark": "#FACC15"
+        }
+      },
+      "color-category-leasing": {
+        "type": "COLOR",
+        "group": "category",
+        "valuesByMode": {
+          "light": "#047857",
+          "dark": "#6EE7B7"
+        }
+      },
+      "color-category-uncategorized": {
+        "type": "COLOR",
+        "group": "category",
+        "valuesByMode": {
+          "light": "#B45309",
+          "dark": "#FDBA74"
+        }
+      },
+      "color-category-other": {
+        "type": "COLOR",
+        "group": "category",
+        "valuesByMode": {
+          "light": "#52525B",
+          "dark": "#A1A1AA"
         }
       }
     },
     "Color / Extracted primitives": {
-      "raw/-020202": {
+      "raw/-000000": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#020202"
+          "light": "#000000"
         },
         "usedBy": [
-          "--color-action"
+          "--color-action",
+          "--color-brand"
         ]
       },
-      "raw/-062412": {
+      "raw/-008542": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#062412"
+          "light": "#008542"
+        },
+        "usedBy": [
+          "--color-positive",
+          "--chart-income"
+        ]
+      },
+      "raw/-00b85c": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#00B85C"
+        },
+        "usedBy": [
+          "--color-positive",
+          "--chart-income"
+        ]
+      },
+      "raw/-04140c": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#04140C"
         },
         "usedBy": [
           "--color-on-positive"
         ]
       },
-      "raw/-087cf0": {
+      "raw/-047857": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#087cf0"
+          "light": "#047857"
+        },
+        "usedBy": [
+          "--chart-series-leasing",
+          "--color-category-leasing"
+        ]
+      },
+      "raw/-0e7490": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#0E7490"
+        },
+        "usedBy": [
+          "--chart-series-utilities",
+          "--chart-expense-utilities",
+          "--color-category-utilities"
+        ]
+      },
+      "raw/-101012": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#101012",
+          "dark": "#101012"
+        },
+        "usedBy": [
+          "--color-page",
+          "--color-input",
+          "--color-text-primary",
+          "--color-text-inverse",
+          "--color-active-text",
+          "--color-action-text",
+          "--color-slider-fill",
+          "--color-focus",
+          "--color-unread",
+          "--color-on-brand"
+        ]
+      },
+      "raw/-18181b": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#18181B",
+          "dark": "#18181B"
+        },
+        "usedBy": [
+          "--color-surface",
+          "--color-media",
+          "--color-brand-strong"
+        ]
+      },
+      "raw/-1a0504": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#1A0504"
+        },
+        "usedBy": [
+          "--color-on-negative"
+        ]
+      },
+      "raw/-1d4ed8": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#1D4ED8"
+        },
+        "usedBy": [
+          "--color-category-mortgage"
+        ]
+      },
+      "raw/-202023": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#202023"
+        },
+        "usedBy": [
+          "--color-surface-subtle",
+          "--color-surface-raised",
+          "--chart-quiet"
+        ]
+      },
+      "raw/-2563eb": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#2563EB"
         },
         "usedBy": [
           "--color-information"
         ]
       },
-      "raw/-0c0b10": {
+      "raw/-27272a": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#0c0b10"
-        },
-        "usedBy": [
-          "--color-page"
-        ]
-      },
-      "raw/-0e9a42": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#0e9a42"
-        },
-        "usedBy": [
-          "--color-positive"
-        ]
-      },
-      "raw/-101210": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#101210"
-        },
-        "usedBy": [
-          "--color-text-inverse",
-          "--color-action-text"
-        ]
-      },
-      "raw/-111312": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#111312"
-        },
-        "usedBy": [
-          "--color-slider-fill"
-        ]
-      },
-      "raw/-120c24": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#120c24"
-        },
-        "usedBy": [
-          "--color-on-brand"
-        ]
-      },
-      "raw/-141416": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#141416"
-        },
-        "usedBy": [
-          "--color-input"
-        ]
-      },
-      "raw/-1495af": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#1495af"
-        },
-        "usedBy": [
-          "--color-category-utilities"
-        ]
-      },
-      "raw/-16141c": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#16141c"
-        },
-        "usedBy": [
-          "--color-surface"
-        ]
-      },
-      "raw/-171918": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#171918"
-        },
-        "usedBy": [
-          "--color-text-primary",
-          "--color-active-text"
-        ]
-      },
-      "raw/-1a1d1b": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#1a1d1b"
-        },
-        "usedBy": [
-          "--color-skeleton"
-        ]
-      },
-      "raw/-1c1c20": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#1c1c20"
-        },
-        "usedBy": [
-          "--color-surface-raised"
-        ]
-      },
-      "raw/-1e1c26": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#1e1c26"
-        },
-        "usedBy": [
-          "--chart-quiet"
-        ]
-      },
-      "raw/-1e1e22": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#1e1e22"
-        },
-        "usedBy": [
-          "--color-surface-subtle"
-        ]
-      },
-      "raw/-1f9a5c": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#1f9a5c"
-        },
-        "usedBy": [
-          "--chart-series-leasing"
-        ]
-      },
-      "raw/-242424": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#242424"
-        },
-        "usedBy": [
-          "--color-action-hover"
-        ]
-      },
-      "raw/-252927": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#252927"
-        },
-        "usedBy": [
-          "--color-skeleton-edge"
-        ]
-      },
-      "raw/-2a2832": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#2a2832"
-        },
-        "usedBy": [
-          "--chart-series-track"
-        ]
-      },
-      "raw/-2a2a2e": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#2a2a2e"
+          "light": "#27272A",
+          "dark": "#27272A"
         },
         "usedBy": [
           "--color-surface-hover",
+          "--color-skeleton",
+          "--color-link",
+          "--color-border",
           "--color-hover-control",
-          "--color-active"
+          "--color-action-hover",
+          "--color-accent-soft",
+          "--color-brand-soft",
+          "--chart-series-track"
         ]
       },
-      "raw/-343837": {
+      "raw/-3730a3": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#343837"
+          "light": "#3730A3"
         },
         "usedBy": [
-          "--color-slider-track"
+          "--chart-series-insurance",
+          "--color-category-insurance"
         ]
       },
-      "raw/-353633": {
+      "raw/-3f3f46": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#353633"
+          "dark": "#3F3F46"
         },
         "usedBy": [
-          "--color-link"
-        ]
-      },
-      "raw/-3a3742": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#3a3742"
-        },
-        "usedBy": [
+          "--color-skeleton-edge",
+          "--color-border-strong",
+          "--color-active",
+          "--color-slider-thumb-border",
+          "--color-slider-track",
+          "--color-brand-border",
           "--chart-muted"
         ]
       },
-      "raw/-3ac1dc": {
+      "raw/-4f46e5": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#3ac1dc"
-        },
-        "usedBy": [
-          "--color-category-utilities"
-        ]
-      },
-      "raw/-3b6fe0": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#3b6fe0"
-        },
-        "usedBy": [
-          "--chart-series-utilities",
-          "--chart-expense-utilities"
-        ]
-      },
-      "raw/-3d56d6": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#3d56d6"
-        },
-        "usedBy": [
-          "--chart-series-insurance"
-        ]
-      },
-      "raw/-3dce74": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#3dce74"
-        },
-        "usedBy": [
-          "--color-positive"
-        ]
-      },
-      "raw/-3f7ee8": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#3f7ee8"
-        },
-        "usedBy": [
-          "--color-category-mortgage"
-        ]
-      },
-      "raw/-4d495c": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#4d495c"
-        },
-        "usedBy": [
-          "--chart-expense"
-        ]
-      },
-      "raw/-5538c2": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#5538c2"
-        },
-        "usedBy": [
-          "--color-brand-strong"
-        ]
-      },
-      "raw/-5869d6": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#5869d6"
-        },
-        "usedBy": [
-          "--color-category-insurance"
-        ]
-      },
-      "raw/-5e6872": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#5e6872"
-        },
-        "usedBy": [
-          "--chart-expense-other"
-        ]
-      },
-      "raw/-68706c": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#68706c"
-        },
-        "usedBy": [
-          "--color-text-secondary"
-        ]
-      },
-      "raw/-69a0ff": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#69a0ff"
-        },
-        "usedBy": [
-          "--color-category-mortgage"
-        ]
-      },
-      "raw/-6b4fd4": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#6b4fd4"
-        },
-        "usedBy": [
-          "--color-brand"
-        ]
-      },
-      "raw/-6dcea0": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#6dcea0"
-        },
-        "usedBy": [
-          "--chart-series-leasing"
-        ]
-      },
-      "raw/-7659c7": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#7659c7"
-        },
-        "usedBy": [
-          "--color-category-legal"
-        ]
-      },
-      "raw/-7a45d6": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#7a45d6"
+          "light": "#4F46E5"
         },
         "usedBy": [
           "--chart-series-management",
-          "--chart-expense-management"
-        ]
-      },
-      "raw/-7c5bd6": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#7c5bd6"
-        },
-        "usedBy": [
+          "--chart-expense-management",
           "--color-category-management"
         ]
       },
-      "raw/-7d8480": {
+      "raw/-52525b": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#7d8480"
+          "light": "#52525B",
+          "dark": "#52525B"
         },
         "usedBy": [
-          "--chart-category-neutral"
+          "--color-text-secondary",
+          "--color-brand-fill",
+          "--chart-category-neutral",
+          "--chart-expense-other",
+          "--color-category-other"
         ]
       },
-      "raw/-7f8782": {
+      "raw/-60a5fa": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#7f8782"
+          "dark": "#60A5FA"
         },
         "usedBy": [
-          "--color-text-muted"
+          "--color-information"
         ]
       },
-      "raw/-8291ff": {
+      "raw/-67e8f9": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#8291ff"
-        },
-        "usedBy": [
-          "--color-category-insurance"
-        ]
-      },
-      "raw/-8a8596": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#8a8596"
-        },
-        "usedBy": [
-          "--chart-expense-muted"
-        ]
-      },
-      "raw/-8b928e": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#8b928e"
-        },
-        "usedBy": [
-          "--chart-category-neutral"
-        ]
-      },
-      "raw/-8d8796": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#8d8796"
-        },
-        "usedBy": [
-          "--chart-expense"
-        ]
-      },
-      "raw/-8d8a94": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#8d8a94"
-        },
-        "usedBy": [
-          "--chart-expense-muted"
-        ]
-      },
-      "raw/-8eb0ff": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#8eb0ff"
+          "dark": "#67E8F9"
         },
         "usedBy": [
           "--chart-series-utilities",
-          "--chart-expense-utilities"
+          "--chart-expense-utilities",
+          "--color-category-utilities"
         ]
       },
-      "raw/-929995": {
+      "raw/-6d28d9": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#929995"
+          "light": "#6D28D9"
         },
         "usedBy": [
-          "--color-text-muted"
+          "--chart-series-legal",
+          "--color-category-legal"
         ]
       },
-      "raw/-9a7600": {
+      "raw/-6ee7b7": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#9a7600"
+          "dark": "#6EE7B7"
         },
         "usedBy": [
-          "--color-warning"
+          "--chart-series-leasing",
+          "--color-category-leasing"
         ]
       },
-      "raw/-9aabff": {
+      "raw/-71717a": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#9aabff"
+          "light": "#71717A",
+          "dark": "#71717A"
         },
         "usedBy": [
-          "--chart-series-insurance"
+          "--color-text-muted",
+          "--chart-expense",
+          "--chart-expense-muted"
         ]
       },
-      "raw/-9c79ff": {
+      "raw/-854d0e": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#9c79ff"
+          "light": "#854D0E"
         },
         "usedBy": [
-          "--color-category-management"
+          "--color-category-review"
         ]
       },
-      "raw/-9ee9b5": {
+      "raw/-8fd4b0": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#9ee9b5"
+          "light": "#8FD4B0"
         },
         "usedBy": [
           "--color-positive-border"
         ]
       },
-      "raw/-a382ff": {
+      "raw/-92600a": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#a382ff"
-        },
-        "usedBy": [
-          "--color-category-legal"
-        ]
-      },
-      "raw/-aeb5b1": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#aeb5b1"
-        },
-        "usedBy": [
-          "--color-text-secondary"
-        ]
-      },
-      "raw/-af69fa": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#af69fa",
-          "dark": "#af69fa"
-        },
-        "usedBy": [
-          "--color-unread",
-          "--chart-income"
-        ]
-      },
-      "raw/-b7b4bf": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#b7b4bf"
-        },
-        "usedBy": [
-          "--chart-expense-other"
-        ]
-      },
-      "raw/-b88700": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#b88700"
-        },
-        "usedBy": [
-          "--color-category-review"
-        ]
-      },
-      "raw/-b98013": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#b98013"
-        },
-        "usedBy": [
-          "--color-category-taxes"
-        ]
-      },
-      "raw/-baa1f7": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#baa1f7",
-          "dark": "#baa1f7"
-        },
-        "usedBy": [
-          "--color-brand-fill"
-        ]
-      },
-      "raw/-bd4c9d": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#bd4c9d"
-        },
-        "usedBy": [
-          "--color-category-capex"
-        ]
-      },
-      "raw/-c084fc": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#c084fc"
-        },
-        "usedBy": [
-          "--chart-income"
-        ]
-      },
-      "raw/-c44b86": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#c44b86"
-        },
-        "usedBy": [
-          "--chart-series-legal"
-        ]
-      },
-      "raw/-c49214": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#c49214"
-        },
-        "usedBy": [
-          "--chart-series-taxes"
-        ]
-      },
-      "raw/-c4a2ff": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#c4a2ff"
-        },
-        "usedBy": [
-          "--chart-series-management",
-          "--chart-expense-management"
-        ]
-      },
-      "raw/-c4b0ff": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#c4b0ff"
-        },
-        "usedBy": [
-          "--color-information",
-          "--color-brand"
-        ]
-      },
-      "raw/-c9840a": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#c9840a"
-        },
-        "usedBy": [
-          "--chart-series-uncategorized",
-          "--chart-expense-uncategorized"
-        ]
-      },
-      "raw/-c9c6d1": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#c9c6d1"
-        },
-        "usedBy": [
-          "--chart-muted"
-        ]
-      },
-      "raw/-cfd2d0": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#cfd2d0"
-        },
-        "usedBy": [
-          "--color-slider-track"
-        ]
-      },
-      "raw/-d5c7f7": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#d5c7f7"
-        },
-        "usedBy": [
-          "--color-brand-border"
-        ]
-      },
-      "raw/-d6c8ff": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#d6c8ff"
-        },
-        "usedBy": [
-          "--color-brand-strong"
-        ]
-      },
-      "raw/-d97706": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#d97706"
-        },
-        "usedBy": [
-          "--chart-series-maintenance"
-        ]
-      },
-      "raw/-dfe3df": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#dfe3df"
-        },
-        "usedBy": [
-          "--color-action-hover"
-        ]
-      },
-      "raw/-e07a12": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#e07a12"
-        },
-        "usedBy": [
-          "--chart-expense-maintenance"
-        ]
-      },
-      "raw/-e27613": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#e27613"
-        },
-        "usedBy": [
-          "--color-category-maintenance"
-        ]
-      },
-      "raw/-e6e6e1": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#e6e6e1"
-        },
-        "usedBy": [
-          "--color-link"
-        ]
-      },
-      "raw/-e6e6e9": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#e6e6e9"
-        },
-        "usedBy": [
-          "--color-active"
-        ]
-      },
-      "raw/-e7fbef": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#e7fbef"
-        },
-        "usedBy": [
-          "--color-positive-soft"
-        ]
-      },
-      "raw/-e8eaec": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#e8eaec"
-        },
-        "usedBy": [
-          "--color-skeleton"
-        ]
-      },
-      "raw/-ececee": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#ececee"
-        },
-        "usedBy": [
-          "--color-surface-hover",
-          "--chart-series-track"
-        ]
-      },
-      "raw/-ed74c8": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#ed74c8"
-        },
-        "usedBy": [
-          "--color-category-capex"
-        ]
-      },
-      "raw/-eeba0b": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#eeba0b"
+          "light": "#92600A"
         },
         "usedBy": [
           "--color-warning"
         ]
       },
-      "raw/-efd789": {
+      "raw/-93c5fd": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#efd789"
+          "dark": "#93C5FD"
+        },
+        "usedBy": [
+          "--color-category-mortgage"
+        ]
+      },
+      "raw/-9d174d": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#9D174D"
+        },
+        "usedBy": [
+          "--color-category-capex"
+        ]
+      },
+      "raw/-a16207": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#A16207"
+        },
+        "usedBy": [
+          "--chart-series-taxes",
+          "--color-category-taxes"
+        ]
+      },
+      "raw/-a1a1aa": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#A1A1AA",
+          "dark": "#A1A1AA"
+        },
+        "usedBy": [
+          "--color-text-secondary",
+          "--color-text-muted",
+          "--color-brand-fill",
+          "--chart-expense",
+          "--chart-expense-muted",
+          "--chart-category-neutral",
+          "--chart-expense-other",
+          "--color-category-other"
+        ]
+      },
+      "raw/-a5b4fc": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#A5B4FC"
+        },
+        "usedBy": [
+          "--chart-series-management",
+          "--chart-expense-management",
+          "--color-category-management"
+        ]
+      },
+      "raw/-b45309": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#B45309"
+        },
+        "usedBy": [
+          "--chart-series-uncategorized",
+          "--chart-expense-uncategorized",
+          "--color-category-uncategorized"
+        ]
+      },
+      "raw/-c2410c": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#C2410C"
+        },
+        "usedBy": [
+          "--chart-series-maintenance",
+          "--chart-expense-maintenance",
+          "--color-category-maintenance"
+        ]
+      },
+      "raw/-c7d2fe": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#C7D2FE"
+        },
+        "usedBy": [
+          "--chart-series-insurance",
+          "--color-category-insurance"
+        ]
+      },
+      "raw/-d4d4d8": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#D4D4D8"
+        },
+        "usedBy": [
+          "--color-border-strong",
+          "--color-slider-track",
+          "--color-brand-border",
+          "--chart-muted"
+        ]
+      },
+      "raw/-d92d20": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#D92D20"
+        },
+        "usedBy": [
+          "--color-negative"
+        ]
+      },
+      "raw/-d99b16": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#D99B16"
+        },
+        "usedBy": [
+          "--color-warning"
+        ]
+      },
+      "raw/-ddd6fe": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#DDD6FE"
+        },
+        "usedBy": [
+          "--chart-series-legal",
+          "--color-category-legal"
+        ]
+      },
+      "raw/-e4e4e7": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#E4E4E7",
+          "dark": "#E4E4E7"
+        },
+        "usedBy": [
+          "--color-skeleton",
+          "--color-link",
+          "--color-border",
+          "--color-active",
+          "--color-action-hover",
+          "--color-slider-thumb-border"
+        ]
+      },
+      "raw/-e6f6ee": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#E6F6EE"
+        },
+        "usedBy": [
+          "--color-positive-soft"
+        ]
+      },
+      "raw/-e8c98a": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#E8C98A"
         },
         "usedBy": [
           "--color-warning-border"
         ]
       },
-      "raw/-efe9fc": {
+      "raw/-f4f4f5": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#efe9fc"
+          "light": "#F4F4F5",
+          "dark": "#F4F4F5"
         },
         "usedBy": [
-          "--color-brand-soft"
+          "--color-surface-hover",
+          "--color-skeleton-edge",
+          "--color-accent-soft",
+          "--color-brand-strong",
+          "--color-brand-soft",
+          "--chart-quiet",
+          "--chart-series-track"
         ]
       },
-      "raw/-f0a04a": {
+      "raw/-f5b4af": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "#f0a04a"
-        },
-        "usedBy": [
-          "--chart-series-maintenance",
-          "--chart-expense-maintenance"
-        ]
-      },
-      "raw/-f0a0c4": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#f0a0c4"
-        },
-        "usedBy": [
-          "--chart-series-legal"
-        ]
-      },
-      "raw/-f0c14a": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#f0c14a"
-        },
-        "usedBy": [
-          "--chart-series-uncategorized",
-          "--chart-expense-uncategorized"
-        ]
-      },
-      "raw/-f0c15a": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#f0c15a"
-        },
-        "usedBy": [
-          "--chart-series-taxes"
-        ]
-      },
-      "raw/-f0f0ed": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#f0f0ed"
-        },
-        "usedBy": [
-          "--color-accent-soft"
-        ]
-      },
-      "raw/-f1f0f3": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#f1f0f3"
-        },
-        "usedBy": [
-          "--chart-quiet"
-        ]
-      },
-      "raw/-f2f3f4": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#f2f3f4"
-        },
-        "usedBy": [
-          "--color-skeleton-edge"
-        ]
-      },
-      "raw/-f3b447": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#f3b447"
-        },
-        "usedBy": [
-          "--color-category-taxes"
-        ]
-      },
-      "raw/-f3f3f5": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#f3f3f5"
-        },
-        "usedBy": [
-          "--color-surface-subtle"
-        ]
-      },
-      "raw/-f3f4f2": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#f3f4f2"
-        },
-        "usedBy": [
-          "--color-action"
-        ]
-      },
-      "raw/-f4c84a": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#f4c84a"
-        },
-        "usedBy": [
-          "--color-category-review"
-        ]
-      },
-      "raw/-f4f3f7": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#f4f3f7"
-        },
-        "usedBy": [
-          "--color-page"
-        ]
-      },
-      "raw/-f4f5f3": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#f4f5f3"
-        },
-        "usedBy": [
-          "--color-text-primary",
-          "--color-active-text"
-        ]
-      },
-      "raw/-f4f5f4": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#f4f5f4"
-        },
-        "usedBy": [
-          "--color-slider-fill"
-        ]
-      },
-      "raw/-f6f6f7": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#f6f6f7"
-        },
-        "usedBy": [
-          "--color-input"
-        ]
-      },
-      "raw/-f6f8fa": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#f6f8fa"
-        },
-        "usedBy": [
-          "--color-hover-control"
-        ]
-      },
-      "raw/-f7f7f7": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#f7f7f7"
-        },
-        "usedBy": [
-          "--color-slider-thumb"
-        ]
-      },
-      "raw/-fbf5e0": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#fbf5e0"
-        },
-        "usedBy": [
-          "--color-warning-soft"
-        ]
-      },
-      "raw/-ff6542": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#ff6542"
-        },
-        "usedBy": [
-          "--color-negative"
-        ]
-      },
-      "raw/-ff7d64": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#ff7d64"
-        },
-        "usedBy": [
-          "--color-negative"
-        ]
-      },
-      "raw/-ff9638": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "#ff9638"
-        },
-        "usedBy": [
-          "--color-category-maintenance"
-        ]
-      },
-      "raw/-ffc4b6": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "#ffc4b6"
+          "light": "#F5B4AF"
         },
         "usedBy": [
           "--color-negative-border"
         ]
       },
-      "raw/-ffece7": {
+      "raw/-f8f1e6": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#ffece7"
+          "light": "#F8F1E6"
+        },
+        "usedBy": [
+          "--color-warning-soft"
+        ]
+      },
+      "raw/-f9a8d4": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#F9A8D4"
+        },
+        "usedBy": [
+          "--color-category-capex"
+        ]
+      },
+      "raw/-facc15": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#FACC15"
+        },
+        "usedBy": [
+          "--color-category-review"
+        ]
+      },
+      "raw/-fafafa": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#FAFAFA",
+          "dark": "#FAFAFA"
+        },
+        "usedBy": [
+          "--color-surface-subtle",
+          "--color-input",
+          "--color-text-primary",
+          "--color-hover-control",
+          "--color-active-text",
+          "--color-slider-thumb",
+          "--color-slider-fill",
+          "--color-focus",
+          "--color-unread"
+        ]
+      },
+      "raw/-fb923c": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#FB923C"
+        },
+        "usedBy": [
+          "--chart-series-maintenance",
+          "--chart-expense-maintenance",
+          "--color-category-maintenance"
+        ]
+      },
+      "raw/-fcd34d": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#FCD34D"
+        },
+        "usedBy": [
+          "--chart-series-taxes",
+          "--color-category-taxes"
+        ]
+      },
+      "raw/-fcebea": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "light": "#FCEBEA"
         },
         "usedBy": [
           "--color-negative-soft"
         ]
       },
+      "raw/-fdba74": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#FDBA74"
+        },
+        "usedBy": [
+          "--chart-series-uncategorized",
+          "--chart-expense-uncategorized",
+          "--color-category-uncategorized"
+        ]
+      },
+      "raw/-ff453a": {
+        "type": "COLOR",
+        "valuesByMode": {
+          "dark": "#FF453A"
+        },
+        "usedBy": [
+          "--color-negative"
+        ]
+      },
       "raw/-ffffff": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "#ffffff",
-          "dark": "#ffffff"
+          "light": "#FFFFFF",
+          "dark": "#FFFFFF"
         },
         "usedBy": [
+          "--color-page",
           "--color-surface",
           "--color-surface-raised",
           "--color-media",
           "--color-text-inverse",
+          "--color-action",
           "--color-action-text",
           "--color-slider-thumb",
           "--color-on-positive",
           "--color-on-negative",
+          "--color-brand",
           "--color-on-brand"
-        ]
-      },
-      "raw/rgba-0-0-0-0-06-": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "rgba(0, 0, 0, 0.06)"
-        },
-        "usedBy": [
-          "--color-slider-thumb-border"
         ]
       },
       "raw/rgba-0-0-0-0-66-": {
@@ -1716,94 +1308,49 @@
           "--color-overlay"
         ]
       },
-      "raw/rgba-18-22-20-0-10-": {
+      "raw/rgba-0-184-92-0-16-": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "rgba(18, 22, 20, 0.10)"
+          "dark": "rgba(0, 184, 92, 0.16)"
         },
         "usedBy": [
-          "--color-border"
+          "--color-positive-soft"
         ]
       },
-      "raw/rgba-18-22-20-0-18-": {
+      "raw/rgba-0-184-92-0-40-": {
         "type": "COLOR",
         "valuesByMode": {
-          "light": "rgba(18, 22, 20, 0.18)"
+          "dark": "rgba(0, 184, 92, 0.40)"
         },
         "usedBy": [
-          "--color-border-strong"
+          "--color-positive-border"
         ]
       },
-      "raw/rgba-186-161-247-0-16-": {
+      "raw/rgba-217-155-22-0-16-": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "rgba(186, 161, 247, 0.16)"
-        },
-        "usedBy": [
-          "--color-brand-soft"
-        ]
-      },
-      "raw/rgba-186-161-247-0-34-": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "rgba(186, 161, 247, 0.34)"
-        },
-        "usedBy": [
-          "--color-brand-border"
-        ]
-      },
-      "raw/rgba-23-25-24-0-07-": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "rgba(23, 25, 24, 0.07)"
-        },
-        "usedBy": [
-          "--chart-grid"
-        ]
-      },
-      "raw/rgba-238-186-11-0-14-": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "rgba(238, 186, 11, 0.14)"
+          "dark": "rgba(217, 155, 22, 0.16)"
         },
         "usedBy": [
           "--color-warning-soft"
         ]
       },
-      "raw/rgba-238-186-11-0-34-": {
+      "raw/rgba-217-155-22-0-40-": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "rgba(238, 186, 11, 0.34)"
+          "dark": "rgba(217, 155, 22, 0.40)"
         },
         "usedBy": [
           "--color-warning-border"
         ]
       },
-      "raw/rgba-255-101-66-0-16-": {
+      "raw/rgba-24-24-27-0-08-": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "rgba(255, 101, 66, 0.16)"
+          "light": "rgba(24, 24, 27, 0.08)"
         },
         "usedBy": [
-          "--color-negative-soft"
-        ]
-      },
-      "raw/rgba-255-125-100-0-40-": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "rgba(255, 125, 100, 0.40)"
-        },
-        "usedBy": [
-          "--color-negative-border"
-        ]
-      },
-      "raw/rgba-255-255-255-0-075-": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "rgba(255, 255, 255, 0.075)"
-        },
-        "usedBy": [
-          "--color-accent-soft"
+          "--chart-grid"
         ]
       },
       "raw/rgba-255-255-255-0-08-": {
@@ -1812,50 +1359,31 @@
           "dark": "rgba(255, 255, 255, 0.08)"
         },
         "usedBy": [
-          "--color-slider-thumb-border",
           "--chart-grid"
         ]
       },
-      "raw/rgba-255-255-255-0-10-": {
+      "raw/rgba-255-69-58-0-16-": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "rgba(255, 255, 255, 0.10)"
+          "dark": "rgba(255, 69, 58, 0.16)"
         },
         "usedBy": [
-          "--color-border"
+          "--color-negative-soft"
         ]
       },
-      "raw/rgba-255-255-255-0-18-": {
+      "raw/rgba-255-69-58-0-40-": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "rgba(255, 255, 255, 0.18)"
+          "dark": "rgba(255, 69, 58, 0.40)"
         },
         "usedBy": [
-          "--color-border-strong"
+          "--color-negative-border"
         ]
       },
-      "raw/rgba-61-190-106-0-16-": {
+      "raw/rgba-9-9-11-0-48-": {
         "type": "COLOR",
         "valuesByMode": {
-          "dark": "rgba(61, 190, 106, 0.16)"
-        },
-        "usedBy": [
-          "--color-positive-soft"
-        ]
-      },
-      "raw/rgba-61-190-106-0-34-": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "dark": "rgba(61, 190, 106, 0.34)"
-        },
-        "usedBy": [
-          "--color-positive-border"
-        ]
-      },
-      "raw/rgba-9-12-10-0-48-": {
-        "type": "COLOR",
-        "valuesByMode": {
-          "light": "rgba(9, 12, 10, 0.48)"
+          "light": "rgba(9, 9, 11, 0.48)"
         },
         "usedBy": [
           "--color-overlay"
@@ -2267,6 +1795,18 @@
         "type": "ALIAS",
         "resolvesTo": "color-category-review"
       },
+      "category-leasing": {
+        "type": "ALIAS",
+        "resolvesTo": "color-category-leasing"
+      },
+      "category-uncategorized": {
+        "type": "ALIAS",
+        "resolvesTo": "color-category-uncategorized"
+      },
+      "category-other": {
+        "type": "ALIAS",
+        "resolvesTo": "color-category-other"
+      },
       "category-neutral": {
         "type": "ALIAS",
         "resolvesTo": "chart-category-neutral"
@@ -2280,23 +1820,23 @@
           "lineToken": "type-display-line",
           "weightToken": "weight-semibold",
           "size": "56px",
-          "line": "1.07",
+          "line": "60px",
           "weight": "600",
           "mobileSize": "44px",
           "kind": "literal",
-          "note": "Mobile override ≤767px. Specimens often pair with bold (700) and negative tracking in CSS."
+          "note": "Tracking: --tracking-tight-4 (−0.04em). Mobile ≤767px → 44 / 47."
         },
         {
           "role": "Page title",
           "sizeToken": "type-page-title-size",
           "lineToken": "type-page-title-line",
           "weightToken": "weight-semibold",
-          "size": "36px",
-          "line": "1.2",
+          "size": "32px",
+          "line": "38px",
           "weight": "600",
-          "mobileSize": "32px",
+          "mobileSize": "28px",
           "kind": "literal",
-          "note": "Mobile override ≤767px."
+          "note": "Tracking: --tracking-tight-3. Was 36px in V1."
         },
         {
           "role": "Section title",
@@ -2304,11 +1844,10 @@
           "lineToken": "type-section-title-line",
           "weightToken": "weight-semibold",
           "size": "24px",
-          "line": "1.25",
+          "line": "30px",
           "weight": "600",
-          "mobileSize": "22px",
           "kind": "literal",
-          "note": "Mobile override ≤767px."
+          "note": "Tracking: --tracking-tight-2. No mobile size override."
         },
         {
           "role": "Card title",
@@ -2316,9 +1855,10 @@
           "lineToken": "type-card-title-line",
           "weightToken": "weight-semibold",
           "size": "18px",
-          "line": "1.35",
+          "line": "24px",
           "weight": "600",
-          "kind": "literal"
+          "kind": "literal",
+          "note": "Tracking: --tracking-tight-1."
         },
         {
           "role": "Body",
@@ -2326,10 +1866,10 @@
           "lineToken": "type-body-line",
           "weightToken": "weight-regular",
           "size": "16px",
-          "line": "1.5",
+          "line": "24px",
           "weight": "400",
           "kind": "literal",
-          "note": "Same size/line as Control (16px / 1.5)."
+          "note": "Tracking: --tracking-normal. Same size/line as Control."
         },
         {
           "role": "Control",
@@ -2337,11 +1877,10 @@
           "lineToken": "type-control-line",
           "weightToken": "type-control-weight",
           "size": "16px",
-          "line": "1.5",
+          "line": "24px",
           "weight": "500",
-          "mobileSize": "15px",
           "kind": "literal",
-          "note": "Same size/line as Body; weight medium. Mobile size 15px (not on a named step). Button aliases this."
+          "note": "Body Medium — absorbs former 15px mobile control override."
         },
         {
           "role": "Small",
@@ -2349,20 +1888,22 @@
           "lineToken": "type-small-line",
           "weightToken": "weight-regular",
           "size": "14px",
-          "line": "1.45",
+          "line": "20px",
           "weight": "400",
-          "kind": "literal"
+          "kind": "literal",
+          "note": "Absorbs Compact (13px) from V1."
         },
         {
           "role": "Compact",
           "sizeToken": "type-compact-size",
           "lineToken": "type-compact-line",
           "weightToken": "weight-regular",
-          "size": "13px",
-          "line": "1.4",
+          "size": "14px",
+          "line": "20px",
           "weight": "400",
-          "kind": "literal",
-          "note": "Only non-integer gap between 12 and 14 on the scale."
+          "kind": "alias",
+          "aliasesTo": "--type-small-*",
+          "note": "Absorbed into Small Regular (Typography V2)."
         },
         {
           "role": "Label",
@@ -2370,7 +1911,7 @@
           "lineToken": "type-label-line",
           "weightToken": "weight-regular",
           "size": "12px",
-          "line": "1.35",
+          "line": "16px",
           "weight": "400",
           "kind": "literal",
           "note": "Caption and table-header alias this size/line."
@@ -2381,12 +1922,22 @@
           "lineToken": "type-kpi-line",
           "weightToken": "type-kpi-weight",
           "size": "36px",
-          "line": "1.2",
+          "line": "40px",
           "weight": "600",
           "mobileSize": "32px",
-          "kind": "alias",
-          "aliasesTo": "--type-page-title-* + --weight-semibold",
-          "note": "Pure alias of page title size/line + semibold. Used on dashboard operating metrics."
+          "kind": "literal",
+          "note": "Financial Large — distinct from page title. Tracking: --tracking-tight-3."
+        },
+        {
+          "role": "Financial small",
+          "sizeToken": "type-financial-small-size",
+          "lineToken": "type-financial-small-line",
+          "weightToken": "weight-semibold",
+          "size": "24px",
+          "line": "28px",
+          "weight": "600",
+          "kind": "literal",
+          "note": "Tracking: --tracking-tight-2. Secondary financial emphasis."
         },
         {
           "role": "Button",
@@ -2394,12 +1945,11 @@
           "lineToken": "type-button-line",
           "weightToken": "type-button-weight",
           "size": "16px",
-          "line": "1.5",
+          "line": "24px",
           "weight": "500",
-          "mobileSize": "15px",
           "kind": "alias",
           "aliasesTo": "--type-control-*",
-          "note": "Aliases control size/line/weight. Also exposed as --font-button / --font-button-strong."
+          "note": "Aliases control size/line/weight."
         },
         {
           "role": "Caption",
@@ -2407,11 +1957,10 @@
           "lineToken": "type-caption-line",
           "weightToken": "weight-regular",
           "size": "12px",
-          "line": "1.35",
+          "line": "16px",
           "weight": "400",
           "kind": "alias",
-          "aliasesTo": "--type-label-*",
-          "note": "Alias of label. Sparse usage (e.g. property workspace caption)."
+          "aliasesTo": "--type-label-*"
         },
         {
           "role": "Table header",
@@ -2419,11 +1968,11 @@
           "lineToken": "type-table-header-line",
           "weightToken": "weight-medium",
           "size": "12px",
-          "line": "1.35",
+          "line": "16px",
           "weight": "500",
           "kind": "alias",
           "aliasesTo": "--type-label-*",
-          "note": "Alias of label size/line; globals.css pairs with medium weight + 0.5px tracking."
+          "note": "Alias of label size/line; medium weight."
         }
       ],
       "tokens": {
@@ -2431,6 +1980,35 @@
           "type": "STRING",
           "group": "family",
           "value": "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+        },
+        "tracking-tight-4": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "-0.04em",
+          "note": "Display tracking."
+        },
+        "tracking-tight-3": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "-0.03em",
+          "note": "Page title / KPI tracking."
+        },
+        "tracking-tight-2": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "-0.02em",
+          "note": "Section / financial-small tracking."
+        },
+        "tracking-tight-1": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "-0.01em",
+          "note": "Card title tracking."
+        },
+        "tracking-normal": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "0em"
         },
         "type-display-size": {
           "type": "FLOAT",
@@ -2441,14 +2019,13 @@
         "type-page-title-size": {
           "type": "FLOAT",
           "group": "size",
-          "value": "36px",
-          "mobileValue": "32px"
+          "value": "32px",
+          "mobileValue": "28px"
         },
         "type-section-title-size": {
           "type": "FLOAT",
           "group": "size",
-          "value": "24px",
-          "mobileValue": "22px"
+          "value": "24px"
         },
         "type-card-title-size": {
           "type": "FLOAT",
@@ -2459,14 +2036,13 @@
           "type": "FLOAT",
           "group": "size",
           "value": "16px",
-          "note": "Matches --type-control-size on desktop."
+          "note": "Matches --type-control-size."
         },
         "type-control-size": {
           "type": "FLOAT",
           "group": "size",
           "value": "16px",
-          "mobileValue": "15px",
-          "note": "15px is only used here — not a named scale step."
+          "note": "No separate mobile 15px step in V2."
         },
         "type-small-size": {
           "type": "FLOAT",
@@ -2476,59 +2052,139 @@
         "type-compact-size": {
           "type": "FLOAT",
           "group": "size",
-          "value": "13px"
+          "value": "var(--type-small-size)",
+          "resolvesTo": "14px",
+          "note": "Absorbed into small."
         },
         "type-label-size": {
           "type": "FLOAT",
           "group": "size",
           "value": "12px"
         },
+        "type-kpi-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "36px",
+          "mobileValue": "32px"
+        },
+        "type-financial-small-size": {
+          "type": "FLOAT",
+          "group": "size",
+          "value": "24px"
+        },
         "type-display-line": {
           "type": "FLOAT",
           "group": "line",
-          "value": "1.07"
+          "value": "60px",
+          "mobileValue": "47px"
         },
         "type-page-title-line": {
           "type": "FLOAT",
           "group": "line",
-          "value": "1.2"
+          "value": "38px",
+          "mobileValue": "33px"
         },
         "type-section-title-line": {
           "type": "FLOAT",
           "group": "line",
-          "value": "1.25"
+          "value": "30px"
         },
         "type-card-title-line": {
           "type": "FLOAT",
           "group": "line",
-          "value": "1.35",
-          "note": "Same unitless value as label line."
+          "value": "24px"
         },
         "type-body-line": {
           "type": "FLOAT",
           "group": "line",
-          "value": "1.5",
+          "value": "24px",
           "note": "Matches control line."
         },
         "type-control-line": {
           "type": "FLOAT",
           "group": "line",
-          "value": "1.5"
+          "value": "24px"
         },
         "type-small-line": {
           "type": "FLOAT",
           "group": "line",
-          "value": "1.45"
+          "value": "20px"
         },
         "type-compact-line": {
           "type": "FLOAT",
           "group": "line",
-          "value": "1.4"
+          "value": "var(--type-small-line)",
+          "resolvesTo": "20px"
         },
         "type-label-line": {
           "type": "FLOAT",
           "group": "line",
-          "value": "1.35"
+          "value": "16px"
+        },
+        "type-kpi-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "40px",
+          "mobileValue": "36px"
+        },
+        "type-financial-small-line": {
+          "type": "FLOAT",
+          "group": "line",
+          "value": "28px"
+        },
+        "type-display-tracking": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "var(--tracking-tight-4)",
+          "resolvesTo": "-0.04em"
+        },
+        "type-page-title-tracking": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "var(--tracking-tight-3)",
+          "resolvesTo": "-0.03em"
+        },
+        "type-section-title-tracking": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "var(--tracking-tight-2)",
+          "resolvesTo": "-0.02em"
+        },
+        "type-card-title-tracking": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "var(--tracking-tight-1)",
+          "resolvesTo": "-0.01em"
+        },
+        "type-body-tracking": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "var(--tracking-normal)",
+          "resolvesTo": "0em"
+        },
+        "type-small-tracking": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "var(--tracking-normal)",
+          "resolvesTo": "0em"
+        },
+        "type-label-tracking": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "var(--tracking-normal)",
+          "resolvesTo": "0em"
+        },
+        "type-kpi-tracking": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "var(--tracking-tight-3)",
+          "resolvesTo": "-0.03em"
+        },
+        "type-financial-small-tracking": {
+          "type": "FLOAT",
+          "group": "tracking",
+          "value": "var(--tracking-tight-2)",
+          "resolvesTo": "-0.02em"
         },
         "weight-regular": {
           "type": "FLOAT",
@@ -2579,62 +2235,50 @@
           "type": "STRING",
           "group": "composite",
           "value": "var(--type-button-weight) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
-          "resolvesTo": "500 16px/1.5 Inter…"
+          "resolvesTo": "500 16px/24px Inter…"
         },
         "font-button-strong": {
           "type": "STRING",
           "group": "composite",
           "value": "var(--type-control-weight-strong) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
-          "resolvesTo": "600 16px/1.5 Inter…"
+          "resolvesTo": "600 16px/24px Inter…"
         },
         "font-body": {
           "type": "STRING",
           "group": "composite",
           "value": "var(--weight-regular) var(--type-body-size)/var(--type-body-line) var(--font-family-primary)",
-          "resolvesTo": "400 16px/1.5 Inter…"
+          "resolvesTo": "400 16px/24px Inter…"
         },
         "font-small": {
           "type": "STRING",
           "group": "composite",
           "value": "var(--weight-regular) var(--type-small-size)/var(--type-small-line) var(--font-family-primary)",
-          "resolvesTo": "400 14px/1.45 Inter…"
+          "resolvesTo": "400 14px/20px Inter…"
         },
         "font-label": {
           "type": "STRING",
           "group": "composite",
           "value": "var(--weight-regular) var(--type-label-size)/var(--type-label-line) var(--font-family-primary)",
-          "resolvesTo": "400 12px/1.35 Inter…"
+          "resolvesTo": "400 12px/16px Inter…"
         },
         "font-compact": {
           "type": "STRING",
           "group": "composite",
           "value": "var(--weight-regular) var(--type-compact-size)/var(--type-compact-line) var(--font-family-primary)",
-          "resolvesTo": "400 13px/1.4 Inter…",
-          "note": "Defined but rarely referenced vs raw --type-compact-* properties."
-        },
-        "type-kpi-size": {
-          "type": "FLOAT",
-          "group": "alias",
-          "value": "var(--type-page-title-size)",
-          "resolvesTo": "36px (32px mobile)"
-        },
-        "type-kpi-line": {
-          "type": "FLOAT",
-          "group": "alias",
-          "value": "var(--type-page-title-line)",
-          "resolvesTo": "1.2"
+          "resolvesTo": "400 14px/20px Inter…",
+          "note": "Resolves to Small Regular."
         },
         "type-button-size": {
           "type": "FLOAT",
           "group": "alias",
           "value": "var(--type-control-size)",
-          "resolvesTo": "16px (15px mobile)"
+          "resolvesTo": "16px"
         },
         "type-button-line": {
           "type": "FLOAT",
           "group": "alias",
           "value": "var(--type-control-line)",
-          "resolvesTo": "1.5"
+          "resolvesTo": "24px"
         },
         "type-caption-size": {
           "type": "FLOAT",
@@ -2646,7 +2290,7 @@
           "type": "FLOAT",
           "group": "alias",
           "value": "var(--type-label-line)",
-          "resolvesTo": "1.35"
+          "resolvesTo": "16px"
         },
         "type-table-header-size": {
           "type": "FLOAT",
@@ -2658,76 +2302,36 @@
           "type": "FLOAT",
           "group": "alias",
           "value": "var(--type-label-line)",
-          "resolvesTo": "1.35"
+          "resolvesTo": "16px"
         }
       },
       "letterSpacing": {
-        "tokenized": false,
+        "tokenized": true,
         "usage": [
-          {
-            "value": "0",
-            "count": 10,
-            "roleHint": "Explicit reset on buttons, titles, labels"
-          },
-          {
-            "value": "0.08em",
-            "count": 6,
-            "roleHint": "Uppercase kickers / section labels"
-          },
-          {
-            "value": "-0.035em",
-            "count": 4,
-            "roleHint": "Page titles / large values"
-          },
-          {
-            "value": "-0.025em",
-            "count": 4,
-            "roleHint": "Section titles"
-          },
-          {
-            "value": "-0.03em",
-            "count": 5,
-            "roleHint": "Landing / transaction heroes"
-          },
-          {
-            "value": "-0.02em",
-            "count": 3,
-            "roleHint": "Shell / expense labels"
-          },
-          {
-            "value": "-0.045em",
-            "count": 1,
-            "roleHint": "Display KPI (.pulse-earned-value)"
-          },
           {
             "value": "-0.04em",
             "count": 1,
-            "roleHint": "Dashboard operating large value"
+            "roleHint": "--tracking-tight-4 · Display"
           },
           {
-            "value": "0.04em",
+            "value": "-0.03em",
             "count": 2,
-            "roleHint": "Uppercase landing / upcoming date"
+            "roleHint": "--tracking-tight-3 · Page title / KPI"
           },
           {
-            "value": "0.12em",
-            "count": 1,
-            "roleHint": "Utilities property eyebrow"
-          },
-          {
-            "value": "0.5px",
+            "value": "-0.02em",
             "count": 2,
-            "roleHint": "globals.css table header tracking (px, not em)"
+            "roleHint": "--tracking-tight-2 · Section / financial-small"
           },
           {
-            "value": "0.45px",
+            "value": "-0.01em",
             "count": 1,
-            "roleHint": "workspace-common mobile override"
+            "roleHint": "--tracking-tight-1 · Card title"
           },
           {
-            "value": "-0.015em / -0.012em / -0.01em",
+            "value": "0em",
             "count": 4,
-            "roleHint": "One-off title tightening"
+            "roleHint": "--tracking-normal · Body / Small / Label / Control"
           }
         ]
       },
@@ -2761,20 +2365,6 @@
           ]
         },
         {
-          "value": "12px",
-          "count": 1,
-          "examples": [
-            "raw 12px still appears beside --type-label-size"
-          ]
-        },
-        {
-          "value": "15px",
-          "count": 2,
-          "examples": [
-            "app-foundations mobile nav !important (also the control mobile token)"
-          ]
-        },
-        {
           "value": "17px",
           "count": 3,
           "examples": [
@@ -2797,90 +2387,90 @@
           "examples": [
             ".workspace-modal-head h2"
           ]
-        },
-        {
-          "value": "28px",
-          "count": 1,
-          "examples": [
-            ".workspace-modal-close"
-          ]
         }
       ],
       "findings": [
         {
-          "severity": "warning",
-          "title": "No letter-spacing tokens",
-          "detail": "Tracking is entirely ad-hoc in component CSS (0, ±0.01–0.045em, 0.04–0.12em, plus 0.5px / 0.45px). Nothing in design-tokens.css defines tracking for display, title, or kicker roles."
-        },
-        {
-          "severity": "warning",
-          "title": "Redundant size aliases",
-          "detail": "--type-kpi-* aliases page title; --type-button-* aliases control; --type-caption-* and --type-table-header-* alias label. Useful as roles, but they do not add distinct measures — easy to mistake for a longer scale in Figma."
-        },
-        {
-          "severity": "warning",
-          "title": "Body and control share 16 / 1.5",
-          "detail": "--type-body-size/line and --type-control-size/line are identical on desktop (16px / 1.5). Control alone drops to 15px on mobile, so buttons diverge from body without a named 15px step."
+          "severity": "info",
+          "title": "Typography V2 is production Current",
+          "detail": "Page title 32/38, absolute px line-heights, tracking tokens, Compact → Small, and Financial Small are live in app/design-tokens.css. V1 scale is archived."
         },
         {
           "severity": "info",
-          "title": "Compact 13px is the only half-step",
-          "detail": "Scale sizes: 56, 36, 24, 18, 16, 14, 13, 12 (+ mobile 44, 32, 22, 15). Compact sits between small and label; several surfaces skip it and hardcode 11px / 10px instead."
+          "title": "Tracking tokens exist",
+          "detail": "--tracking-tight-4…1 and --tracking-normal are defined; role-level --type-*-tracking aliases them. Product CSS may still have residual ad-hoc tracking until call sites migrate fully."
+        },
+        {
+          "severity": "info",
+          "title": "Compact aliases Small",
+          "detail": "--type-compact-* resolves to --type-small-*. Prefer Small Regular in new work."
+        },
+        {
+          "severity": "info",
+          "title": "KPI is distinct from page title",
+          "detail": "KPI (Financial Large) is 36/40 with its own tokens — no longer an alias of page title (32/38)."
         },
         {
           "severity": "info",
           "title": "Hardcoded sizes outside the scale",
-          "detail": "Product CSS still uses 10, 11, 11.5, 15, 17, 20, 26, 28px. Closest tokens would be label (12), compact (13), small (14), control mobile (15), card (18), section (24) — none match 10/11/17/20/26."
+          "detail": "Product CSS may still use 10, 11, 11.5, 17, 20, 26px. Closest tokens: label (12), small (14), card (18), section (24), page (32)."
         },
         {
           "severity": "info",
-          "title": "Line-height often bypassed",
-          "detail": "Many components set raw line-height (1, 1.1, 1.15, 1.2, 1.4, or px like 14/18/20/26) instead of the matching --type-*-line token, even when font-size uses a token."
-        },
-        {
-          "severity": "info",
-          "title": "Composite --font-* coverage is uneven",
-          "detail": "--font-button / --font-button-strong are widely used; --font-body / --font-small / --font-label appear mainly in ledger; --font-compact is barely referenced. Display, page title, section, card, and KPI have no composite shorthand."
-        },
-        {
-          "severity": "info",
-          "title": "Weight tokens exist; roles hardcode pairings",
-          "detail": "Four weights (400–700) are tokenized. Named roles do not own a default weight in CSS variables except control/button/KPI. Specimens assume semibold for titles, but call sites mix medium / semibold / bold freely."
+          "title": "Alias roles remain",
+          "detail": "Button → Control; Caption / Table header → Label; Compact → Small. Useful as roles, not extra measures."
         }
       ]
     },
     "Radius": {
+      "radius-none": {
+        "type": "FLOAT",
+        "value": "0"
+      },
       "radius-bar": {
         "type": "FLOAT",
-        "value": "4px"
+        "value": "4px",
+        "note": "sm — charts / checkboxes"
       },
       "radius-control-compact": {
         "type": "FLOAT",
-        "value": "8px"
+        "value": "8px",
+        "note": "md — inputs"
       },
       "radius-control": {
         "type": "FLOAT",
-        "value": "12px"
+        "value": "12px",
+        "note": "lg — cards / dropdowns"
       },
       "radius-module": {
         "type": "FLOAT",
-        "value": "16px"
+        "value": "12px",
+        "note": "→ lg"
       },
       "radius-navigation": {
         "type": "FLOAT",
-        "value": "18px"
+        "value": "12px",
+        "note": "consolidated to lg"
       },
       "radius-card": {
         "type": "FLOAT",
-        "value": "20px"
+        "value": "12px",
+        "note": "→ lg"
       },
       "radius-shell": {
         "type": "FLOAT",
-        "value": "22px"
+        "value": "12px",
+        "note": "consolidated to lg"
+      },
+      "radius-popover": {
+        "type": "FLOAT",
+        "value": "16px",
+        "note": "xl — popovers"
       },
       "radius-large": {
         "type": "FLOAT",
-        "value": "24px"
+        "value": "24px",
+        "note": "2xl — modals"
       },
       "radius-sheet": {
         "type": "FLOAT",
@@ -2906,16 +2496,28 @@
         "type": "FLOAT",
         "value": "1px"
       },
+      "focus-outline-width": {
+        "type": "FLOAT",
+        "value": "2px"
+      },
+      "focus-outline-offset": {
+        "type": "FLOAT",
+        "value": "2px"
+      },
       "color-border": {
         "type": "COLOR",
-        "value": "rgba(18, 22, 20, 0.10) / rgba(255, 255, 255, 0.10)"
+        "value": "#E4E4E7 / #27272A"
       },
       "color-border-strong": {
         "type": "COLOR",
-        "value": "rgba(18, 22, 20, 0.18) / rgba(255, 255, 255, 0.18)"
+        "value": "#D4D4D8 / #3F3F46"
       }
     },
     "Space": {
+      "space-0": {
+        "type": "FLOAT",
+        "value": "2px"
+      },
       "space-1": {
         "type": "FLOAT",
         "value": "4px"
@@ -2947,74 +2549,113 @@
       "space-10": {
         "type": "FLOAT",
         "value": "40px"
+      },
+      "space-12": {
+        "type": "FLOAT",
+        "value": "48px"
+      },
+      "space-16": {
+        "type": "FLOAT",
+        "value": "64px"
+      },
+      "space-20": {
+        "type": "FLOAT",
+        "value": "80px"
+      },
+      "space-page-desktop": {
+        "type": "FLOAT",
+        "value": "var(--space-8)"
+      },
+      "space-page-mobile": {
+        "type": "FLOAT",
+        "value": "var(--space-4)"
       }
     },
     "Shadow": {
-      "shadow-card": {
+      "shadow-none": {
         "type": "STRING",
         "valuesByMode": {
           "light": "none",
-          "dark": "0 2px 14px rgba(0, 0, 0, 0.45)"
+          "dark": "none"
         },
-        "note": "Desktop light adds soft shadow ≥768px."
+        "note": "Default for cards."
+      },
+      "shadow-sm": {
+        "type": "STRING",
+        "valuesByMode": {
+          "light": "0 1px 3px rgba(0, 0, 0, 0.10)",
+          "dark": "0 1px 3px rgba(0, 0, 0, 0.30)"
+        }
+      },
+      "shadow-md": {
+        "type": "STRING",
+        "valuesByMode": {
+          "light": "0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04)",
+          "dark": "0 4px 16px rgba(0, 0, 0, 0.35), 0 1px 4px rgba(0, 0, 0, 0.20)"
+        }
+      },
+      "shadow-lg": {
+        "type": "STRING",
+        "valuesByMode": {
+          "light": "0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06)",
+          "dark": "0 16px 48px rgba(0, 0, 0, 0.50), 0 4px 12px rgba(0, 0, 0, 0.25)"
+        }
+      },
+      "shadow-card": {
+        "type": "STRING",
+        "valuesByMode": {
+          "light": "var(--shadow-none)",
+          "dark": "var(--shadow-none)"
+        },
+        "note": "Maps to none."
       },
       "shadow-card-hover": {
         "type": "STRING",
         "valuesByMode": {
-          "light": "none",
-          "dark": "0 10px 28px rgba(0, 0, 0, 0.55)"
+          "light": "var(--shadow-none)",
+          "dark": "var(--shadow-none)"
         }
       },
       "shadow-overlay": {
         "type": "STRING",
         "valuesByMode": {
-          "light": "0 16px 40px rgba(18, 22, 20, 0.12), 0 2px 8px rgba(18, 22, 20, 0.06)",
-          "dark": "0 18px 48px rgba(0, 0, 0, 0.72), 0 4px 12px rgba(0, 0, 0, 0.5)"
+          "light": "var(--shadow-lg)",
+          "dark": "var(--shadow-lg)"
         }
       },
       "shadow-popover": {
         "type": "STRING",
         "valuesByMode": {
-          "light": "0 12px 32px rgba(18, 22, 20, 0.10), 0 2px 8px rgba(18, 22, 20, 0.05)",
-          "dark": "0 14px 36px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45)"
+          "light": "var(--shadow-md)",
+          "dark": "var(--shadow-md)"
         }
       },
       "shadow-toast": {
         "type": "STRING",
         "valuesByMode": {
-          "light": "0 14px 38px rgba(0, 0, 0, 0.16)",
-          "dark": "0 14px 38px rgba(0, 0, 0, 0.6)"
+          "light": "var(--shadow-lg)",
+          "dark": "var(--shadow-lg)"
         }
       },
       "shadow-slider": {
         "type": "STRING",
         "valuesByMode": {
-          "light": "0 2px 7px rgba(0, 0, 0, 0.22)",
-          "dark": "0 2px 8px rgba(0, 0, 0, 0.5)"
+          "light": "var(--shadow-sm)",
+          "dark": "var(--shadow-sm)"
         }
       }
     }
   },
   "findings": [
     {
-      "severity": "warning",
-      "title": "No named primitive color scale",
-      "detail": "app/design-tokens.css inlines hex/rgba into semantic tokens. There is no gray-100 / brand-500 layer to remap in Figma yet — export treats literals as extracted primitives."
+      "severity": "info",
+      "title": "Color V2 is production Current",
+      "detail": "Neutral brand, white page, shared category family (including leasing / uncategorized / other), and status hues are live in app/design-tokens.css. Purple-brand V1 is archived."
     },
     {
-      "severity": "warning",
-      "title": "Desktop light page color diverges",
-      "detail": "--color-page is #f4f3f7 by default, but ≥768px :root:not([data-theme=\"dark\"]) sets #f4f4f4. Light panels and mobile keep the lavender-gray page tint."
-    },
-    {
-      "severity": "warning",
-      "title": "Missing dark overrides",
-      "detail": "--color-brand-fill, --color-unread, --color-media, and --color-on-negative have no [data-theme=\"dark\"] literals, so they keep the light values."
-    },
-    {
-      "severity": "warning",
-      "title": "Near-duplicate category hues",
-      "detail": "Maintenance / management / utilities appear as both --color-category-* and --chart-series-* / --chart-expense-* with slightly different hex values (e.g. #e27613 vs #e07a12 vs #d97706)."
+      "severity": "info",
+      "title": "Named primitives live beside semantics",
+      "detail": "UI Lab foundations/v2/system.ts holds NEUTRAL / STATUS / CATEGORY primitives that resolveSemantic uses. Production CSS still inlines hex into --color-* (no --neutral-100 CSS vars yet)."
     },
     {
       "severity": "info",
@@ -3023,28 +2664,18 @@
     },
     {
       "severity": "info",
+      "title": "Category family is unified",
+      "detail": "--color-category-* and --chart-series-* / --chart-expense-* share the same V2 hues (no near-duplicate hex drift from V1)."
+    },
+    {
+      "severity": "info",
       "title": "Hardcoded overlays outside tokens",
-      "detail": "Modal/sheet backdrops still use raw rgba(0,0,0,.45–.52) in app-foundations.css and workspace-common.css instead of --color-overlay."
-    },
-    {
-      "severity": "info",
-      "title": "Hardcoded slider thumb in Improve",
-      "detail": "property-workspace-foundations.css sets dark range thumbs to #f5f5f5 instead of --color-slider-thumb."
-    },
-    {
-      "severity": "info",
-      "title": "One-off type and radius sizes",
-      "detail": "Typography audit lives in the UI Lab Typography section (hardcoded 10–28px sizes, missing tracking tokens, redundant aliases). Radius still has one-offs (3px, 6px, 15px, 28px)."
+      "detail": "Modal/sheet backdrops may still use raw rgba in app CSS instead of --color-overlay — absorb when touching those surfaces."
     },
     {
       "severity": "info",
       "title": "Vacant badge semantics differ by surface",
       "detail": "Portfolio vacant uses negative; unit-page vacant uses warning. Documented in the Status badges lab section."
-    },
-    {
-      "severity": "info",
-      "title": "Theme-color meta not tokenized",
-      "detail": "app/layout.tsx viewport themeColor uses #ffffff / #000000, not --color-page / --color-surface."
     }
   ]
 }

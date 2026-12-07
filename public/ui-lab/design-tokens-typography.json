@@ -1,12 +1,11 @@
 {
-  "$name": "AM Properties Typography (existing)",
-  "$description": "Existing typography only — for review and simplification before importing Figma text styles. Production CSS is unchanged.",
+  "$name": "AM Properties Typography (Current · production V2)",
+  "$description": "Production Typography V2 — page 32/38, tracking tokens, Compact→Small, Financial Small. UI Lab sync only; productionChanged false for this catalog PR.",
   "$instructions": [
-    "1. Review semanticRoles as candidate text styles; collapse aliases (KPI, Button, Caption, Table header) if desired.",
-    "2. Decide whether Compact (13px) and Control mobile (15px) stay as named steps.",
-    "3. Add letter-spacing tokens — none exist today; see letterSpacing.usage for ad-hoc values.",
-    "4. Absorb or drop hardcodedSizes before cutting over the product.",
-    "5. Do not treat this file as a finalized Figma import until the scale is simplified."
+    "1. Import semanticRoles as Figma text styles (Inter).",
+    "2. Map letterSpacing.usage / --tracking-* into Figma tracking.",
+    "3. Prefer Small over Compact; Button aliases Control.",
+    "4. V1 scale is under /ui-lab/design-tokens-archive-typography-v1.json."
   ],
   "meta": {
     "source": "app/design-tokens.css",
@@ -15,7 +14,7 @@
       "components/"
     ],
     "productionChanged": false,
-    "letterSpacingTokenized": false,
+    "letterSpacingTokenized": true,
     "fontFamilyPrimary": "Inter",
     "mobileBreakpoint": "max-width: 767px"
   },
@@ -33,13 +32,12 @@
     },
     "type-page-title-size": {
       "$type": "number",
-      "$value": "36px",
-      "mobileValue": "32px"
+      "$value": "32px",
+      "mobileValue": "28px"
     },
     "type-section-title-size": {
       "$type": "number",
-      "$value": "24px",
-      "mobileValue": "22px"
+      "$value": "24px"
     },
     "type-card-title-size": {
       "$type": "number",
@@ -48,13 +46,12 @@
     "type-body-size": {
       "$type": "number",
       "$value": "16px",
-      "$description": "Matches --type-control-size on desktop."
+      "$description": "Matches --type-control-size."
     },
     "type-control-size": {
       "$type": "number",
       "$value": "16px",
-      "mobileValue": "15px",
-      "$description": "15px is only used here — not a named scale step."
+      "$description": "No separate mobile 15px step in V2."
     },
     "type-small-size": {
       "$type": "number",
@@ -62,51 +59,73 @@
     },
     "type-compact-size": {
       "$type": "number",
-      "$value": "13px"
+      "$value": "var(--type-small-size)",
+      "resolvesTo": "14px",
+      "$description": "Absorbed into small."
     },
     "type-label-size": {
       "$type": "number",
       "$value": "12px"
+    },
+    "type-kpi-size": {
+      "$type": "number",
+      "$value": "36px",
+      "mobileValue": "32px"
+    },
+    "type-financial-small-size": {
+      "$type": "number",
+      "$value": "24px"
     }
   },
   "lineHeights": {
     "type-display-line": {
       "$type": "number",
-      "$value": "1.07"
+      "$value": "60px",
+      "mobileValue": "47px"
     },
     "type-page-title-line": {
       "$type": "number",
-      "$value": "1.2"
+      "$value": "38px",
+      "mobileValue": "33px"
     },
     "type-section-title-line": {
       "$type": "number",
-      "$value": "1.25"
+      "$value": "30px"
     },
     "type-card-title-line": {
       "$type": "number",
-      "$value": "1.35",
-      "$description": "Same unitless value as label line."
+      "$value": "24px"
     },
     "type-body-line": {
       "$type": "number",
-      "$value": "1.5",
+      "$value": "24px",
       "$description": "Matches control line."
     },
     "type-control-line": {
       "$type": "number",
-      "$value": "1.5"
+      "$value": "24px"
     },
     "type-small-line": {
       "$type": "number",
-      "$value": "1.45"
+      "$value": "20px"
     },
     "type-compact-line": {
       "$type": "number",
-      "$value": "1.4"
+      "$value": "var(--type-small-line)",
+      "resolvesTo": "20px"
     },
     "type-label-line": {
       "$type": "number",
-      "$value": "1.35"
+      "$value": "16px"
+    },
+    "type-kpi-line": {
+      "$type": "number",
+      "$value": "40px",
+      "mobileValue": "36px"
+    },
+    "type-financial-small-line": {
+      "$type": "number",
+      "$value": "28px"
     }
   },
   "weights": {
@@ -152,55 +171,45 @@
     "font-button": {
       "$type": "string",
       "$value": "var(--type-button-weight) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
-      "resolvesTo": "500 16px/1.5 Inter…"
+      "resolvesTo": "500 16px/24px Inter…"
     },
     "font-button-strong": {
       "$type": "string",
       "$value": "var(--type-control-weight-strong) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
-      "resolvesTo": "600 16px/1.5 Inter…"
+      "resolvesTo": "600 16px/24px Inter…"
     },
     "font-body": {
       "$type": "string",
       "$value": "var(--weight-regular) var(--type-body-size)/var(--type-body-line) var(--font-family-primary)",
-      "resolvesTo": "400 16px/1.5 Inter…"
+      "resolvesTo": "400 16px/24px Inter…"
     },
     "font-small": {
       "$type": "string",
       "$value": "var(--weight-regular) var(--type-small-size)/var(--type-small-line) var(--font-family-primary)",
-      "resolvesTo": "400 14px/1.45 Inter…"
+      "resolvesTo": "400 14px/20px Inter…"
     },
     "font-label": {
       "$type": "string",
       "$value": "var(--weight-regular) var(--type-label-size)/var(--type-label-line) var(--font-family-primary)",
-      "resolvesTo": "400 12px/1.35 Inter…"
+      "resolvesTo": "400 12px/16px Inter…"
     },
     "font-compact": {
       "$type": "string",
       "$value": "var(--weight-regular) var(--type-compact-size)/var(--type-compact-line) var(--font-family-primary)",
-      "resolvesTo": "400 13px/1.4 Inter…",
-      "$description": "Defined but rarely referenced vs raw --type-compact-* properties."
+      "resolvesTo": "400 14px/20px Inter…",
+      "$description": "Resolves to Small Regular."
     }
   },
   "aliases": {
-    "type-kpi-size": {
-      "$type": "number",
-      "$value": "var(--type-page-title-size)",
-      "resolvesTo": "36px (32px mobile)"
-    },
-    "type-kpi-line": {
-      "$type": "number",
-      "$value": "var(--type-page-title-line)",
-      "resolvesTo": "1.2"
-    },
     "type-button-size": {
       "$type": "number",
       "$value": "var(--type-control-size)",
-      "resolvesTo": "16px (15px mobile)"
+      "resolvesTo": "16px"
     },
     "type-button-line": {
       "$type": "number",
       "$value": "var(--type-control-line)",
-      "resolvesTo": "1.5"
+      "resolvesTo": "24px"
     },
     "type-caption-size": {
       "$type": "number",
@@ -210,7 +219,7 @@
     "type-caption-line": {
       "$type": "number",
       "$value": "var(--type-label-line)",
-      "resolvesTo": "1.35"
+      "resolvesTo": "16px"
     },
     "type-table-header-size": {
       "$type": "number",
@@ -220,7 +229,7 @@
     "type-table-header-line": {
       "$type": "number",
       "$value": "var(--type-label-line)",
-      "resolvesTo": "1.35"
+      "resolvesTo": "16px"
     }
   },
   "semanticRoles": [
@@ -230,7 +239,7 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "56px",
-        "lineHeight": "1.07",
+        "lineHeight": "60px",
         "fontWeight": 600,
         "letterSpacing": null,
         "mobileFontSize": "44px"
@@ -241,7 +250,7 @@
         "weight": "weight-semibold"
       },
       "aliasesTo": null,
-      "note": "Mobile override ≤767px. Specimens often pair with bold (700) and negative tracking in CSS.",
+      "note": "Tracking: --tracking-tight-4 (−0.04em). Mobile ≤767px → 44 / 47.",
       "sample": "Display"
     },
     {
@@ -249,11 +258,11 @@
       "kind": "literal",
       "textStyle": {
         "fontFamily": "Inter",
-        "fontSize": "36px",
-        "lineHeight": "1.2",
+        "fontSize": "32px",
+        "lineHeight": "38px",
         "fontWeight": 600,
         "letterSpacing": null,
-        "mobileFontSize": "32px"
+        "mobileFontSize": "28px"
       },
       "tokens": {
         "size": "type-page-title-size",
@@ -261,7 +270,7 @@
         "weight": "weight-semibold"
       },
       "aliasesTo": null,
-      "note": "Mobile override ≤767px.",
+      "note": "Tracking: --tracking-tight-3. Was 36px in V1.",
       "sample": "Page title"
     },
     {
@@ -270,10 +279,10 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "24px",
-        "lineHeight": "1.25",
+        "lineHeight": "30px",
         "fontWeight": 600,
         "letterSpacing": null,
-        "mobileFontSize": "22px"
+        "mobileFontSize": null
       },
       "tokens": {
         "size": "type-section-title-size",
@@ -281,7 +290,7 @@
         "weight": "weight-semibold"
       },
       "aliasesTo": null,
-      "note": "Mobile override ≤767px.",
+      "note": "Tracking: --tracking-tight-2. No mobile size override.",
       "sample": "Section title"
     },
     {
@@ -290,7 +299,7 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "18px",
-        "lineHeight": "1.35",
+        "lineHeight": "24px",
         "fontWeight": 600,
         "letterSpacing": null,
         "mobileFontSize": null
@@ -301,7 +310,7 @@
         "weight": "weight-semibold"
       },
       "aliasesTo": null,
-      "note": null,
+      "note": "Tracking: --tracking-tight-1.",
       "sample": "Card title"
     },
     {
@@ -310,7 +319,7 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "16px",
-        "lineHeight": "1.5",
+        "lineHeight": "24px",
         "fontWeight": 400,
         "letterSpacing": null,
         "mobileFontSize": null
@@ -321,7 +330,7 @@
         "weight": "weight-regular"
       },
       "aliasesTo": null,
-      "note": "Same size/line as Control (16px / 1.5).",
+      "note": "Tracking: --tracking-normal. Same size/line as Control.",
       "sample": "Body copy for longer reading."
     },
     {
@@ -330,10 +339,10 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "16px",
-        "lineHeight": "1.5",
+        "lineHeight": "24px",
         "fontWeight": 500,
         "letterSpacing": null,
-        "mobileFontSize": "15px"
+        "mobileFontSize": null
       },
       "tokens": {
         "size": "type-control-size",
@@ -341,7 +350,7 @@
         "weight": "type-control-weight"
       },
       "aliasesTo": null,
-      "note": "Same size/line as Body; weight medium. Mobile size 15px (not on a named step). Button aliases this.",
+      "note": "Body Medium — absorbs former 15px mobile control override.",
       "sample": "Control / button"
     },
     {
@@ -350,7 +359,7 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "14px",
-        "lineHeight": "1.45",
+        "lineHeight": "20px",
         "fontWeight": 400,
         "letterSpacing": null,
         "mobileFontSize": null
@@ -361,16 +370,16 @@
         "weight": "weight-regular"
       },
       "aliasesTo": null,
-      "note": null,
+      "note": "Absorbs Compact (13px) from V1.",
       "sample": "Small supporting text."
     },
     {
       "name": "Compact",
-      "kind": "literal",
+      "kind": "alias",
       "textStyle": {
         "fontFamily": "Inter",
-        "fontSize": "13px",
-        "lineHeight": "1.4",
+        "fontSize": "14px",
+        "lineHeight": "20px",
         "fontWeight": 400,
         "letterSpacing": null,
         "mobileFontSize": null
@@ -380,8 +389,8 @@
         "lineHeight": "type-compact-line",
         "weight": "weight-regular"
       },
-      "aliasesTo": null,
-      "note": "Only non-integer gap between 12 and 14 on the scale.",
+      "aliasesTo": "--type-small-*",
+      "note": "Absorbed into Small Regular (Typography V2).",
       "sample": "Compact UI text."
     },
     {
@@ -390,7 +399,7 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "12px",
-        "lineHeight": "1.35",
+        "lineHeight": "16px",
         "fontWeight": 400,
         "letterSpacing": null,
         "mobileFontSize": null
@@ -406,11 +415,11 @@
     },
     {
       "name": "KPI",
-      "kind": "alias",
+      "kind": "literal",
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "36px",
-        "lineHeight": "1.2",
+        "lineHeight": "40px",
         "fontWeight": 600,
         "letterSpacing": null,
         "mobileFontSize": "32px"
@@ -420,9 +429,29 @@
         "lineHeight": "type-kpi-line",
         "weight": "type-kpi-weight"
       },
-      "aliasesTo": "--type-page-title-* + --weight-semibold",
-      "note": "Pure alias of page title size/line + semibold. Used on dashboard operating metrics.",
+      "aliasesTo": null,
+      "note": "Financial Large — distinct from page title. Tracking: --tracking-tight-3.",
       "sample": "$12,450"
+    },
+    {
+      "name": "Financial small",
+      "kind": "literal",
+      "textStyle": {
+        "fontFamily": "Inter",
+        "fontSize": "24px",
+        "lineHeight": "28px",
+        "fontWeight": 600,
+        "letterSpacing": null,
+        "mobileFontSize": null
+      },
+      "tokens": {
+        "size": "type-financial-small-size",
+        "lineHeight": "type-financial-small-line",
+        "weight": "weight-semibold"
+      },
+      "aliasesTo": null,
+      "note": "Tracking: --tracking-tight-2. Secondary financial emphasis.",
+      "sample": "$2,480"
     },
     {
       "name": "Button",
@@ -430,10 +459,10 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "16px",
-        "lineHeight": "1.5",
+        "lineHeight": "24px",
         "fontWeight": 500,
         "letterSpacing": null,
-        "mobileFontSize": "15px"
+        "mobileFontSize": null
       },
       "tokens": {
         "size": "type-button-size",
@@ -441,7 +470,7 @@
         "weight": "type-button-weight"
       },
       "aliasesTo": "--type-control-*",
-      "note": "Aliases control size/line/weight. Also exposed as --font-button / --font-button-strong.",
+      "note": "Aliases control size/line/weight.",
       "sample": "Button label"
     },
     {
@@ -450,7 +479,7 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "12px",
-        "lineHeight": "1.35",
+        "lineHeight": "16px",
         "fontWeight": 400,
         "letterSpacing": null,
         "mobileFontSize": null
@@ -461,7 +490,7 @@
         "weight": "weight-regular"
       },
       "aliasesTo": "--type-label-*",
-      "note": "Alias of label. Sparse usage (e.g. property workspace caption).",
+      "note": null,
       "sample": "Caption"
     },
     {
@@ -470,7 +499,7 @@
       "textStyle": {
         "fontFamily": "Inter",
         "fontSize": "12px",
-        "lineHeight": "1.35",
+        "lineHeight": "16px",
         "fontWeight": 500,
         "letterSpacing": null,
         "mobileFontSize": null
@@ -481,78 +510,38 @@
         "weight": "weight-medium"
       },
       "aliasesTo": "--type-label-*",
-      "note": "Alias of label size/line; globals.css pairs with medium weight + 0.5px tracking.",
+      "note": "Alias of label size/line; medium weight.",
       "sample": "Table header"
     }
   ],
   "letterSpacing": {
-    "tokenized": false,
-    "note": "No --tracking-* / --letter-spacing-* tokens exist. Values below are hardcoded in component CSS.",
+    "tokenized": true,
+    "note": "Role tracking uses --tracking-tight-* / --tracking-normal via --type-*-tracking.",
     "usage": [
-      {
-        "value": "0",
-        "count": 10,
-        "roleHint": "Explicit reset on buttons, titles, labels"
-      },
-      {
-        "value": "0.08em",
-        "count": 6,
-        "roleHint": "Uppercase kickers / section labels"
-      },
-      {
-        "value": "-0.035em",
-        "count": 4,
-        "roleHint": "Page titles / large values"
-      },
-      {
-        "value": "-0.025em",
-        "count": 4,
-        "roleHint": "Section titles"
-      },
-      {
-        "value": "-0.03em",
-        "count": 5,
-        "roleHint": "Landing / transaction heroes"
-      },
-      {
-        "value": "-0.02em",
-        "count": 3,
-        "roleHint": "Shell / expense labels"
-      },
-      {
-        "value": "-0.045em",
-        "count": 1,
-        "roleHint": "Display KPI (.pulse-earned-value)"
-      },
       {
         "value": "-0.04em",
         "count": 1,
-        "roleHint": "Dashboard operating large value"
+        "roleHint": "--tracking-tight-4 · Display"
       },
       {
-        "value": "0.04em",
+        "value": "-0.03em",
         "count": 2,
-        "roleHint": "Uppercase landing / upcoming date"
+        "roleHint": "--tracking-tight-3 · Page title / KPI"
       },
       {
-        "value": "0.12em",
-        "count": 1,
-        "roleHint": "Utilities property eyebrow"
-      },
-      {
-        "value": "0.5px",
+        "value": "-0.02em",
         "count": 2,
-        "roleHint": "globals.css table header tracking (px, not em)"
+        "roleHint": "--tracking-tight-2 · Section / financial-small"
       },
       {
-        "value": "0.45px",
+        "value": "-0.01em",
         "count": 1,
-        "roleHint": "workspace-common mobile override"
+        "roleHint": "--tracking-tight-1 · Card title"
       },
       {
-        "value": "-0.015em / -0.012em / -0.01em",
+        "value": "0em",
         "count": 4,
-        "roleHint": "One-off title tightening"
+        "roleHint": "--tracking-normal · Body / Small / Label / Control"
       }
     ]
   },
@@ -587,20 +576,6 @@
         ]
       },
       {
-        "value": "12px",
-        "count": 1,
-        "examples": [
-          "raw 12px still appears beside --type-label-size"
-        ]
-      },
-      {
-        "value": "15px",
-        "count": 2,
-        "examples": [
-          "app-foundations mobile nav !important (also the control mobile token)"
-        ]
-      },
-      {
         "value": "17px",
         "count": 3,
         "examples": [
@@ -623,57 +598,40 @@
         "examples": [
           ".workspace-modal-head h2"
         ]
-      },
-      {
-        "value": "28px",
-        "count": 1,
-        "examples": [
-          ".workspace-modal-close"
-        ]
       }
     ],
     "note": "Raw font-size literals outside --type-* tokens (excl. ui-lab). Line-height and tracking bypasses are summarized in findings."
   },
   "inconsistencies": [
     {
-      "severity": "warning",
-      "title": "No letter-spacing tokens",
-      "detail": "Tracking is entirely ad-hoc in component CSS (0, ±0.01–0.045em, 0.04–0.12em, plus 0.5px / 0.45px). Nothing in design-tokens.css defines tracking for display, title, or kicker roles."
-    },
-    {
-      "severity": "warning",
-      "title": "Redundant size aliases",
-      "detail": "--type-kpi-* aliases page title; --type-button-* aliases control; --type-caption-* and --type-table-header-* alias label. Useful as roles, but they do not add distinct measures — easy to mistake for a longer scale in Figma."
-    },
-    {
-      "severity": "warning",
-      "title": "Body and control share 16 / 1.5",
-      "detail": "--type-body-size/line and --type-control-size/line are identical on desktop (16px / 1.5). Control alone drops to 15px on mobile, so buttons diverge from body without a named 15px step."
+      "severity": "info",
+      "title": "Typography V2 is production Current",
+      "detail": "Page title 32/38, absolute px line-heights, tracking tokens, Compact → Small, and Financial Small are live in app/design-tokens.css. V1 scale is archived."
     },
     {
       "severity": "info",
-      "title": "Compact 13px is the only half-step",
-      "detail": "Scale sizes: 56, 36, 24, 18, 16, 14, 13, 12 (+ mobile 44, 32, 22, 15). Compact sits between small and label; several surfaces skip it and hardcode 11px / 10px instead."
+      "title": "Tracking tokens exist",
+      "detail": "--tracking-tight-4…1 and --tracking-normal are defined; role-level --type-*-tracking aliases them. Product CSS may still have residual ad-hoc tracking until call sites migrate fully."
+    },
+    {
+      "severity": "info",
+      "title": "Compact aliases Small",
+      "detail": "--type-compact-* resolves to --type-small-*. Prefer Small Regular in new work."
+    },
+    {
+      "severity": "info",
+      "title": "KPI is distinct from page title",
+      "detail": "KPI (Financial Large) is 36/40 with its own tokens — no longer an alias of page title (32/38)."
     },
     {
       "severity": "info",
       "title": "Hardcoded sizes outside the scale",
-      "detail": "Product CSS still uses 10, 11, 11.5, 15, 17, 20, 26, 28px. Closest tokens would be label (12), compact (13), small (14), control mobile (15), card (18), section (24) — none match 10/11/17/20/26."
+      "detail": "Product CSS may still use 10, 11, 11.5, 17, 20, 26px. Closest tokens: label (12), small (14), card (18), section (24), page (32)."
     },
     {
       "severity": "info",
-      "title": "Line-height often bypassed",
-      "detail": "Many components set raw line-height (1, 1.1, 1.15, 1.2, 1.4, or px like 14/18/20/26) instead of the matching --type-*-line token, even when font-size uses a token."
-    },
-    {
-      "severity": "info",
-      "title": "Composite --font-* coverage is uneven",
-      "detail": "--font-button / --font-button-strong are widely used; --font-body / --font-small / --font-label appear mainly in ledger; --font-compact is barely referenced. Display, page title, section, card, and KPI have no composite shorthand."
-    },
-    {
-      "severity": "info",
-      "title": "Weight tokens exist; roles hardcode pairings",
-      "detail": "Four weights (400–700) are tokenized. Named roles do not own a default weight in CSS variables except control/button/KPI. Specimens assume semibold for titles, but call sites mix medium / semibold / bold freely."
+      "title": "Alias roles remain",
+      "detail": "Button → Control; Caption / Table header → Label; Compact → Small. Useful as roles, not extra measures."
     }
   ],
   "mobileOverrides": {
@@ -681,18 +639,26 @@
       "desktop": "56px",
       "mobile": "44px"
     },
+    "type-display-line": {
+      "desktop": "60px",
+      "mobile": "47px"
+    },
     "type-page-title-size": {
+      "desktop": "32px",
+      "mobile": "28px"
+    },
+    "type-page-title-line": {
+      "desktop": "38px",
+      "mobile": "33px"
+    },
+    "type-kpi-size": {
       "desktop": "36px",
       "mobile": "32px"
     },
-    "type-section-title-size": {
-      "desktop": "24px",
-      "mobile": "22px"
+    "type-kpi-line": {
+      "desktop": "40px",
+      "mobile": "36px"
     },
-    "type-control-size": {
-      "desktop": "16px",
-      "mobile": "15px"
-    },
-    "note": "Button aliases control, so button size also becomes 15px below 768px."
+    "note": "Control no longer drops to 15px on mobile in Typography V2."
   }
 }

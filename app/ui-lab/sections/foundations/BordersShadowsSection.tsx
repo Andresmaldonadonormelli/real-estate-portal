@@ -23,16 +23,19 @@ export default function BordersShadowsSection() {
   const focusTokens = LAYOUT_BORDERS.filter((token) => token.group === 'focus');
   const shadows = LAYOUT_SHADOWS.filter((token) => token.group === 'shadow');
   const shadowAliases = LAYOUT_SHADOWS.filter((token) => token.group === 'shadow-alias');
+  const coreShadows = shadows.filter((token) =>
+    ['--shadow-none', '--shadow-sm', '--shadow-md', '--shadow-lg'].includes(token.name)
+  );
 
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        description="Current borders, dividers, focus rings, and elevation shadows. Combined layout JSON also covers spacing and radius."
+        description="Current Layout V2 borders, focus rings, and elevation (none / sm / md / lg). Specimens use production CSS variables."
         actions={<LayoutDownloadActions />}
       />
 
       <div className="ui-lab-group">
-        <h4>Borders — findings</h4>
+        <h4>Borders — notes</h4>
         <FindingsList findings={BORDER_FINDINGS} />
       </div>
 
@@ -44,11 +47,11 @@ export default function BordersShadowsSection() {
           <div className="ui-lab-border-samples">
             <div className="ui-lab-border-sample" style={{ borderWidth: 'var(--border-width)', borderColor: 'var(--color-border)' }}>
               <strong>Default divider</strong>
-              <code>1px solid var(--border-color)</code>
+              <code>1px solid var(--color-border)</code>
             </div>
             <div className="ui-lab-border-sample" style={{ borderWidth: 'var(--border-width)', borderColor: 'var(--color-border-strong)' }}>
               <strong>Strong</strong>
-              <code>1px solid var(--border-strong)</code>
+              <code>1px solid var(--color-border-strong)</code>
             </div>
           </div>
         </ThemeSurface>
@@ -56,22 +59,47 @@ export default function BordersShadowsSection() {
 
       <div className="ui-lab-group">
         <h4>Focus rings</h4>
-        <Meta source="--focus-ring → --color-focus → --color-brand" used={`Live theme: ${theme}. Product also invents box-shadow focus rings.`} />
+        <Meta source="--focus-outline-* · --focus-ring" used={`Live theme: ${theme}. Prefer outline 2px + offset 2px.`} />
+        <ThemeSurface>
+          <button
+            type="button"
+            style={{
+              padding: '12px 20px',
+              borderRadius: 'var(--radius-control)',
+              border: '1px solid var(--color-border)',
+              background: 'var(--color-surface-subtle)',
+              color: 'var(--color-text-primary)',
+              outline: '2px solid var(--color-focus)',
+              outlineOffset: 'var(--focus-outline-offset)',
+              font: 'var(--font-button)',
+            }}
+          >
+            Focus specimen
+          </button>
+        </ThemeSurface>
         <TokenTable tokens={focusTokens} />
       </div>
 
       <div className="ui-lab-group">
-        <h4>Shadows — findings</h4>
+        <h4>Shadows — notes</h4>
         <FindingsList findings={SHADOW_FINDINGS} />
       </div>
 
       <div className="ui-lab-group">
-        <h4>Shadow tokens</h4>
-        <Meta source="--shadow-*" used="Light card shadows appear at ≥768px; dark always elevated." />
+        <h4>Shadow scale</h4>
+        <Meta source="--shadow-none / sm / md / lg" used="Cards default to none. Roles alias onto this scale." />
         <ThemeSurface>
           <div className="ui-lab-shadow-grid">
-            {shadows.map((token) => (
-              <div key={token.name} className="ui-lab-shadow-card" style={{ boxShadow: `var(${token.name})` }}>
+            {coreShadows.map((token) => (
+              <div
+                key={token.name}
+                className="ui-lab-shadow-card"
+                style={{
+                  boxShadow: `var(${token.name})`,
+                  background: 'var(--color-surface)',
+                  border: '1px solid var(--color-border)',
+                }}
+              >
                 <code>{token.name}</code>
                 <span>{theme === 'light' ? token.light : token.dark}</span>
               </div>
@@ -83,7 +111,7 @@ export default function BordersShadowsSection() {
         </div>
       </div>
 
-      <Collapsible title="Shadow aliases">
+      <Collapsible title="Shadow role aliases">
         <TokenTable tokens={shadowAliases} />
       </Collapsible>
 

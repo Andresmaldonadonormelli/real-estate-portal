@@ -1,6 +1,6 @@
 /**
- * Proposed Layout Foundations V2 — review only.
- * Not wired into production CSS. Specimens live under UI Lab Proposed tabs.
+ * Layout V2 reference scale — source for Current layoutAudit alignment.
+ * Production tokens live in app/design-tokens.css (already applied).
  */
 
 export type LayoutV2Note = {
@@ -71,9 +71,9 @@ export const LAYOUT_V2_NOTES: LayoutV2Note[] = [
     detail: 'Elevation is opt-in. Cards and page sections use shadow.none by default; small/medium/large reserved for menus, floating UI, and overlays.',
   },
   {
-    severity: 'warning',
-    title: 'Proposed only',
-    detail: 'Not applied to production CSS or app components. Import into Figma, refine, then bring back.',
+    severity: 'info',
+    title: 'Applied as Current',
+    detail: 'Values match production design-tokens.css. UI Lab Current tabs document live CSS vars; V1 is archived.',
   },
 ];
 
@@ -314,10 +314,10 @@ export function buildLayoutV2Export() {
       productionChanged: false,
       source: 'UI Lab · Layout Foundations V2',
       relatedExports: {
-        numbersTokensStudio: '/ui-lab/design-tokens-layout-v2-numbers.json',
-        shadowsTokensStudio: '/ui-lab/design-tokens-layout-v2-shadows.json',
-        colorV2: '/ui-lab/design-tokens-v2.json',
-        typographyV2: '/ui-lab/design-tokens-typography-v2.json',
+        numbersTokensStudio: '/ui-lab/design-tokens-layout-numbers.json',
+        shadowsTokensStudio: '/ui-lab/design-tokens-layout-shadows.json',
+        colorsCurrent: '/ui-lab/design-tokens.json',
+        typographyCurrent: '/ui-lab/design-tokens-typography.json',
         layoutCurrent: '/ui-lab/design-tokens-layout.json',
       },
       groups: ['spacing', 'sizing', 'radius', 'borders', 'shadows', 'mappings'],

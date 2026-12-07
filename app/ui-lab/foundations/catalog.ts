@@ -1,6 +1,6 @@
 /**
- * Catalog of the existing design-token system in app/design-tokens.css.
- * Values are copied from the stylesheet — nothing new is invented here.
+ * Catalog of the production design-token system in app/design-tokens.css (Color / Typography / Layout V2 applied).
+ * Values mirror the stylesheet — V1 snapshots live under foundations/archive/.
  */
 
 export type ThemeMode = 'light' | 'dark';
@@ -53,7 +53,7 @@ export type TypeTokenRow = {
   value: string;
   resolvesTo?: string;
   mobileValue?: string;
-  group: 'family' | 'size' | 'line' | 'weight' | 'composite' | 'alias';
+  group: 'family' | 'tracking' | 'size' | 'line' | 'weight' | 'composite' | 'alias';
   note?: string;
 };
 
@@ -92,114 +92,546 @@ export const COLOR_GROUP_LABELS: Record<ColorGroup, string> = {
   misc: 'Other',
 };
 
-/** Semantic color tokens defined with literal values in design-tokens.css. */
+/** Semantic color tokens — production Color V2 values from app/design-tokens.css. */
 export const SEMANTIC_COLORS: ColorToken[] = [
-  // Background & surface
-  { name: '--color-page', group: 'background-surface', light: '#f4f3f7', dark: '#0c0b10', note: 'Desktop light (≥768px) overrides :root to #f4f4f4 when not dark.' },
-  { name: '--color-surface', group: 'background-surface', light: '#ffffff', dark: '#16141c' },
-  { name: '--color-surface-subtle', group: 'background-surface', light: '#f3f3f5', dark: '#1e1e22' },
-  { name: '--color-surface-hover', group: 'background-surface', light: '#ececee', dark: '#2a2a2e' },
-  { name: '--color-surface-raised', group: 'background-surface', light: '#ffffff', dark: '#1c1c20' },
-  { name: '--color-input', group: 'background-surface', light: '#f6f6f7', dark: '#141416' },
-  { name: '--color-media', group: 'background-surface', light: '#ffffff', dark: '#ffffff', note: 'No dark override — inherits light value.' },
-  { name: '--color-skeleton', group: 'background-surface', light: '#e8eaec', dark: '#1a1d1b' },
-  { name: '--color-skeleton-edge', group: 'background-surface', light: '#f2f3f4', dark: '#252927' },
-  { name: '--color-overlay', group: 'background-surface', light: 'rgba(9, 12, 10, 0.48)', dark: 'rgba(0, 0, 0, 0.66)' },
-
-  // Text
-  { name: '--color-text-primary', group: 'text', light: '#171918', dark: '#f4f5f3' },
-  { name: '--color-text-secondary', group: 'text', light: '#68706c', dark: '#aeb5b1' },
-  { name: '--color-text-muted', group: 'text', light: '#929995', dark: '#7f8782' },
-  { name: '--color-text-inverse', group: 'text', light: '#ffffff', dark: '#101210' },
-  { name: '--color-link', group: 'text', light: '#353633', dark: '#e6e6e1' },
-
-  // Border
-  { name: '--color-border', group: 'border', light: 'rgba(18, 22, 20, 0.10)', dark: 'rgba(255, 255, 255, 0.10)' },
-  { name: '--color-border-strong', group: 'border', light: 'rgba(18, 22, 20, 0.18)', dark: 'rgba(255, 255, 255, 0.18)' },
-
-  // Interactive
-  { name: '--color-hover', group: 'interactive', light: 'var(--color-surface-hover)', dark: 'var(--color-surface-hover)', note: 'Alias of --color-surface-hover in both modes.' },
-  { name: '--color-hover-control', group: 'interactive', light: '#f6f8fa', dark: '#2a2a2e' },
-  { name: '--color-active', group: 'interactive', light: '#e6e6e9', dark: '#2a2a2e' },
-  { name: '--color-active-text', group: 'interactive', light: '#171918', dark: '#f4f5f3' },
-  { name: '--color-action', group: 'interactive', light: '#020202', dark: '#f3f4f2' },
-  { name: '--color-action-text', group: 'interactive', light: '#ffffff', dark: '#101210' },
-  { name: '--color-action-hover', group: 'interactive', light: '#242424', dark: '#dfe3df' },
-  { name: '--color-accent-soft', group: 'interactive', light: '#f0f0ed', dark: 'rgba(255, 255, 255, 0.075)' },
-  { name: '--color-slider-thumb', group: 'interactive', light: '#ffffff', dark: '#f7f7f7' },
-  { name: '--color-slider-thumb-border', group: 'interactive', light: 'rgba(0, 0, 0, 0.06)', dark: 'rgba(255, 255, 255, 0.08)' },
-  { name: '--color-slider-fill', group: 'interactive', light: '#111312', dark: '#f4f5f4' },
-  { name: '--color-slider-track', group: 'interactive', light: '#cfd2d0', dark: '#343837' },
-  { name: '--color-focus', group: 'interactive', light: 'var(--color-brand)', dark: 'var(--color-brand)', note: 'Alias of --color-brand; no separate dark literal.' },
-  { name: '--color-unread', group: 'interactive', light: '#af69fa', dark: '#af69fa', note: 'No dark override — inherits light value.' },
-
-  // Financial status
-  { name: '--color-positive', group: 'financial-status', light: '#0e9a42', dark: '#3dce74' },
-  { name: '--color-on-positive', group: 'financial-status', light: '#ffffff', dark: '#062412' },
-  { name: '--color-positive-soft', group: 'financial-status', light: '#e7fbef', dark: 'rgba(61, 190, 106, 0.16)' },
-  { name: '--color-positive-border', group: 'financial-status', light: '#9ee9b5', dark: 'rgba(61, 190, 106, 0.34)' },
-  { name: '--color-negative', group: 'financial-status', light: '#ff6542', dark: '#ff7d64' },
-  { name: '--color-on-negative', group: 'financial-status', light: '#ffffff', dark: '#ffffff', note: 'No dark override — inherits light value.' },
-  { name: '--color-negative-soft', group: 'financial-status', light: '#ffece7', dark: 'rgba(255, 101, 66, 0.16)' },
-  { name: '--color-negative-border', group: 'financial-status', light: '#ffc4b6', dark: 'rgba(255, 125, 100, 0.40)' },
-  { name: '--color-warning', group: 'financial-status', light: '#9a7600', dark: '#eeba0b' },
-  { name: '--color-warning-soft', group: 'financial-status', light: '#fbf5e0', dark: 'rgba(238, 186, 11, 0.14)' },
-  { name: '--color-warning-border', group: 'financial-status', light: '#efd789', dark: 'rgba(238, 186, 11, 0.34)' },
-  { name: '--color-information', group: 'financial-status', light: '#087cf0', dark: '#c4b0ff' },
-
-  // Brand
-  { name: '--color-brand', group: 'brand', light: '#6b4fd4', dark: '#c4b0ff' },
-  { name: '--color-brand-strong', group: 'brand', light: '#5538c2', dark: '#d6c8ff' },
-  { name: '--color-brand-soft', group: 'brand', light: '#efe9fc', dark: 'rgba(186, 161, 247, 0.16)' },
-  { name: '--color-brand-border', group: 'brand', light: '#d5c7f7', dark: 'rgba(186, 161, 247, 0.34)' },
-  { name: '--color-brand-fill', group: 'brand', light: '#baa1f7', dark: '#baa1f7', note: 'No dark override — inherits light value.' },
-  { name: '--color-on-brand', group: 'brand', light: '#ffffff', dark: '#120c24' },
-
-  // Chart
-  { name: '--chart-income', group: 'chart', light: '#af69fa', dark: '#c084fc' },
-  { name: '--chart-expense', group: 'chart', light: '#8d8796', dark: '#4d495c' },
-  { name: '--chart-expense-muted', group: 'chart', light: '#8d8a94', dark: '#8a8596' },
-  { name: '--chart-muted', group: 'chart', light: '#c9c6d1', dark: '#3a3742' },
-  { name: '--chart-quiet', group: 'chart', light: '#f1f0f3', dark: '#1e1c26' },
-  { name: '--chart-comparison', group: 'chart', light: 'var(--chart-muted)', dark: 'var(--chart-muted)' },
-  { name: '--chart-grid', group: 'chart', light: 'rgba(23, 25, 24, 0.07)', dark: 'rgba(255, 255, 255, 0.08)' },
-  { name: '--chart-zero', group: 'chart', light: 'var(--color-border-strong)', dark: 'var(--color-border-strong)' },
-  { name: '--chart-guide', group: 'chart', light: 'var(--color-text-primary)', dark: 'var(--color-text-primary)' },
-  { name: '--chart-axis', group: 'chart', light: 'var(--color-text-secondary)', dark: 'var(--color-text-secondary)' },
-  { name: '--chart-tooltip-surface', group: 'chart', light: 'var(--color-page)', dark: 'var(--color-page)' },
-  { name: '--chart-tooltip-border', group: 'chart', light: 'var(--color-border)', dark: 'var(--color-border)' },
-  { name: '--chart-category-neutral', group: 'chart', light: '#7d8480', dark: '#8b928e' },
-  { name: '--chart-series-uncategorized', group: 'chart', light: '#c9840a', dark: '#f0c14a' },
-  { name: '--chart-series-track', group: 'chart', light: '#ececee', dark: '#2a2832' },
-  { name: '--chart-series-maintenance', group: 'chart', light: '#d97706', dark: '#f0a04a' },
-  { name: '--chart-series-management', group: 'chart', light: '#7a45d6', dark: '#c4a2ff' },
-  { name: '--chart-series-utilities', group: 'chart', light: '#3b6fe0', dark: '#8eb0ff' },
-  { name: '--chart-series-insurance', group: 'chart', light: '#3d56d6', dark: '#9aabff' },
-  { name: '--chart-series-taxes', group: 'chart', light: '#c49214', dark: '#f0c15a' },
-  { name: '--chart-series-legal', group: 'chart', light: '#c44b86', dark: '#f0a0c4' },
-  { name: '--chart-series-leasing', group: 'chart', light: '#1f9a5c', dark: '#6dcea0' },
-  { name: '--chart-expense-maintenance', group: 'chart', light: '#e07a12', dark: '#f0a04a' },
-  { name: '--chart-expense-management', group: 'chart', light: '#7a45d6', dark: '#c4a2ff' },
-  { name: '--chart-expense-utilities', group: 'chart', light: '#3b6fe0', dark: '#8eb0ff' },
-  { name: '--chart-expense-other', group: 'chart', light: '#5e6872', dark: '#b7b4bf' },
-  { name: '--chart-expense-uncategorized', group: 'chart', light: '#c9840a', dark: '#f0c14a' },
-
-  // Category
-  { name: '--color-category-maintenance', group: 'category', light: '#e27613', dark: '#ff9638' },
-  { name: '--color-category-management', group: 'category', light: '#7c5bd6', dark: '#9c79ff' },
-  { name: '--color-category-mortgage', group: 'category', light: '#3f7ee8', dark: '#69a0ff' },
-  { name: '--color-category-utilities', group: 'category', light: '#1495af', dark: '#3ac1dc' },
-  { name: '--color-category-insurance', group: 'category', light: '#5869d6', dark: '#8291ff' },
-  { name: '--color-category-taxes', group: 'category', light: '#b98013', dark: '#f3b447' },
-  { name: '--color-category-capex', group: 'category', light: '#bd4c9d', dark: '#ed74c8' },
-  { name: '--color-category-legal', group: 'category', light: '#7659c7', dark: '#a382ff' },
-  { name: '--color-category-review', group: 'category', light: '#b88700', dark: '#f4c84a' },
+  {
+    "name": "--color-page",
+    "group": "background-surface",
+    "light": "#FFFFFF",
+    "dark": "#101012"
+  },
+  {
+    "name": "--color-surface",
+    "group": "background-surface",
+    "light": "#FFFFFF",
+    "dark": "#18181B"
+  },
+  {
+    "name": "--color-surface-subtle",
+    "group": "background-surface",
+    "light": "#FAFAFA",
+    "dark": "#202023"
+  },
+  {
+    "name": "--color-surface-hover",
+    "group": "background-surface",
+    "light": "#F4F4F5",
+    "dark": "#27272A"
+  },
+  {
+    "name": "--color-surface-raised",
+    "group": "background-surface",
+    "light": "#FFFFFF",
+    "dark": "#202023"
+  },
+  {
+    "name": "--color-input",
+    "group": "background-surface",
+    "light": "#FAFAFA",
+    "dark": "#101012"
+  },
+  {
+    "name": "--color-media",
+    "group": "background-surface",
+    "light": "#FFFFFF",
+    "dark": "#18181B",
+    "note": "Dark uses surface (neutral.900), not inherited white."
+  },
+  {
+    "name": "--color-skeleton",
+    "group": "background-surface",
+    "light": "#E4E4E7",
+    "dark": "#27272A"
+  },
+  {
+    "name": "--color-skeleton-edge",
+    "group": "background-surface",
+    "light": "#F4F4F5",
+    "dark": "#3F3F46"
+  },
+  {
+    "name": "--color-overlay",
+    "group": "background-surface",
+    "light": "rgba(9, 9, 11, 0.48)",
+    "dark": "rgba(0, 0, 0, 0.66)"
+  },
+  {
+    "name": "--color-text-primary",
+    "group": "text",
+    "light": "#101012",
+    "dark": "#FAFAFA"
+  },
+  {
+    "name": "--color-text-secondary",
+    "group": "text",
+    "light": "#52525B",
+    "dark": "#A1A1AA"
+  },
+  {
+    "name": "--color-text-muted",
+    "group": "text",
+    "light": "#71717A",
+    "dark": "#A1A1AA"
+  },
+  {
+    "name": "--color-text-inverse",
+    "group": "text",
+    "light": "#FFFFFF",
+    "dark": "#101012"
+  },
+  {
+    "name": "--color-link",
+    "group": "text",
+    "light": "#27272A",
+    "dark": "#E4E4E7"
+  },
+  {
+    "name": "--color-border",
+    "group": "border",
+    "light": "#E4E4E7",
+    "dark": "#27272A"
+  },
+  {
+    "name": "--color-border-strong",
+    "group": "border",
+    "light": "#D4D4D8",
+    "dark": "#3F3F46"
+  },
+  {
+    "name": "--color-hover",
+    "group": "interactive",
+    "light": "var(--color-surface-hover)",
+    "dark": "var(--color-surface-hover)",
+    "note": "Alias of --color-surface-hover in both modes."
+  },
+  {
+    "name": "--color-hover-control",
+    "group": "interactive",
+    "light": "#FAFAFA",
+    "dark": "#27272A"
+  },
+  {
+    "name": "--color-active",
+    "group": "interactive",
+    "light": "#E4E4E7",
+    "dark": "#3F3F46"
+  },
+  {
+    "name": "--color-active-text",
+    "group": "interactive",
+    "light": "#101012",
+    "dark": "#FAFAFA"
+  },
+  {
+    "name": "--color-action",
+    "group": "interactive",
+    "light": "#000000",
+    "dark": "#FFFFFF"
+  },
+  {
+    "name": "--color-action-text",
+    "group": "interactive",
+    "light": "#FFFFFF",
+    "dark": "#101012"
+  },
+  {
+    "name": "--color-action-hover",
+    "group": "interactive",
+    "light": "#27272A",
+    "dark": "#E4E4E7"
+  },
+  {
+    "name": "--color-accent-soft",
+    "group": "interactive",
+    "light": "#F4F4F5",
+    "dark": "#27272A"
+  },
+  {
+    "name": "--color-slider-thumb",
+    "group": "interactive",
+    "light": "#FFFFFF",
+    "dark": "#FAFAFA"
+  },
+  {
+    "name": "--color-slider-thumb-border",
+    "group": "interactive",
+    "light": "#E4E4E7",
+    "dark": "#3F3F46"
+  },
+  {
+    "name": "--color-slider-fill",
+    "group": "interactive",
+    "light": "#101012",
+    "dark": "#FAFAFA"
+  },
+  {
+    "name": "--color-slider-track",
+    "group": "interactive",
+    "light": "#D4D4D8",
+    "dark": "#3F3F46"
+  },
+  {
+    "name": "--color-focus",
+    "group": "interactive",
+    "light": "#101012",
+    "dark": "#FAFAFA",
+    "note": "Neutral focus (was brand purple in V1)."
+  },
+  {
+    "name": "--color-unread",
+    "group": "interactive",
+    "light": "#101012",
+    "dark": "#FAFAFA"
+  },
+  {
+    "name": "--color-positive",
+    "group": "financial-status",
+    "light": "#008542",
+    "dark": "#00B85C"
+  },
+  {
+    "name": "--color-on-positive",
+    "group": "financial-status",
+    "light": "#FFFFFF",
+    "dark": "#04140C"
+  },
+  {
+    "name": "--color-positive-soft",
+    "group": "financial-status",
+    "light": "#E6F6EE",
+    "dark": "rgba(0, 184, 92, 0.16)"
+  },
+  {
+    "name": "--color-positive-border",
+    "group": "financial-status",
+    "light": "#8FD4B0",
+    "dark": "rgba(0, 184, 92, 0.40)"
+  },
+  {
+    "name": "--color-negative",
+    "group": "financial-status",
+    "light": "#D92D20",
+    "dark": "#FF453A"
+  },
+  {
+    "name": "--color-on-negative",
+    "group": "financial-status",
+    "light": "#FFFFFF",
+    "dark": "#1A0504"
+  },
+  {
+    "name": "--color-negative-soft",
+    "group": "financial-status",
+    "light": "#FCEBEA",
+    "dark": "rgba(255, 69, 58, 0.16)"
+  },
+  {
+    "name": "--color-negative-border",
+    "group": "financial-status",
+    "light": "#F5B4AF",
+    "dark": "rgba(255, 69, 58, 0.40)"
+  },
+  {
+    "name": "--color-warning",
+    "group": "financial-status",
+    "light": "#92600A",
+    "dark": "#D99B16"
+  },
+  {
+    "name": "--color-warning-soft",
+    "group": "financial-status",
+    "light": "#F8F1E6",
+    "dark": "rgba(217, 155, 22, 0.16)"
+  },
+  {
+    "name": "--color-warning-border",
+    "group": "financial-status",
+    "light": "#E8C98A",
+    "dark": "rgba(217, 155, 22, 0.40)"
+  },
+  {
+    "name": "--color-information",
+    "group": "financial-status",
+    "light": "#2563EB",
+    "dark": "#60A5FA"
+  },
+  {
+    "name": "--color-brand",
+    "group": "brand",
+    "light": "#000000",
+    "dark": "#FFFFFF",
+    "note": "Neutral alias until a brand accent exists."
+  },
+  {
+    "name": "--color-brand-strong",
+    "group": "brand",
+    "light": "#18181B",
+    "dark": "#F4F4F5"
+  },
+  {
+    "name": "--color-brand-soft",
+    "group": "brand",
+    "light": "#F4F4F5",
+    "dark": "#27272A"
+  },
+  {
+    "name": "--color-brand-border",
+    "group": "brand",
+    "light": "#D4D4D8",
+    "dark": "#3F3F46"
+  },
+  {
+    "name": "--color-brand-fill",
+    "group": "brand",
+    "light": "#A1A1AA",
+    "dark": "#52525B"
+  },
+  {
+    "name": "--color-on-brand",
+    "group": "brand",
+    "light": "#FFFFFF",
+    "dark": "#101012"
+  },
+  {
+    "name": "--chart-income",
+    "group": "chart",
+    "light": "#008542",
+    "dark": "#00B85C"
+  },
+  {
+    "name": "--chart-expense",
+    "group": "chart",
+    "light": "#71717A",
+    "dark": "#A1A1AA"
+  },
+  {
+    "name": "--chart-expense-muted",
+    "group": "chart",
+    "light": "#A1A1AA",
+    "dark": "#71717A"
+  },
+  {
+    "name": "--chart-muted",
+    "group": "chart",
+    "light": "#D4D4D8",
+    "dark": "#3F3F46"
+  },
+  {
+    "name": "--chart-quiet",
+    "group": "chart",
+    "light": "#F4F4F5",
+    "dark": "#202023"
+  },
+  {
+    "name": "--chart-comparison",
+    "group": "chart",
+    "light": "var(--chart-muted)",
+    "dark": "var(--chart-muted)"
+  },
+  {
+    "name": "--chart-grid",
+    "group": "chart",
+    "light": "rgba(24, 24, 27, 0.08)",
+    "dark": "rgba(255, 255, 255, 0.08)"
+  },
+  {
+    "name": "--chart-zero",
+    "group": "chart",
+    "light": "var(--color-border-strong)",
+    "dark": "var(--color-border-strong)"
+  },
+  {
+    "name": "--chart-guide",
+    "group": "chart",
+    "light": "var(--color-text-primary)",
+    "dark": "var(--color-text-primary)"
+  },
+  {
+    "name": "--chart-axis",
+    "group": "chart",
+    "light": "var(--color-text-muted)",
+    "dark": "var(--color-text-muted)"
+  },
+  {
+    "name": "--chart-tooltip-surface",
+    "group": "chart",
+    "light": "var(--color-surface)",
+    "dark": "var(--color-surface)"
+  },
+  {
+    "name": "--chart-tooltip-border",
+    "group": "chart",
+    "light": "var(--color-border)",
+    "dark": "var(--color-border)"
+  },
+  {
+    "name": "--chart-category-neutral",
+    "group": "chart",
+    "light": "#52525B",
+    "dark": "#A1A1AA"
+  },
+  {
+    "name": "--chart-series-uncategorized",
+    "group": "chart",
+    "light": "#B45309",
+    "dark": "#FDBA74"
+  },
+  {
+    "name": "--chart-series-track",
+    "group": "chart",
+    "light": "#F4F4F5",
+    "dark": "#27272A"
+  },
+  {
+    "name": "--chart-series-maintenance",
+    "group": "chart",
+    "light": "#C2410C",
+    "dark": "#FB923C"
+  },
+  {
+    "name": "--chart-series-management",
+    "group": "chart",
+    "light": "#4F46E5",
+    "dark": "#A5B4FC"
+  },
+  {
+    "name": "--chart-series-utilities",
+    "group": "chart",
+    "light": "#0E7490",
+    "dark": "#67E8F9"
+  },
+  {
+    "name": "--chart-series-insurance",
+    "group": "chart",
+    "light": "#3730A3",
+    "dark": "#C7D2FE"
+  },
+  {
+    "name": "--chart-series-taxes",
+    "group": "chart",
+    "light": "#A16207",
+    "dark": "#FCD34D"
+  },
+  {
+    "name": "--chart-series-legal",
+    "group": "chart",
+    "light": "#6D28D9",
+    "dark": "#DDD6FE"
+  },
+  {
+    "name": "--chart-series-leasing",
+    "group": "chart",
+    "light": "#047857",
+    "dark": "#6EE7B7"
+  },
+  {
+    "name": "--chart-expense-maintenance",
+    "group": "chart",
+    "light": "#C2410C",
+    "dark": "#FB923C"
+  },
+  {
+    "name": "--chart-expense-management",
+    "group": "chart",
+    "light": "#4F46E5",
+    "dark": "#A5B4FC"
+  },
+  {
+    "name": "--chart-expense-utilities",
+    "group": "chart",
+    "light": "#0E7490",
+    "dark": "#67E8F9"
+  },
+  {
+    "name": "--chart-expense-other",
+    "group": "chart",
+    "light": "#52525B",
+    "dark": "#A1A1AA"
+  },
+  {
+    "name": "--chart-expense-uncategorized",
+    "group": "chart",
+    "light": "#B45309",
+    "dark": "#FDBA74"
+  },
+  {
+    "name": "--color-category-maintenance",
+    "group": "category",
+    "light": "#C2410C",
+    "dark": "#FB923C"
+  },
+  {
+    "name": "--color-category-management",
+    "group": "category",
+    "light": "#4F46E5",
+    "dark": "#A5B4FC"
+  },
+  {
+    "name": "--color-category-mortgage",
+    "group": "category",
+    "light": "#1D4ED8",
+    "dark": "#93C5FD"
+  },
+  {
+    "name": "--color-category-utilities",
+    "group": "category",
+    "light": "#0E7490",
+    "dark": "#67E8F9"
+  },
+  {
+    "name": "--color-category-insurance",
+    "group": "category",
+    "light": "#3730A3",
+    "dark": "#C7D2FE"
+  },
+  {
+    "name": "--color-category-taxes",
+    "group": "category",
+    "light": "#A16207",
+    "dark": "#FCD34D"
+  },
+  {
+    "name": "--color-category-capex",
+    "group": "category",
+    "light": "#9D174D",
+    "dark": "#F9A8D4"
+  },
+  {
+    "name": "--color-category-legal",
+    "group": "category",
+    "light": "#6D28D9",
+    "dark": "#DDD6FE"
+  },
+  {
+    "name": "--color-category-review",
+    "group": "category",
+    "light": "#854D0E",
+    "dark": "#FACC15"
+  },
+  {
+    "name": "--color-category-leasing",
+    "group": "category",
+    "light": "#047857",
+    "dark": "#6EE7B7"
+  },
+  {
+    "name": "--color-category-uncategorized",
+    "group": "category",
+    "light": "#B45309",
+    "dark": "#FDBA74"
+  },
+  {
+    "name": "--color-category-other",
+    "group": "category",
+    "light": "#52525B",
+    "dark": "#A1A1AA"
+  }
 ];
 
 /**
  * Unique literal color values extracted from semantic token definitions.
- * The CSS file does not define a named primitive scale yet — these are the
- * raw values currently inlined into semantic tokens.
+ * Production Color V2 also keeps a named primitive scale in UI Lab foundations/v2/system.ts
+ * (NEUTRAL / STATUS / CATEGORY) — these extracted swatches remain useful for Figma import.
  */
 export type PrimitiveSwatch = {
   id: string;
@@ -342,307 +774,599 @@ export const ALIAS_COLORS: AliasToken[] = [
   { name: '--category-capex', resolvesTo: '--color-category-capex' },
   { name: '--category-legal', resolvesTo: '--color-category-legal' },
   { name: '--category-review', resolvesTo: '--color-category-review' },
+  { name: '--category-leasing', resolvesTo: '--color-category-leasing' },
+  { name: '--category-uncategorized', resolvesTo: '--color-category-uncategorized' },
+  { name: '--category-other', resolvesTo: '--color-category-other' },
   { name: '--category-neutral', resolvesTo: '--chart-category-neutral' },
 ];
 
 export const TYPE_STYLES: TypeStyle[] = [
-  { name: 'Display', size: '--type-display-size', line: '--type-display-line', weight: '--weight-semibold', sample: 'Display 56 / 44' },
-  { name: 'Page title', size: '--type-page-title-size', line: '--type-page-title-line', weight: '--weight-semibold', sample: 'Page title' },
-  { name: 'Section title', size: '--type-section-title-size', line: '--type-section-title-line', weight: '--weight-semibold', sample: 'Section title' },
-  { name: 'Card title', size: '--type-card-title-size', line: '--type-card-title-line', weight: '--weight-semibold', sample: 'Card title' },
-  { name: 'Body', size: '--type-body-size', line: '--type-body-line', weight: '--weight-regular', sample: 'Body copy for longer reading.' },
-  { name: 'Small', size: '--type-small-size', line: '--type-small-line', weight: '--weight-regular', sample: 'Small supporting text.' },
-  { name: 'Compact', size: '--type-compact-size', line: '--type-compact-line', weight: '--weight-regular', sample: 'Compact UI text.' },
-  { name: 'Label', size: '--type-label-size', line: '--type-label-line', weight: '--weight-regular', sample: 'Label / caption' },
-  { name: 'Control', size: '--type-control-size', line: '--type-control-line', weight: '--type-control-weight', sample: 'Control label' },
-  { name: 'KPI', size: '--type-kpi-size', line: '--type-kpi-line', weight: '--type-kpi-weight', sample: '$12,450' },
+  {
+    "name": "Display",
+    "size": "--type-display-size",
+    "line": "--type-display-line",
+    "weight": "--weight-semibold",
+    "sample": "Display 56 / 60"
+  },
+  {
+    "name": "Page title",
+    "size": "--type-page-title-size",
+    "line": "--type-page-title-line",
+    "weight": "--weight-semibold",
+    "sample": "Page title"
+  },
+  {
+    "name": "Section title",
+    "size": "--type-section-title-size",
+    "line": "--type-section-title-line",
+    "weight": "--weight-semibold",
+    "sample": "Section title"
+  },
+  {
+    "name": "Card title",
+    "size": "--type-card-title-size",
+    "line": "--type-card-title-line",
+    "weight": "--weight-semibold",
+    "sample": "Card title"
+  },
+  {
+    "name": "Body",
+    "size": "--type-body-size",
+    "line": "--type-body-line",
+    "weight": "--weight-regular",
+    "sample": "Body copy for longer reading."
+  },
+  {
+    "name": "Small",
+    "size": "--type-small-size",
+    "line": "--type-small-line",
+    "weight": "--weight-regular",
+    "sample": "Small supporting text."
+  },
+  {
+    "name": "Compact",
+    "size": "--type-compact-size",
+    "line": "--type-compact-line",
+    "weight": "--weight-regular",
+    "sample": "Compact → Small Regular."
+  },
+  {
+    "name": "Label",
+    "size": "--type-label-size",
+    "line": "--type-label-line",
+    "weight": "--weight-regular",
+    "sample": "Label / caption"
+  },
+  {
+    "name": "Control",
+    "size": "--type-control-size",
+    "line": "--type-control-line",
+    "weight": "--type-control-weight",
+    "sample": "Control label"
+  },
+  {
+    "name": "KPI",
+    "size": "--type-kpi-size",
+    "line": "--type-kpi-line",
+    "weight": "--type-kpi-weight",
+    "sample": "$12,450"
+  },
+  {
+    "name": "Financial small",
+    "size": "--type-financial-small-size",
+    "line": "--type-financial-small-line",
+    "weight": "--weight-semibold",
+    "sample": "$2,480"
+  }
 ];
 
-/** Existing named roles with declared size / line / weight (no new tokens). */
+/** Named roles with declared size / line / weight — production Typography V2. */
 export const TYPE_SCALE: TypeScaleRole[] = [
   {
-    role: 'Display',
-    sizeToken: '--type-display-size',
-    lineToken: '--type-display-line',
-    weightToken: '--weight-semibold',
-    size: '56px',
-    line: '1.07',
-    weight: '600',
-    mobileSize: '44px',
-    kind: 'literal',
-    note: 'Mobile override ≤767px. Specimens often pair with bold (700) and negative tracking in CSS.',
-    sample: 'Display',
+    "role": "Display",
+    "sizeToken": "--type-display-size",
+    "lineToken": "--type-display-line",
+    "weightToken": "--weight-semibold",
+    "size": "56px",
+    "line": "60px",
+    "weight": "600",
+    "mobileSize": "44px",
+    "kind": "literal",
+    "note": "Tracking: --tracking-tight-4 (−0.04em). Mobile ≤767px → 44 / 47.",
+    "sample": "Display"
   },
   {
-    role: 'Page title',
-    sizeToken: '--type-page-title-size',
-    lineToken: '--type-page-title-line',
-    weightToken: '--weight-semibold',
-    size: '36px',
-    line: '1.2',
-    weight: '600',
-    mobileSize: '32px',
-    kind: 'literal',
-    note: 'Mobile override ≤767px.',
-    sample: 'Page title',
+    "role": "Page title",
+    "sizeToken": "--type-page-title-size",
+    "lineToken": "--type-page-title-line",
+    "weightToken": "--weight-semibold",
+    "size": "32px",
+    "line": "38px",
+    "weight": "600",
+    "mobileSize": "28px",
+    "kind": "literal",
+    "note": "Tracking: --tracking-tight-3. Was 36px in V1.",
+    "sample": "Page title"
   },
   {
-    role: 'Section title',
-    sizeToken: '--type-section-title-size',
-    lineToken: '--type-section-title-line',
-    weightToken: '--weight-semibold',
-    size: '24px',
-    line: '1.25',
-    weight: '600',
-    mobileSize: '22px',
-    kind: 'literal',
-    note: 'Mobile override ≤767px.',
-    sample: 'Section title',
+    "role": "Section title",
+    "sizeToken": "--type-section-title-size",
+    "lineToken": "--type-section-title-line",
+    "weightToken": "--weight-semibold",
+    "size": "24px",
+    "line": "30px",
+    "weight": "600",
+    "kind": "literal",
+    "note": "Tracking: --tracking-tight-2. No mobile size override.",
+    "sample": "Section title"
   },
   {
-    role: 'Card title',
-    sizeToken: '--type-card-title-size',
-    lineToken: '--type-card-title-line',
-    weightToken: '--weight-semibold',
-    size: '18px',
-    line: '1.35',
-    weight: '600',
-    kind: 'literal',
-    sample: 'Card title',
+    "role": "Card title",
+    "sizeToken": "--type-card-title-size",
+    "lineToken": "--type-card-title-line",
+    "weightToken": "--weight-semibold",
+    "size": "18px",
+    "line": "24px",
+    "weight": "600",
+    "kind": "literal",
+    "note": "Tracking: --tracking-tight-1.",
+    "sample": "Card title"
   },
   {
-    role: 'Body',
-    sizeToken: '--type-body-size',
-    lineToken: '--type-body-line',
-    weightToken: '--weight-regular',
-    size: '16px',
-    line: '1.5',
-    weight: '400',
-    kind: 'literal',
-    note: 'Same size/line as Control (16px / 1.5).',
-    sample: 'Body copy for longer reading.',
+    "role": "Body",
+    "sizeToken": "--type-body-size",
+    "lineToken": "--type-body-line",
+    "weightToken": "--weight-regular",
+    "size": "16px",
+    "line": "24px",
+    "weight": "400",
+    "kind": "literal",
+    "note": "Tracking: --tracking-normal. Same size/line as Control.",
+    "sample": "Body copy for longer reading."
   },
   {
-    role: 'Control',
-    sizeToken: '--type-control-size',
-    lineToken: '--type-control-line',
-    weightToken: '--type-control-weight',
-    size: '16px',
-    line: '1.5',
-    weight: '500',
-    mobileSize: '15px',
-    kind: 'literal',
-    note: 'Same size/line as Body; weight medium. Mobile size 15px (not on a named step). Button aliases this.',
-    sample: 'Control / button',
+    "role": "Control",
+    "sizeToken": "--type-control-size",
+    "lineToken": "--type-control-line",
+    "weightToken": "--type-control-weight",
+    "size": "16px",
+    "line": "24px",
+    "weight": "500",
+    "kind": "literal",
+    "note": "Body Medium — absorbs former 15px mobile control override.",
+    "sample": "Control / button"
   },
   {
-    role: 'Small',
-    sizeToken: '--type-small-size',
-    lineToken: '--type-small-line',
-    weightToken: '--weight-regular',
-    size: '14px',
-    line: '1.45',
-    weight: '400',
-    kind: 'literal',
-    sample: 'Small supporting text.',
+    "role": "Small",
+    "sizeToken": "--type-small-size",
+    "lineToken": "--type-small-line",
+    "weightToken": "--weight-regular",
+    "size": "14px",
+    "line": "20px",
+    "weight": "400",
+    "kind": "literal",
+    "note": "Absorbs Compact (13px) from V1.",
+    "sample": "Small supporting text."
   },
   {
-    role: 'Compact',
-    sizeToken: '--type-compact-size',
-    lineToken: '--type-compact-line',
-    weightToken: '--weight-regular',
-    size: '13px',
-    line: '1.4',
-    weight: '400',
-    kind: 'literal',
-    note: 'Only non-integer gap between 12 and 14 on the scale.',
-    sample: 'Compact UI text.',
+    "role": "Compact",
+    "sizeToken": "--type-compact-size",
+    "lineToken": "--type-compact-line",
+    "weightToken": "--weight-regular",
+    "size": "14px",
+    "line": "20px",
+    "weight": "400",
+    "kind": "alias",
+    "aliasesTo": "--type-small-*",
+    "note": "Absorbed into Small Regular (Typography V2).",
+    "sample": "Compact UI text."
   },
   {
-    role: 'Label',
-    sizeToken: '--type-label-size',
-    lineToken: '--type-label-line',
-    weightToken: '--weight-regular',
-    size: '12px',
-    line: '1.35',
-    weight: '400',
-    kind: 'literal',
-    note: 'Caption and table-header alias this size/line.',
-    sample: 'Label / meta',
+    "role": "Label",
+    "sizeToken": "--type-label-size",
+    "lineToken": "--type-label-line",
+    "weightToken": "--weight-regular",
+    "size": "12px",
+    "line": "16px",
+    "weight": "400",
+    "kind": "literal",
+    "note": "Caption and table-header alias this size/line.",
+    "sample": "Label / meta"
   },
   {
-    role: 'KPI',
-    sizeToken: '--type-kpi-size',
-    lineToken: '--type-kpi-line',
-    weightToken: '--type-kpi-weight',
-    size: '36px',
-    line: '1.2',
-    weight: '600',
-    mobileSize: '32px',
-    kind: 'alias',
-    aliasesTo: '--type-page-title-* + --weight-semibold',
-    note: 'Pure alias of page title size/line + semibold. Used on dashboard operating metrics.',
-    sample: '$12,450',
+    "role": "KPI",
+    "sizeToken": "--type-kpi-size",
+    "lineToken": "--type-kpi-line",
+    "weightToken": "--type-kpi-weight",
+    "size": "36px",
+    "line": "40px",
+    "weight": "600",
+    "mobileSize": "32px",
+    "kind": "literal",
+    "note": "Financial Large — distinct from page title. Tracking: --tracking-tight-3.",
+    "sample": "$12,450"
   },
   {
-    role: 'Button',
-    sizeToken: '--type-button-size',
-    lineToken: '--type-button-line',
-    weightToken: '--type-button-weight',
-    size: '16px',
-    line: '1.5',
-    weight: '500',
-    mobileSize: '15px',
-    kind: 'alias',
-    aliasesTo: '--type-control-*',
-    note: 'Aliases control size/line/weight. Also exposed as --font-button / --font-button-strong.',
-    sample: 'Button label',
+    "role": "Financial small",
+    "sizeToken": "--type-financial-small-size",
+    "lineToken": "--type-financial-small-line",
+    "weightToken": "--weight-semibold",
+    "size": "24px",
+    "line": "28px",
+    "weight": "600",
+    "kind": "literal",
+    "note": "Tracking: --tracking-tight-2. Secondary financial emphasis.",
+    "sample": "$2,480"
   },
   {
-    role: 'Caption',
-    sizeToken: '--type-caption-size',
-    lineToken: '--type-caption-line',
-    weightToken: '--weight-regular',
-    size: '12px',
-    line: '1.35',
-    weight: '400',
-    kind: 'alias',
-    aliasesTo: '--type-label-*',
-    note: 'Alias of label. Sparse usage (e.g. property workspace caption).',
-    sample: 'Caption',
+    "role": "Button",
+    "sizeToken": "--type-button-size",
+    "lineToken": "--type-button-line",
+    "weightToken": "--type-button-weight",
+    "size": "16px",
+    "line": "24px",
+    "weight": "500",
+    "kind": "alias",
+    "aliasesTo": "--type-control-*",
+    "note": "Aliases control size/line/weight.",
+    "sample": "Button label"
   },
   {
-    role: 'Table header',
-    sizeToken: '--type-table-header-size',
-    lineToken: '--type-table-header-line',
-    weightToken: '--weight-medium',
-    size: '12px',
-    line: '1.35',
-    weight: '500',
-    kind: 'alias',
-    aliasesTo: '--type-label-*',
-    note: 'Alias of label size/line; globals.css pairs with medium weight + 0.5px tracking.',
-    sample: 'Table header',
+    "role": "Caption",
+    "sizeToken": "--type-caption-size",
+    "lineToken": "--type-caption-line",
+    "weightToken": "--weight-regular",
+    "size": "12px",
+    "line": "16px",
+    "weight": "400",
+    "kind": "alias",
+    "aliasesTo": "--type-label-*",
+    "sample": "Caption"
   },
+  {
+    "role": "Table header",
+    "sizeToken": "--type-table-header-size",
+    "lineToken": "--type-table-header-line",
+    "weightToken": "--weight-medium",
+    "size": "12px",
+    "line": "16px",
+    "weight": "500",
+    "kind": "alias",
+    "aliasesTo": "--type-label-*",
+    "note": "Alias of label size/line; medium weight.",
+    "sample": "Table header"
+  }
 ];
 
 export const TYPE_TOKENS: TypeTokenRow[] = [
   {
-    name: '--font-family-primary',
-    value: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    group: 'family',
-  },
-  { name: '--type-display-size', value: '56px', mobileValue: '44px', group: 'size' },
-  { name: '--type-page-title-size', value: '36px', mobileValue: '32px', group: 'size' },
-  { name: '--type-section-title-size', value: '24px', mobileValue: '22px', group: 'size' },
-  { name: '--type-card-title-size', value: '18px', group: 'size' },
-  { name: '--type-body-size', value: '16px', group: 'size', note: 'Matches --type-control-size on desktop.' },
-  { name: '--type-control-size', value: '16px', mobileValue: '15px', group: 'size', note: '15px is only used here — not a named scale step.' },
-  { name: '--type-small-size', value: '14px', group: 'size' },
-  { name: '--type-compact-size', value: '13px', group: 'size' },
-  { name: '--type-label-size', value: '12px', group: 'size' },
-  { name: '--type-display-line', value: '1.07', group: 'line' },
-  { name: '--type-page-title-line', value: '1.2', group: 'line' },
-  { name: '--type-section-title-line', value: '1.25', group: 'line' },
-  { name: '--type-card-title-line', value: '1.35', group: 'line', note: 'Same unitless value as label line.' },
-  { name: '--type-body-line', value: '1.5', group: 'line', note: 'Matches control line.' },
-  { name: '--type-control-line', value: '1.5', group: 'line' },
-  { name: '--type-small-line', value: '1.45', group: 'line' },
-  { name: '--type-compact-line', value: '1.4', group: 'line' },
-  { name: '--type-label-line', value: '1.35', group: 'line' },
-  { name: '--weight-regular', value: '400', group: 'weight' },
-  { name: '--weight-medium', value: '500', group: 'weight' },
-  { name: '--weight-semibold', value: '600', group: 'weight' },
-  { name: '--weight-bold', value: '700', group: 'weight' },
-  { name: '--type-control-weight', value: 'var(--weight-medium)', resolvesTo: '500', group: 'weight' },
-  { name: '--type-control-weight-strong', value: 'var(--weight-semibold)', resolvesTo: '600', group: 'weight' },
-  { name: '--type-button-weight', value: 'var(--type-control-weight)', resolvesTo: '500', group: 'weight', note: 'Alias chain → control → medium.' },
-  { name: '--type-kpi-weight', value: 'var(--weight-semibold)', resolvesTo: '600', group: 'weight' },
-  {
-    name: '--font-button',
-    value: 'var(--type-button-weight) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)',
-    resolvesTo: '500 16px/1.5 Inter…',
-    group: 'composite',
+    "name": "--font-family-primary",
+    "value": "Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "group": "family"
   },
   {
-    name: '--font-button-strong',
-    value: 'var(--type-control-weight-strong) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)',
-    resolvesTo: '600 16px/1.5 Inter…',
-    group: 'composite',
+    "name": "--tracking-tight-4",
+    "value": "-0.04em",
+    "group": "tracking",
+    "note": "Display tracking."
   },
   {
-    name: '--font-body',
-    value: 'var(--weight-regular) var(--type-body-size)/var(--type-body-line) var(--font-family-primary)',
-    resolvesTo: '400 16px/1.5 Inter…',
-    group: 'composite',
+    "name": "--tracking-tight-3",
+    "value": "-0.03em",
+    "group": "tracking",
+    "note": "Page title / KPI tracking."
   },
   {
-    name: '--font-small',
-    value: 'var(--weight-regular) var(--type-small-size)/var(--type-small-line) var(--font-family-primary)',
-    resolvesTo: '400 14px/1.45 Inter…',
-    group: 'composite',
+    "name": "--tracking-tight-2",
+    "value": "-0.02em",
+    "group": "tracking",
+    "note": "Section / financial-small tracking."
   },
   {
-    name: '--font-label',
-    value: 'var(--weight-regular) var(--type-label-size)/var(--type-label-line) var(--font-family-primary)',
-    resolvesTo: '400 12px/1.35 Inter…',
-    group: 'composite',
+    "name": "--tracking-tight-1",
+    "value": "-0.01em",
+    "group": "tracking",
+    "note": "Card title tracking."
   },
   {
-    name: '--font-compact',
-    value: 'var(--weight-regular) var(--type-compact-size)/var(--type-compact-line) var(--font-family-primary)',
-    resolvesTo: '400 13px/1.4 Inter…',
-    group: 'composite',
-    note: 'Defined but rarely referenced vs raw --type-compact-* properties.',
+    "name": "--tracking-normal",
+    "value": "0em",
+    "group": "tracking"
   },
   {
-    name: '--type-kpi-size',
-    value: 'var(--type-page-title-size)',
-    resolvesTo: '36px (32px mobile)',
-    group: 'alias',
+    "name": "--type-display-size",
+    "value": "56px",
+    "mobileValue": "44px",
+    "group": "size"
   },
   {
-    name: '--type-kpi-line',
-    value: 'var(--type-page-title-line)',
-    resolvesTo: '1.2',
-    group: 'alias',
+    "name": "--type-page-title-size",
+    "value": "32px",
+    "mobileValue": "28px",
+    "group": "size"
   },
   {
-    name: '--type-button-size',
-    value: 'var(--type-control-size)',
-    resolvesTo: '16px (15px mobile)',
-    group: 'alias',
+    "name": "--type-section-title-size",
+    "value": "24px",
+    "group": "size"
   },
   {
-    name: '--type-button-line',
-    value: 'var(--type-control-line)',
-    resolvesTo: '1.5',
-    group: 'alias',
+    "name": "--type-card-title-size",
+    "value": "18px",
+    "group": "size"
   },
   {
-    name: '--type-caption-size',
-    value: 'var(--type-label-size)',
-    resolvesTo: '12px',
-    group: 'alias',
+    "name": "--type-body-size",
+    "value": "16px",
+    "group": "size",
+    "note": "Matches --type-control-size."
   },
   {
-    name: '--type-caption-line',
-    value: 'var(--type-label-line)',
-    resolvesTo: '1.35',
-    group: 'alias',
+    "name": "--type-control-size",
+    "value": "16px",
+    "group": "size",
+    "note": "No separate mobile 15px step in V2."
   },
   {
-    name: '--type-table-header-size',
-    value: 'var(--type-label-size)',
-    resolvesTo: '12px',
-    group: 'alias',
+    "name": "--type-small-size",
+    "value": "14px",
+    "group": "size"
   },
   {
-    name: '--type-table-header-line',
-    value: 'var(--type-label-line)',
-    resolvesTo: '1.35',
-    group: 'alias',
+    "name": "--type-compact-size",
+    "value": "var(--type-small-size)",
+    "resolvesTo": "14px",
+    "group": "size",
+    "note": "Absorbed into small."
   },
+  {
+    "name": "--type-label-size",
+    "value": "12px",
+    "group": "size"
+  },
+  {
+    "name": "--type-kpi-size",
+    "value": "36px",
+    "mobileValue": "32px",
+    "group": "size"
+  },
+  {
+    "name": "--type-financial-small-size",
+    "value": "24px",
+    "group": "size"
+  },
+  {
+    "name": "--type-display-line",
+    "value": "60px",
+    "mobileValue": "47px",
+    "group": "line"
+  },
+  {
+    "name": "--type-page-title-line",
+    "value": "38px",
+    "mobileValue": "33px",
+    "group": "line"
+  },
+  {
+    "name": "--type-section-title-line",
+    "value": "30px",
+    "group": "line"
+  },
+  {
+    "name": "--type-card-title-line",
+    "value": "24px",
+    "group": "line"
+  },
+  {
+    "name": "--type-body-line",
+    "value": "24px",
+    "group": "line",
+    "note": "Matches control line."
+  },
+  {
+    "name": "--type-control-line",
+    "value": "24px",
+    "group": "line"
+  },
+  {
+    "name": "--type-small-line",
+    "value": "20px",
+    "group": "line"
+  },
+  {
+    "name": "--type-compact-line",
+    "value": "var(--type-small-line)",
+    "resolvesTo": "20px",
+    "group": "line"
+  },
+  {
+    "name": "--type-label-line",
+    "value": "16px",
+    "group": "line"
+  },
+  {
+    "name": "--type-kpi-line",
+    "value": "40px",
+    "mobileValue": "36px",
+    "group": "line"
+  },
+  {
+    "name": "--type-financial-small-line",
+    "value": "28px",
+    "group": "line"
+  },
+  {
+    "name": "--type-display-tracking",
+    "value": "var(--tracking-tight-4)",
+    "resolvesTo": "-0.04em",
+    "group": "tracking"
+  },
+  {
+    "name": "--type-page-title-tracking",
+    "value": "var(--tracking-tight-3)",
+    "resolvesTo": "-0.03em",
+    "group": "tracking"
+  },
+  {
+    "name": "--type-section-title-tracking",
+    "value": "var(--tracking-tight-2)",
+    "resolvesTo": "-0.02em",
+    "group": "tracking"
+  },
+  {
+    "name": "--type-card-title-tracking",
+    "value": "var(--tracking-tight-1)",
+    "resolvesTo": "-0.01em",
+    "group": "tracking"
+  },
+  {
+    "name": "--type-body-tracking",
+    "value": "var(--tracking-normal)",
+    "resolvesTo": "0em",
+    "group": "tracking"
+  },
+  {
+    "name": "--type-small-tracking",
+    "value": "var(--tracking-normal)",
+    "resolvesTo": "0em",
+    "group": "tracking"
+  },
+  {
+    "name": "--type-label-tracking",
+    "value": "var(--tracking-normal)",
+    "resolvesTo": "0em",
+    "group": "tracking"
+  },
+  {
+    "name": "--type-kpi-tracking",
+    "value": "var(--tracking-tight-3)",
+    "resolvesTo": "-0.03em",
+    "group": "tracking"
+  },
+  {
+    "name": "--type-financial-small-tracking",
+    "value": "var(--tracking-tight-2)",
+    "resolvesTo": "-0.02em",
+    "group": "tracking"
+  },
+  {
+    "name": "--weight-regular",
+    "value": "400",
+    "group": "weight"
+  },
+  {
+    "name": "--weight-medium",
+    "value": "500",
+    "group": "weight"
+  },
+  {
+    "name": "--weight-semibold",
+    "value": "600",
+    "group": "weight"
+  },
+  {
+    "name": "--weight-bold",
+    "value": "700",
+    "group": "weight"
+  },
+  {
+    "name": "--type-control-weight",
+    "value": "var(--weight-medium)",
+    "resolvesTo": "500",
+    "group": "weight"
+  },
+  {
+    "name": "--type-control-weight-strong",
+    "value": "var(--weight-semibold)",
+    "resolvesTo": "600",
+    "group": "weight"
+  },
+  {
+    "name": "--type-button-weight",
+    "value": "var(--type-control-weight)",
+    "resolvesTo": "500",
+    "group": "weight",
+    "note": "Alias chain → control → medium."
+  },
+  {
+    "name": "--type-kpi-weight",
+    "value": "var(--weight-semibold)",
+    "resolvesTo": "600",
+    "group": "weight"
+  },
+  {
+    "name": "--font-button",
+    "value": "var(--type-button-weight) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
+    "resolvesTo": "500 16px/24px Inter…",
+    "group": "composite"
+  },
+  {
+    "name": "--font-button-strong",
+    "value": "var(--type-control-weight-strong) var(--type-button-size)/var(--type-button-line) var(--font-family-primary)",
+    "resolvesTo": "600 16px/24px Inter…",
+    "group": "composite"
+  },
+  {
+    "name": "--font-body",
+    "value": "var(--weight-regular) var(--type-body-size)/var(--type-body-line) var(--font-family-primary)",
+    "resolvesTo": "400 16px/24px Inter…",
+    "group": "composite"
+  },
+  {
+    "name": "--font-small",
+    "value": "var(--weight-regular) var(--type-small-size)/var(--type-small-line) var(--font-family-primary)",
+    "resolvesTo": "400 14px/20px Inter…",
+    "group": "composite"
+  },
+  {
+    "name": "--font-label",
+    "value": "var(--weight-regular) var(--type-label-size)/var(--type-label-line) var(--font-family-primary)",
+    "resolvesTo": "400 12px/16px Inter…",
+    "group": "composite"
+  },
+  {
+    "name": "--font-compact",
+    "value": "var(--weight-regular) var(--type-compact-size)/var(--type-compact-line) var(--font-family-primary)",
+    "resolvesTo": "400 14px/20px Inter…",
+    "group": "composite",
+    "note": "Resolves to Small Regular."
+  },
+  {
+    "name": "--type-button-size",
+    "value": "var(--type-control-size)",
+    "resolvesTo": "16px",
+    "group": "alias"
+  },
+  {
+    "name": "--type-button-line",
+    "value": "var(--type-control-line)",
+    "resolvesTo": "24px",
+    "group": "alias"
+  },
+  {
+    "name": "--type-caption-size",
+    "value": "var(--type-label-size)",
+    "resolvesTo": "12px",
+    "group": "alias"
+  },
+  {
+    "name": "--type-caption-line",
+    "value": "var(--type-label-line)",
+    "resolvesTo": "16px",
+    "group": "alias"
+  },
+  {
+    "name": "--type-table-header-size",
+    "value": "var(--type-label-size)",
+    "resolvesTo": "12px",
+    "group": "alias"
+  },
+  {
+    "name": "--type-table-header-line",
+    "value": "var(--type-label-line)",
+    "resolvesTo": "16px",
+    "group": "alias"
+  }
 ];
 
 /** Kept for Foundations JSON export / legacy measure list. */
@@ -656,169 +1380,373 @@ export const TYPE_MEASURES: MeasureToken[] = TYPE_TOKENS.map((token) => ({
 
 /** Hardcoded font-size literals found outside tokens (app + components, excl. ui-lab). */
 export const HARDCODED_TYPE_SIZES: HardcodedTypeSize[] = [
-  { value: '10px', count: 5, examples: ['.eyebrow', '.chart-legend', '.unit-status', '.bottom-nav-count', 'workspace mobile override'] },
-  { value: '11px', count: 5, examples: ['.nav-count', '.review-check small', '.utility-property-head span', 'origin-breakdown / property overrides'] },
-  { value: '11.5px', count: 1, examples: ['.property-subnav button (mobile)'] },
-  { value: '12px', count: 1, examples: ['raw 12px still appears beside --type-label-size'] },
-  { value: '15px', count: 2, examples: ['app-foundations mobile nav !important (also the control mobile token)'] },
-  { value: '17px', count: 3, examples: ['.property-panel-head h2', '.property-preview-identity strong', '.utility-card-type'] },
-  { value: '20px', count: 2, examples: ['.utility-property-head h2', '.utility-detail-provider'] },
-  { value: '26px', count: 1, examples: ['.workspace-modal-head h2'] },
-  { value: '28px', count: 1, examples: ['.workspace-modal-close'] },
+  {
+    "value": "10px",
+    "count": 5,
+    "examples": [
+      ".eyebrow",
+      ".chart-legend",
+      ".unit-status",
+      ".bottom-nav-count",
+      "workspace mobile override"
+    ]
+  },
+  {
+    "value": "11px",
+    "count": 5,
+    "examples": [
+      ".nav-count",
+      ".review-check small",
+      ".utility-property-head span",
+      "origin-breakdown / property overrides"
+    ]
+  },
+  {
+    "value": "11.5px",
+    "count": 1,
+    "examples": [
+      ".property-subnav button (mobile)"
+    ]
+  },
+  {
+    "value": "17px",
+    "count": 3,
+    "examples": [
+      ".property-panel-head h2",
+      ".property-preview-identity strong",
+      ".utility-card-type"
+    ]
+  },
+  {
+    "value": "20px",
+    "count": 2,
+    "examples": [
+      ".utility-property-head h2",
+      ".utility-detail-provider"
+    ]
+  },
+  {
+    "value": "26px",
+    "count": 1,
+    "examples": [
+      ".workspace-modal-head h2"
+    ]
+  }
 ];
 
-/** Letter-spacing is not tokenized. These are the distinct ad-hoc values in product CSS. */
+/** Letter-spacing is tokenized in Typography V2 — roles map to --tracking-*. */
 export const LETTER_SPACING_USAGE: { value: string; count: number; roleHint: string }[] = [
-  { value: '0', count: 10, roleHint: 'Explicit reset on buttons, titles, labels' },
-  { value: '0.08em', count: 6, roleHint: 'Uppercase kickers / section labels' },
-  { value: '-0.035em', count: 4, roleHint: 'Page titles / large values' },
-  { value: '-0.025em', count: 4, roleHint: 'Section titles' },
-  { value: '-0.03em', count: 5, roleHint: 'Landing / transaction heroes' },
-  { value: '-0.02em', count: 3, roleHint: 'Shell / expense labels' },
-  { value: '-0.045em', count: 1, roleHint: 'Display KPI (.pulse-earned-value)' },
-  { value: '-0.04em', count: 1, roleHint: 'Dashboard operating large value' },
-  { value: '0.04em', count: 2, roleHint: 'Uppercase landing / upcoming date' },
-  { value: '0.12em', count: 1, roleHint: 'Utilities property eyebrow' },
-  { value: '0.5px', count: 2, roleHint: 'globals.css table header tracking (px, not em)' },
-  { value: '0.45px', count: 1, roleHint: 'workspace-common mobile override' },
-  { value: '-0.015em / -0.012em / -0.01em', count: 4, roleHint: 'One-off title tightening' },
+  {
+    "value": "-0.04em",
+    "count": 1,
+    "roleHint": "--tracking-tight-4 · Display"
+  },
+  {
+    "value": "-0.03em",
+    "count": 2,
+    "roleHint": "--tracking-tight-3 · Page title / KPI"
+  },
+  {
+    "value": "-0.02em",
+    "count": 2,
+    "roleHint": "--tracking-tight-2 · Section / financial-small"
+  },
+  {
+    "value": "-0.01em",
+    "count": 1,
+    "roleHint": "--tracking-tight-1 · Card title"
+  },
+  {
+    "value": "0em",
+    "count": 4,
+    "roleHint": "--tracking-normal · Body / Small / Label / Control"
+  }
 ];
 
 export const TYPE_FINDINGS: Finding[] = [
   {
-    severity: 'warning',
-    title: 'No letter-spacing tokens',
-    detail: 'Tracking is entirely ad-hoc in component CSS (0, ±0.01–0.045em, 0.04–0.12em, plus 0.5px / 0.45px). Nothing in design-tokens.css defines tracking for display, title, or kicker roles.',
+    "severity": "info",
+    "title": "Typography V2 is production Current",
+    "detail": "Page title 32/38, absolute px line-heights, tracking tokens, Compact → Small, and Financial Small are live in app/design-tokens.css. V1 scale is archived."
   },
   {
-    severity: 'warning',
-    title: 'Redundant size aliases',
-    detail: '--type-kpi-* aliases page title; --type-button-* aliases control; --type-caption-* and --type-table-header-* alias label. Useful as roles, but they do not add distinct measures — easy to mistake for a longer scale in Figma.',
+    "severity": "info",
+    "title": "Tracking tokens exist",
+    "detail": "--tracking-tight-4…1 and --tracking-normal are defined; role-level --type-*-tracking aliases them. Product CSS may still have residual ad-hoc tracking until call sites migrate fully."
   },
   {
-    severity: 'warning',
-    title: 'Body and control share 16 / 1.5',
-    detail: '--type-body-size/line and --type-control-size/line are identical on desktop (16px / 1.5). Control alone drops to 15px on mobile, so buttons diverge from body without a named 15px step.',
+    "severity": "info",
+    "title": "Compact aliases Small",
+    "detail": "--type-compact-* resolves to --type-small-*. Prefer Small Regular in new work."
   },
   {
-    severity: 'info',
-    title: 'Compact 13px is the only half-step',
-    detail: 'Scale sizes: 56, 36, 24, 18, 16, 14, 13, 12 (+ mobile 44, 32, 22, 15). Compact sits between small and label; several surfaces skip it and hardcode 11px / 10px instead.',
+    "severity": "info",
+    "title": "KPI is distinct from page title",
+    "detail": "KPI (Financial Large) is 36/40 with its own tokens — no longer an alias of page title (32/38)."
   },
   {
-    severity: 'info',
-    title: 'Hardcoded sizes outside the scale',
-    detail: 'Product CSS still uses 10, 11, 11.5, 15, 17, 20, 26, 28px. Closest tokens would be label (12), compact (13), small (14), control mobile (15), card (18), section (24) — none match 10/11/17/20/26.',
+    "severity": "info",
+    "title": "Hardcoded sizes outside the scale",
+    "detail": "Product CSS may still use 10, 11, 11.5, 17, 20, 26px. Closest tokens: label (12), small (14), card (18), section (24), page (32)."
   },
   {
-    severity: 'info',
-    title: 'Line-height often bypassed',
-    detail: 'Many components set raw line-height (1, 1.1, 1.15, 1.2, 1.4, or px like 14/18/20/26) instead of the matching --type-*-line token, even when font-size uses a token.',
-  },
-  {
-    severity: 'info',
-    title: 'Composite --font-* coverage is uneven',
-    detail: '--font-button / --font-button-strong are widely used; --font-body / --font-small / --font-label appear mainly in ledger; --font-compact is barely referenced. Display, page title, section, card, and KPI have no composite shorthand.',
-  },
-  {
-    severity: 'info',
-    title: 'Weight tokens exist; roles hardcode pairings',
-    detail: 'Four weights (400–700) are tokenized. Named roles do not own a default weight in CSS variables except control/button/KPI. Specimens assume semibold for titles, but call sites mix medium / semibold / bold freely.',
-  },
+    "severity": "info",
+    "title": "Alias roles remain",
+    "detail": "Button → Control; Caption / Table header → Label; Compact → Small. Useful as roles, not extra measures."
+  }
 ];
 
 export const RADIUS_TOKENS: MeasureToken[] = [
-  { name: '--radius-bar', value: '4px' },
-  { name: '--radius-control-compact', value: '8px' },
-  { name: '--radius-control', value: '12px' },
-  { name: '--radius-module', value: '16px' },
-  { name: '--radius-navigation', value: '18px' },
-  { name: '--radius-card', value: '20px' },
-  { name: '--radius-shell', value: '22px' },
-  { name: '--radius-large', value: '24px' },
-  { name: '--radius-sheet', value: 'var(--radius-large)' },
-  { name: '--radius-pill', value: '999px' },
-  { name: '--radius', value: 'var(--radius-control-compact)', note: 'Legacy alias' },
-  { name: '--radius-lg', value: 'var(--radius-control)', note: 'Legacy alias' },
+  {
+    "name": "--radius-none",
+    "value": "0"
+  },
+  {
+    "name": "--radius-bar",
+    "value": "4px",
+    "note": "sm — charts / checkboxes"
+  },
+  {
+    "name": "--radius-control-compact",
+    "value": "8px",
+    "note": "md — inputs"
+  },
+  {
+    "name": "--radius-control",
+    "value": "12px",
+    "note": "lg — cards / dropdowns"
+  },
+  {
+    "name": "--radius-module",
+    "value": "12px",
+    "note": "→ lg"
+  },
+  {
+    "name": "--radius-navigation",
+    "value": "12px",
+    "note": "consolidated to lg"
+  },
+  {
+    "name": "--radius-card",
+    "value": "12px",
+    "note": "→ lg"
+  },
+  {
+    "name": "--radius-shell",
+    "value": "12px",
+    "note": "consolidated to lg"
+  },
+  {
+    "name": "--radius-popover",
+    "value": "16px",
+    "note": "xl — popovers"
+  },
+  {
+    "name": "--radius-large",
+    "value": "24px",
+    "note": "2xl — modals"
+  },
+  {
+    "name": "--radius-sheet",
+    "value": "var(--radius-large)"
+  },
+  {
+    "name": "--radius-pill",
+    "value": "999px"
+  },
+  {
+    "name": "--radius",
+    "value": "var(--radius-control-compact)",
+    "note": "Legacy alias"
+  },
+  {
+    "name": "--radius-lg",
+    "value": "var(--radius-control)",
+    "note": "Legacy alias"
+  }
 ];
 
 export const BORDER_TOKENS: MeasureToken[] = [
-  { name: '--border-width', value: '1px' },
-  { name: '--color-border', value: 'rgba(18, 22, 20, 0.10) / rgba(255, 255, 255, 0.10)' },
-  { name: '--color-border-strong', value: 'rgba(18, 22, 20, 0.18) / rgba(255, 255, 255, 0.18)' },
+  {
+    "name": "--border-width",
+    "value": "1px"
+  },
+  {
+    "name": "--focus-outline-width",
+    "value": "2px"
+  },
+  {
+    "name": "--focus-outline-offset",
+    "value": "2px"
+  },
+  {
+    "name": "--color-border",
+    "value": "#E4E4E7 / #27272A"
+  },
+  {
+    "name": "--color-border-strong",
+    "value": "#D4D4D8 / #3F3F46"
+  }
 ];
 
 export const SPACE_TOKENS: MeasureToken[] = [
-  { name: '--space-1', value: '4px' },
-  { name: '--space-2', value: '8px' },
-  { name: '--space-3', value: '12px' },
-  { name: '--space-4', value: '16px' },
-  { name: '--space-5', value: '20px' },
-  { name: '--space-6', value: '24px' },
-  { name: '--space-8', value: '32px' },
-  { name: '--space-10', value: '40px' },
+  {
+    "name": "--space-0",
+    "value": "2px",
+    "note": "optical only"
+  },
+  {
+    "name": "--space-1",
+    "value": "4px"
+  },
+  {
+    "name": "--space-2",
+    "value": "8px"
+  },
+  {
+    "name": "--space-3",
+    "value": "12px"
+  },
+  {
+    "name": "--space-4",
+    "value": "16px"
+  },
+  {
+    "name": "--space-5",
+    "value": "20px"
+  },
+  {
+    "name": "--space-6",
+    "value": "24px"
+  },
+  {
+    "name": "--space-8",
+    "value": "32px"
+  },
+  {
+    "name": "--space-10",
+    "value": "40px"
+  },
+  {
+    "name": "--space-12",
+    "value": "48px"
+  },
+  {
+    "name": "--space-16",
+    "value": "64px"
+  },
+  {
+    "name": "--space-20",
+    "value": "80px"
+  },
+  {
+    "name": "--space-page-desktop",
+    "value": "var(--space-8)",
+    "note": "32px"
+  },
+  {
+    "name": "--space-page-mobile",
+    "value": "var(--space-4)",
+    "note": "16px"
+  }
 ];
 
 export const SHADOW_TOKENS: ColorToken[] = [
-  { name: '--shadow-card', group: 'misc', light: 'none', dark: '0 2px 14px rgba(0, 0, 0, 0.45)', note: 'Desktop light adds soft shadow ≥768px.' },
-  { name: '--shadow-card-hover', group: 'misc', light: 'none', dark: '0 10px 28px rgba(0, 0, 0, 0.55)' },
-  { name: '--shadow-overlay', group: 'misc', light: '0 16px 40px rgba(18, 22, 20, 0.12), 0 2px 8px rgba(18, 22, 20, 0.06)', dark: '0 18px 48px rgba(0, 0, 0, 0.72), 0 4px 12px rgba(0, 0, 0, 0.5)' },
-  { name: '--shadow-popover', group: 'misc', light: '0 12px 32px rgba(18, 22, 20, 0.10), 0 2px 8px rgba(18, 22, 20, 0.05)', dark: '0 14px 36px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45)' },
-  { name: '--shadow-toast', group: 'misc', light: '0 14px 38px rgba(0, 0, 0, 0.16)', dark: '0 14px 38px rgba(0, 0, 0, 0.6)' },
-  { name: '--shadow-slider', group: 'misc', light: '0 2px 7px rgba(0, 0, 0, 0.22)', dark: '0 2px 8px rgba(0, 0, 0, 0.5)' },
+  {
+    "name": "--shadow-none",
+    "group": "misc",
+    "light": "none",
+    "dark": "none",
+    "note": "Default for cards."
+  },
+  {
+    "name": "--shadow-sm",
+    "group": "misc",
+    "light": "0 1px 3px rgba(0, 0, 0, 0.10)",
+    "dark": "0 1px 3px rgba(0, 0, 0, 0.30)"
+  },
+  {
+    "name": "--shadow-md",
+    "group": "misc",
+    "light": "0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04)",
+    "dark": "0 4px 16px rgba(0, 0, 0, 0.35), 0 1px 4px rgba(0, 0, 0, 0.20)"
+  },
+  {
+    "name": "--shadow-lg",
+    "group": "misc",
+    "light": "0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06)",
+    "dark": "0 16px 48px rgba(0, 0, 0, 0.50), 0 4px 12px rgba(0, 0, 0, 0.25)"
+  },
+  {
+    "name": "--shadow-card",
+    "group": "misc",
+    "light": "var(--shadow-none)",
+    "dark": "var(--shadow-none)",
+    "note": "Maps to none."
+  },
+  {
+    "name": "--shadow-card-hover",
+    "group": "misc",
+    "light": "var(--shadow-none)",
+    "dark": "var(--shadow-none)"
+  },
+  {
+    "name": "--shadow-overlay",
+    "group": "misc",
+    "light": "var(--shadow-lg)",
+    "dark": "var(--shadow-lg)"
+  },
+  {
+    "name": "--shadow-popover",
+    "group": "misc",
+    "light": "var(--shadow-md)",
+    "dark": "var(--shadow-md)"
+  },
+  {
+    "name": "--shadow-toast",
+    "group": "misc",
+    "light": "var(--shadow-lg)",
+    "dark": "var(--shadow-lg)"
+  },
+  {
+    "name": "--shadow-slider",
+    "group": "misc",
+    "light": "var(--shadow-sm)",
+    "dark": "var(--shadow-sm)"
+  }
 ];
 
 export const FINDINGS: Finding[] = [
   {
-    severity: 'warning',
-    title: 'No named primitive color scale',
-    detail: 'app/design-tokens.css inlines hex/rgba into semantic tokens. There is no gray-100 / brand-500 layer to remap in Figma yet — export treats literals as extracted primitives.',
+    "severity": "info",
+    "title": "Color V2 is production Current",
+    "detail": "Neutral brand, white page, shared category family (including leasing / uncategorized / other), and status hues are live in app/design-tokens.css. Purple-brand V1 is archived."
   },
   {
-    severity: 'warning',
-    title: 'Desktop light page color diverges',
-    detail: '--color-page is #f4f3f7 by default, but ≥768px :root:not([data-theme="dark"]) sets #f4f4f4. Light panels and mobile keep the lavender-gray page tint.',
+    "severity": "info",
+    "title": "Named primitives live beside semantics",
+    "detail": "UI Lab foundations/v2/system.ts holds NEUTRAL / STATUS / CATEGORY primitives that resolveSemantic uses. Production CSS still inlines hex into --color-* (no --neutral-100 CSS vars yet)."
   },
   {
-    severity: 'warning',
-    title: 'Missing dark overrides',
-    detail: '--color-brand-fill, --color-unread, --color-media, and --color-on-negative have no [data-theme="dark"] literals, so they keep the light values.',
+    "severity": "info",
+    "title": "Legacy alias layers",
+    "detail": "--theme-*, --bg-*, --text-*, --positive/--negative, and --accent all alias --color-* / --chart-*. Prefer semantic --color-* when refining in Figma."
   },
   {
-    severity: 'warning',
-    title: 'Near-duplicate category hues',
-    detail: 'Maintenance / management / utilities appear as both --color-category-* and --chart-series-* / --chart-expense-* with slightly different hex values (e.g. #e27613 vs #e07a12 vs #d97706).',
+    "severity": "info",
+    "title": "Category family is unified",
+    "detail": "--color-category-* and --chart-series-* / --chart-expense-* share the same V2 hues (no near-duplicate hex drift from V1)."
   },
   {
-    severity: 'info',
-    title: 'Legacy alias layers',
-    detail: '--theme-*, --bg-*, --text-*, --positive/--negative, and --accent all alias --color-* / --chart-*. Prefer semantic --color-* when refining in Figma.',
+    "severity": "info",
+    "title": "Hardcoded overlays outside tokens",
+    "detail": "Modal/sheet backdrops may still use raw rgba in app CSS instead of --color-overlay — absorb when touching those surfaces."
   },
   {
-    severity: 'info',
-    title: 'Hardcoded overlays outside tokens',
-    detail: 'Modal/sheet backdrops still use raw rgba(0,0,0,.45–.52) in app-foundations.css and workspace-common.css instead of --color-overlay.',
-  },
-  {
-    severity: 'info',
-    title: 'Hardcoded slider thumb in Improve',
-    detail: 'property-workspace-foundations.css sets dark range thumbs to #f5f5f5 instead of --color-slider-thumb.',
-  },
-  {
-    severity: 'info',
-    title: 'One-off type and radius sizes',
-    detail: 'Typography audit lives in the UI Lab Typography section (hardcoded 10–28px sizes, missing tracking tokens, redundant aliases). Radius still has one-offs (3px, 6px, 15px, 28px).',
-  },
-  {
-    severity: 'info',
-    title: 'Vacant badge semantics differ by surface',
-    detail: 'Portfolio vacant uses negative; unit-page vacant uses warning. Documented in the Status badges lab section.',
-  },
-  {
-    severity: 'info',
-    title: 'Theme-color meta not tokenized',
-    detail: 'app/layout.tsx viewport themeColor uses #ffffff / #000000, not --color-page / --color-surface.',
-  },
+    "severity": "info",
+    "title": "Vacant badge semantics differ by surface",
+    "detail": "Portfolio vacant uses negative; unit-page vacant uses warning. Documented in the Status badges lab section."
+  }
 ];
 
 /**
@@ -863,21 +1791,20 @@ export function buildTypographyExport() {
   }));
 
   return {
-    $name: 'AM Properties Typography (existing)',
+    $name: 'AM Properties Typography (Current · production V2)',
     $description:
-      'Existing typography only — for review and simplification before importing Figma text styles. Production CSS is unchanged.',
+      'Production Typography V2 — page 32/38, tracking tokens, Compact→Small, Financial Small. UI Lab sync only; productionChanged false for this catalog PR.',
     $instructions: [
-      '1. Review semanticRoles as candidate text styles; collapse aliases (KPI, Button, Caption, Table header) if desired.',
-      '2. Decide whether Compact (13px) and Control mobile (15px) stay as named steps.',
-      '3. Add letter-spacing tokens — none exist today; see letterSpacing.usage for ad-hoc values.',
-      '4. Absorb or drop hardcodedSizes before cutting over the product.',
-      '5. Do not treat this file as a finalized Figma import until the scale is simplified.',
+      '1. Import semanticRoles as Figma text styles (Inter).',
+      '2. Map letterSpacing.usage / --tracking-* into Figma tracking.',
+      '3. Prefer Small over Compact; Button aliases Control.',
+      '4. V1 scale is under /ui-lab/design-tokens-archive-typography-v1.json.',
     ],
     meta: {
       source: 'app/design-tokens.css',
       auditedSurfaces: ['app/', 'components/'],
       productionChanged: false,
-      letterSpacingTokenized: false,
+      letterSpacingTokenized: true,
       fontFamilyPrimary: 'Inter',
       mobileBreakpoint: 'max-width: 767px',
     },
@@ -889,8 +1816,8 @@ export function buildTypographyExport() {
     aliases: byGroup('alias'),
     semanticRoles,
     letterSpacing: {
-      tokenized: false,
-      note: 'No --tracking-* / --letter-spacing-* tokens exist. Values below are hardcoded in component CSS.',
+      tokenized: true,
+      note: 'Role tracking uses --tracking-tight-* / --tracking-normal via --type-*-tracking.',
       usage: LETTER_SPACING_USAGE,
     },
     hardcoded: {
@@ -900,10 +1827,12 @@ export function buildTypographyExport() {
     inconsistencies: TYPE_FINDINGS,
     mobileOverrides: {
       'type-display-size': { desktop: '56px', mobile: '44px' },
-      'type-page-title-size': { desktop: '36px', mobile: '32px' },
-      'type-section-title-size': { desktop: '24px', mobile: '22px' },
-      'type-control-size': { desktop: '16px', mobile: '15px' },
-      note: 'Button aliases control, so button size also becomes 15px below 768px.',
+      'type-display-line': { desktop: '60px', mobile: '47px' },
+      'type-page-title-size': { desktop: '32px', mobile: '28px' },
+      'type-page-title-line': { desktop: '38px', mobile: '33px' },
+      'type-kpi-size': { desktop: '36px', mobile: '32px' },
+      'type-kpi-line': { desktop: '40px', mobile: '36px' },
+      note: 'Control no longer drops to 15px on mobile in Typography V2.',
     },
   };
 }
@@ -914,7 +1843,7 @@ export function buildFigmaExport() {
     meta: {
       name: 'AM Properties',
       source: 'app/design-tokens.css',
-      note: 'Existing tokens only. Semantic --color-* is the source of truth; primitives are extracted literals for Figma import.',
+      note: 'Production Color V2. Semantic --color-* is the source of truth; primitives are extracted literals plus foundations/v2/system.ts NEUTRAL/STATUS/CATEGORY.',
       modes: ['light', 'dark'] as ThemeMode[],
       fontFamily: 'Inter',
     },
@@ -977,7 +1906,7 @@ export function buildFigmaExport() {
           ])
         ),
         letterSpacing: {
-          tokenized: false,
+          tokenized: true,
           usage: LETTER_SPACING_USAGE,
         },
         hardcodedSizes: HARDCODED_TYPE_SIZES,

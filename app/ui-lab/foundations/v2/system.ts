@@ -1,6 +1,6 @@
 /**
- * Proposed V2 color system — review only.
- * Does not replace app/design-tokens.css or live product styles.
+ * Color V2 primitives + semantic resolution — reference data for UI Lab Current catalogs.
+ * Production values live in app/design-tokens.css; resolveSemantic mirrors those mappings.
  */
 
 export type Mode = 'light' | 'dark';

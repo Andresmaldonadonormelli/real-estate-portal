@@ -13,6 +13,7 @@ import { Collapsible, Meta, SectionHeader, ThemeSurface, copyText, downloadJson 
 
 const TOKEN_GROUPS: { id: (typeof TYPE_TOKENS)[number]['group']; label: string }[] = [
   { id: 'family', label: 'Font family' },
+  { id: 'tracking', label: 'Tracking' },
   { id: 'size', label: 'Font sizes' },
   { id: 'line', label: 'Line heights' },
   { id: 'weight', label: 'Weights' },
@@ -27,7 +28,7 @@ export default function TypographySection() {
     <section className="ui-lab-section ui-lab-typography">
       <SectionHeader
         title="Typography"
-        description="Current production type tokens. Switch to Proposed for Typography V2 — tokens stay isolated from production."
+        description="Current production Typography V2 — Inter, page 32/38, tracking tokens, Compact→Small. Specimens use CSS vars. V1 scale is under Archive."
         actions={
           <>
             <button
@@ -44,8 +45,8 @@ export default function TypographySection() {
         }
       />
 
-      <Collapsible title="Audit findings">
-        <Meta source="design-tokens.css · component CSS" used="Redundant aliases, missing tracking tokens, hardcoded sizes. Nothing listed here was changed." />
+      <Collapsible title="Status & notes">
+        <Meta source="design-tokens.css · Typography V2" used="Implemented in production. Archive holds V1." />
         <ul className="ui-lab-findings">
           {TYPE_FINDINGS.map((finding) => (
             <li key={finding.title} data-severity={finding.severity}>
@@ -57,10 +58,10 @@ export default function TypographySection() {
       </Collapsible>
 
       <div className="ui-lab-group">
-        <h4>Existing scale</h4>
+        <h4>Type scale</h4>
         <Meta
           source="Named roles from --type-* tokens"
-          used="Role, token names, and declared values (desktop · mobile). Alias roles resolve to another role’s measures."
+          used="Samples use var(--type-*-size/line) and Inter from --font-family-primary."
         />
         <ThemeSurface>
           <div className="ui-lab-type-scale">
@@ -69,9 +70,22 @@ export default function TypographySection() {
                 <p
                   className="ui-lab-type-scale-sample"
                   style={{
-                    fontSize: role.size,
-                    lineHeight: role.line,
+                    fontFamily: 'var(--font-family-primary)',
+                    fontSize: `var(${role.sizeToken})`,
+                    lineHeight: `var(${role.lineToken})`,
                     fontWeight: Number(role.weight),
+                    letterSpacing:
+                      role.role === 'Display'
+                        ? 'var(--type-display-tracking)'
+                        : role.role === 'Page title'
+                          ? 'var(--type-page-title-tracking)'
+                          : role.role === 'Section title' || role.role === 'Financial small'
+                            ? 'var(--type-section-title-tracking)'
+                            : role.role === 'Card title'
+                              ? 'var(--type-card-title-tracking)'
+                              : role.role === 'KPI'
+                                ? 'var(--type-kpi-tracking)'
+                                : 'var(--tracking-normal)',
                   }}
                 >
                   {role.sample}
@@ -167,12 +181,12 @@ export default function TypographySection() {
         })}
       </Collapsible>
 
-      <Collapsible title="Letter spacing (not tokenized)">
-        <Meta source="Component CSS audit" used="No --tracking-* tokens. Distinct hardcoded values in use today." />
+      <Collapsible title="Tracking tokens">
+        <Meta source="--tracking-* / --type-*-tracking" used="Typography V2 tokenized letter-spacing." />
         <div className="ui-lab-type-token-table" role="table">
           <div className="ui-lab-type-token-head" role="row">
             <span role="columnheader">Value</span>
-            <span role="columnheader">Approx. uses</span>
+            <span role="columnheader">Roles</span>
             <span role="columnheader">Where it shows up</span>
           </div>
           {LETTER_SPACING_USAGE.map((row) => (

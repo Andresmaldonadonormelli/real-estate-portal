@@ -1,79 +1,92 @@
 {
-  "$name": "AM Properties Layout V2 Numbers (Tokens Studio)",
-  "$description": "Clean Tokens Studio number variables for spacing, sizing, radius, and border width. Import as a Layout Numbers set. Not production CSS.",
+  "$name": "AM Properties Layout Numbers (Current · Tokens Studio)",
+  "$description": "Number variables for spacing, sizing, radius, and border width matching production Layout V2 CSS vars.",
   "$instructions": [
-    "1. Import as a new Tokens Studio set (Layout V2 Numbers).",
-    "2. Create Number variables from spacing / sizing / borderRadius / borderWidth tokens.",
-    "3. Pair with Layout V2 Shadows for effect styles.",
-    "4. Border and focus colors stay in Color V2 — not duplicated here."
+    "1. Import as a Tokens Studio set (Layout Numbers).",
+    "2. Pair with /ui-lab/design-tokens-layout-shadows.json for effect styles.",
+    "3. Border/focus colors stay in Color Current JSON."
   ],
   "meta": {
     "productionChanged": false,
+    "status": "current",
+    "source": "app/design-tokens.css · Layout V2",
     "units": "px values as numeric strings for Figma Number variables"
   },
   "space": {
-    "2": {
+    "0": {
       "$type": "spacing",
       "$value": "2",
-      "$description": "Optical adjustments only — hairlines, icon nudges."
+      "css": "--space-0",
+      "$description": "Optical only."
+    },
+    "1": {
+      "$type": "spacing",
+      "$value": "4",
+      "css": "--space-1"
+    },
+    "2": {
+      "$type": "spacing",
+      "$value": "8",
+      "css": "--space-2"
+    },
+    "3": {
+      "$type": "spacing",
+      "$value": "12",
+      "css": "--space-3"
     },
     "4": {
       "$type": "spacing",
-      "$value": "4"
+      "$value": "16",
+      "css": "--space-4",
+      "$description": "Mobile page padding alias."
+    },
+    "5": {
+      "$type": "spacing",
+      "$value": "20",
+      "css": "--space-5"
+    },
+    "6": {
+      "$type": "spacing",
+      "$value": "24",
+      "css": "--space-6"
     },
     "8": {
       "$type": "spacing",
-      "$value": "8"
+      "$value": "32",
+      "css": "--space-8",
+      "$description": "Desktop page padding alias."
+    },
+    "10": {
+      "$type": "spacing",
+      "$value": "40",
+      "css": "--space-10"
     },
     "12": {
       "$type": "spacing",
-      "$value": "12"
+      "$value": "48",
+      "css": "--space-12"
     },
     "16": {
       "$type": "spacing",
-      "$value": "16",
-      "$description": "Suggested mobile page padding."
+      "$value": "64",
+      "css": "--space-16"
     },
     "20": {
       "$type": "spacing",
-      "$value": "20"
-    },
-    "24": {
-      "$type": "spacing",
-      "$value": "24"
-    },
-    "32": {
-      "$type": "spacing",
-      "$value": "32",
-      "$description": "Suggested desktop page padding."
-    },
-    "40": {
-      "$type": "spacing",
-      "$value": "40"
-    },
-    "48": {
-      "$type": "spacing",
-      "$value": "48"
-    },
-    "64": {
-      "$type": "spacing",
-      "$value": "64"
-    },
-    "80": {
-      "$type": "spacing",
-      "$value": "80"
+      "$value": "80",
+      "css": "--space-20"
     }
   },
   "spacePage": {
     "desktop": {
       "$type": "spacing",
       "$value": "32",
-      "$description": "Suggested desktop page padding → space.32"
+      "css": "--space-page-desktop"
     },
     "mobile": {
       "$type": "spacing",
       "$value": "16",
-      "$description": "Suggested mobile page padding → space.16"
+      "css": "--space-page-mobile"
     }
   },
   "control": {
@@ -81,55 +94,63 @@
       "sm": {
         "$type": "sizing",
         "$value": "32",
-        "$description": "Compact control"
+        "css": "--control-height-sm"
       },
       "md": {
         "$type": "sizing",
         "$value": "40",
-        "$description": "Default desktop control"
+        "css": "--control-height-desktop"
       },
       "lg": {
         "$type": "sizing",
         "$value": "48",
-        "$description": "Default mobile control"
+        "css": "--control-height-mobile"
       }
     }
   },
   "icon": {
-    "12": {
+    "xs": {
       "$type": "sizing",
-      "$value": "12"
+      "$value": "12",
+      "css": "--icon-xs"
     },
-    "16": {
+    "sm": {
       "$type": "sizing",
-      "$value": "16"
+      "$value": "16",
+      "css": "--icon-sm"
     },
-    "20": {
+    "md": {
       "$type": "sizing",
-      "$value": "20"
+      "$value": "20",
+      "css": "--icon-md"
     },
-    "24": {
+    "lg": {
       "$type": "sizing",
-      "$value": "24"
+      "$value": "24",
+      "css": "--icon-lg"
     },
-    "32": {
+    "xl": {
       "$type": "sizing",
-      "$value": "32"
+      "$value": "32",
+      "css": "--icon-xl"
     }
   },
   "table": {
     "row": {
       "sm": {
         "$type": "sizing",
-        "$value": "40"
+        "$value": "40",
+        "css": "--table-row-sm"
       },
       "md": {
         "$type": "sizing",
-        "$value": "48"
+        "$value": "48",
+        "css": "--table-row-md"
       },
       "lg": {
         "$type": "sizing",
-        "$value": "64"
+        "$value": "64",
+        "css": "--table-row-lg"
       }
     }
   },
@@ -137,50 +158,51 @@
     "min": {
       "$type": "sizing",
       "$value": "44",
-      "$description": "Minimum mobile touch target"
+      "css": "--touch-min"
     }
   },
   "radius": {
     "none": {
       "$type": "borderRadius",
-      "$value": "0"
+      "$value": "0",
+      "css": "--radius-none"
     },
     "sm": {
       "$type": "borderRadius",
       "$value": "4",
-      "$description": "Chart bars, checkboxes"
+      "css": "--radius-bar"
     },
     "md": {
       "$type": "borderRadius",
       "$value": "8",
-      "$description": "Inputs"
+      "css": "--radius-control-compact"
     },
     "lg": {
       "$type": "borderRadius",
       "$value": "12",
-      "$description": "Cards, dropdowns"
+      "css": "--radius-control"
     },
     "xl": {
       "$type": "borderRadius",
       "$value": "16",
-      "$description": "Popovers"
+      "css": "--radius-popover"
     },
     "2xl": {
       "$type": "borderRadius",
       "$value": "24",
-      "$description": "Modals"
+      "css": "--radius-large"
     },
     "pill": {
       "$type": "borderRadius",
       "$value": "999",
-      "$description": "Buttons, chips"
+      "css": "--radius-pill"
     }
   },
   "border": {
     "width": {
       "$type": "borderWidth",
       "$value": "1",
-      "$description": "Standard border / divider width"
+      "css": "--border-width"
     }
   },
   "focus": {
@@ -188,12 +210,12 @@
       "width": {
         "$type": "borderWidth",
         "$value": "2",
-        "$description": "Keyboard focus outline width"
+        "css": "--focus-outline-width"
       },
       "offset": {
         "$type": "spacing",
         "$value": "2",
-        "$description": "Focus outline offset"
+        "css": "--focus-outline-offset"
       }
     }
   }

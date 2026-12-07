@@ -1,6 +1,6 @@
 /**
- * Proposed Typography V2 — review only.
- * Not wired into production CSS. Inter text styles for Figma / Tokens Studio.
+ * Typography V2 reference styles — source for Current catalog alignment.
+ * Production tokens live in app/design-tokens.css (already applied).
  */
 
 export type TrackingToken = {
