@@ -44,7 +44,7 @@
 
 .utility-directory-card:focus-visible{box-shadow:0 0 0 2px var(--text-primary);}
 
-.utility-card-icon,.utility-detail-icon{width:42px;height:42px;border-radius:var(--radius-control);display:grid;place-items:center;background:var(--surface-muted);color:var(--text-primary);}
+.utility-card-icon,.utility-detail-icon{width:var(--control-height-tab);height:var(--control-height-tab);border-radius:var(--radius-control);display:grid;place-items:center;background:var(--surface-muted);color:var(--text-primary);}
 
 .utility-card-type{font-size:17px;line-height:22px;font-weight:var(--weight-semibold);color:var(--text-primary);}
 

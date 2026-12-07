@@ -92,6 +92,7 @@
   font-size: var(--type-kpi-size);
   line-height: var(--type-kpi-line);
   font-weight: var(--type-kpi-weight);
+  letter-spacing: var(--type-kpi-tracking);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
@@ -171,7 +172,7 @@
   font-size: var(--type-page-title-size);
   line-height: 1.1;
   font-weight: var(--weight-semibold);
-  letter-spacing: -0.04em;
+  letter-spacing: var(--tracking-tight-4);
   font-variant-numeric: tabular-nums;
 }
 .dashboard-operating .financial-history-grid {
