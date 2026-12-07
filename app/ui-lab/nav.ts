@@ -44,11 +44,11 @@ export const LAB_NAV: LabNavGroup[] = [
     id: 'foundations',
     label: 'Foundations',
     items: [
-      { id: 'foundations/colors', label: 'Colors', versions: ['current', 'proposed'], status: 'ready' },
-      { id: 'foundations/typography', label: 'Typography', versions: ['current', 'proposed'], status: 'ready' },
-      { id: 'foundations/spacing', label: 'Spacing & sizing', versions: ['current', 'proposed'], status: 'ready' },
-      { id: 'foundations/radius', label: 'Radius', versions: ['current', 'proposed'], status: 'ready' },
-      { id: 'foundations/borders-shadows', label: 'Borders & shadows', versions: ['current', 'proposed'], status: 'ready' },
+      { id: 'foundations/colors', label: 'Colors', versions: ['current', 'archive'], status: 'ready' },
+      { id: 'foundations/typography', label: 'Typography', versions: ['current', 'archive'], status: 'ready' },
+      { id: 'foundations/spacing', label: 'Spacing & sizing', versions: ['current', 'archive'], status: 'ready' },
+      { id: 'foundations/radius', label: 'Radius', versions: ['current', 'archive'], status: 'ready' },
+      { id: 'foundations/borders-shadows', label: 'Borders & shadows', versions: ['current', 'archive'], status: 'ready' },
       { id: 'foundations/iconography', label: 'Iconography', versions: ['current'], status: 'planned' },
     ],
   },
@@ -88,9 +88,9 @@ export const LAB_NAV: LabNavGroup[] = [
 ];
 
 const LEGACY_HASH_REDIRECTS: Record<string, { section: LabSectionId; version: LabVersion }> = {
-  'playground/design-explorations': { section: 'foundations/colors', version: 'proposed' },
-  'playground/color-v2': { section: 'foundations/colors', version: 'proposed' },
-  'playground/typography-v2': { section: 'foundations/typography', version: 'proposed' },
+  'playground/design-explorations': { section: 'foundations/colors', version: 'current' },
+  'playground/color-v2': { section: 'foundations/colors', version: 'current' },
+  'playground/typography-v2': { section: 'foundations/typography', version: 'current' },
 };
 
 export function findSection(id: string | null | undefined): LabNavItem {
@@ -98,16 +98,18 @@ export function findSection(id: string | null | undefined): LabNavItem {
   return match ?? LAB_NAV[0].items[0];
 }
 
-/** Default tab: Proposed when available, otherwise Current, otherwise first listed. */
+/** Default tab: Current when available, otherwise Proposed, otherwise first listed. */
 export function defaultVersion(item: LabNavItem): LabVersion {
-  if (item.versions.includes('proposed')) return 'proposed';
   if (item.versions.includes('current')) return 'current';
+  if (item.versions.includes('proposed')) return 'proposed';
   return item.versions[0];
 }
 
 export function resolveVersion(item: LabNavItem, version: string | null | undefined): LabVersion {
   if (version === 'current' || version === 'proposed' || version === 'archive') {
     if (item.versions.includes(version)) return version;
+    // Legacy Proposed hashes for foundations that shipped → Current
+    if (version === 'proposed' && item.versions.includes('current')) return 'current';
   }
   return defaultVersion(item);
 }

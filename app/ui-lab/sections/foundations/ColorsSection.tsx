@@ -28,12 +28,12 @@ export default function ColorsSection() {
   const { theme } = useLabTheme();
   const exportPreview = useMemo(() => JSON.stringify(buildFigmaExport(), null, 2), []);
   const primitives = useMemo(() => buildPrimitiveSwatches(), []);
-  const colorFindings = FINDINGS.filter((finding) => !finding.title.toLowerCase().includes('type'));
+  const colorFindings = FINDINGS;
 
   return (
     <section className="ui-lab-section">
       <SectionHeader
-        description="Current production color tokens from app/design-tokens.css. Switch to Proposed for Color V2 — tokens stay isolated."
+        description="Current production Color V2 from app/design-tokens.css. Live column uses var(--color-*). V1 purple-brand palette is under Archive."
         actions={
           <>
             <button type="button" className="ui-lab-export" onClick={() => downloadJson(buildFigmaExport(), 'am-properties-design-tokens.json')}>
@@ -46,8 +46,8 @@ export default function ColorsSection() {
         }
       />
 
-      <Collapsible title="Audit findings">
-        <Meta source="app/design-tokens.css · component CSS audits" used="Hardcoded values and inconsistencies. Nothing here was changed." />
+      <Collapsible title="Status & notes">
+        <Meta source="app/design-tokens.css · Color V2" used="Implemented in production. Archive holds V1." />
         <ul className="ui-lab-findings">
           {colorFindings.map((finding) => (
             <li key={finding.title} data-severity={finding.severity}>
@@ -59,8 +59,8 @@ export default function ColorsSection() {
       </Collapsible>
 
       <div className="ui-lab-group">
-        <h4>Primitives</h4>
-        <Meta source="Literals inlined into semantic tokens" used="Compact extracted values — no named primitive scale yet." />
+        <h4>Primitives (extracted)</h4>
+        <Meta source="Literals inlined into semantic tokens" used="Also see foundations/v2/system.ts NEUTRAL / STATUS / CATEGORY." />
         <div className="ui-lab-primitive-compact">
           {primitives.map((swatch) => (
             <button
@@ -82,7 +82,7 @@ export default function ColorsSection() {
 
       <div className="ui-lab-group">
         <h4>Semantic tokens</h4>
-        <Meta source="--color-* and --chart-*" used={`Preview follows the global ${theme} toggle.`} />
+        <Meta source="--color-* and --chart-*" used={`Preview follows the global ${theme} toggle. Live = computed var().`} />
         <ThemeSurface className="ui-lab-color-table-wrap">
           {COLOR_GROUPS.map((group) => {
             const tokens = SEMANTIC_COLORS.filter((token) => token.group === group);

@@ -1,9 +1,11 @@
 'use client';
 
 import LabShell from './LabShell';
-import V2ColorBoard from './foundations/V2ColorBoard';
 import type { LabSectionId, LabVersion } from './nav';
 import ArchiveSection from './sections/archive/ArchiveSection';
+import ColorsArchiveSection from './sections/archive/ColorsArchiveSection';
+import LayoutArchiveSection from './sections/archive/LayoutArchiveSection';
+import TypographyArchiveSection from './sections/archive/TypographyArchiveSection';
 import {
   BadgesIndicatorsSection,
   ButtonsArchiveSection,
@@ -21,9 +23,6 @@ import ColorsSection from './sections/foundations/ColorsSection';
 import IconographySection from './sections/foundations/IconographySection';
 import RadiusSection from './sections/foundations/RadiusSection';
 import SpacingSection from './sections/foundations/SpacingSection';
-import SpacingV2Section from './sections/foundations/SpacingV2Section';
-import RadiusV2Section from './sections/foundations/RadiusV2Section';
-import BordersShadowsV2Section from './sections/foundations/BordersShadowsV2Section';
 import TypographySection from './sections/foundations/TypographySection';
 import {
   ChartsSection,
@@ -33,7 +32,6 @@ import {
   PropertyCardsSection,
   TransactionRowsSection,
 } from './sections/patterns/PatternSections';
-import TypographyV2Section from './sections/playground/TypographyV2Section';
 import { PlaceholderNote, SectionHeader } from './shared';
 
 function VersionMissing({ version }: { version: LabVersion }) {
@@ -50,27 +48,27 @@ export default function UiLabPage() {
     <LabShell
       renderSection={(id: LabSectionId, version: LabVersion) => {
         if (id === 'foundations/colors') {
-          if (version === 'proposed') return <V2ColorBoard />;
+          if (version === 'archive') return <ColorsArchiveSection />;
           if (version === 'current') return <ColorsSection />;
           return <VersionMissing version={version} />;
         }
         if (id === 'foundations/typography') {
-          if (version === 'proposed') return <TypographyV2Section />;
+          if (version === 'archive') return <TypographyArchiveSection />;
           if (version === 'current') return <TypographySection />;
           return <VersionMissing version={version} />;
         }
         if (id === 'foundations/spacing') {
-          if (version === 'proposed') return <SpacingV2Section />;
+          if (version === 'archive') return <LayoutArchiveSection kind="spacing" />;
           if (version === 'current') return <SpacingSection />;
           return <VersionMissing version={version} />;
         }
         if (id === 'foundations/radius') {
-          if (version === 'proposed') return <RadiusV2Section />;
+          if (version === 'archive') return <LayoutArchiveSection kind="radius" />;
           if (version === 'current') return <RadiusSection />;
           return <VersionMissing version={version} />;
         }
         if (id === 'foundations/borders-shadows') {
-          if (version === 'proposed') return <BordersShadowsV2Section />;
+          if (version === 'archive') return <LayoutArchiveSection kind="borders-shadows" />;
           if (version === 'current') return <BordersShadowsSection />;
           return <VersionMissing version={version} />;
         }
